@@ -4,7 +4,7 @@
   "total_cases": 361,
   "slice_source": {
     "source_root": "test_files",
-    "selection_policy": "single_file_query_basic_round_080",
+    "selection_policy": "single_file_query_basic_round_112",
     "eligible_cases": 361,
     "eligible_files": 1
   },

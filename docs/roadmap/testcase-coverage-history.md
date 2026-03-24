@@ -2320,6 +2320,26 @@ Use this template for every new round:
   - `.artifacts/coverage/111/summary.json`
   - `.artifacts/coverage/111/sample-report.json`
   - `.artifacts/coverage/111/broad-report.json`
+### Round `112`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `query:basic:spark:string:format_string`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_spark_string_format_string.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_spark_string_format_string.json)
+- Sample cases: `361`
+- Broad cases: `361`
+- Runnable cases: `361`
+- Passed cases: `351`
+- New passes this round: `351`
+- Failed cases: `10`
+- Classified failures: `10`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:spark:string:format_string within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (9), result_mismatch (1)`
+- Related commit: `feat: coverage round 112 support query:basic (+351 pass, +361 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/112/summary.json`
+  - `.artifacts/coverage/112/sample-report.json`
+  - `.artifacts/coverage/112/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.
