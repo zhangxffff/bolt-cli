@@ -1,0 +1,39 @@
+{
+  "scope": "broad",
+  "cases": 306,
+  "runnable_cases": 306,
+  "passed_cases": 114,
+  "failed_cases": 192,
+  "skipped_cases": 0,
+  "classified_failures": [
+    {
+      "reason": "invalid_json_contract",
+      "count": 144
+    },
+    {
+      "reason": "result_mismatch",
+      "count": 47
+    },
+    {
+      "reason": "expectation_mismatch",
+      "count": 1
+    }
+  ],
+  "top_failure_reasons": [
+    {
+      "reason": "invalid_json_contract",
+      "count": 144
+    },
+    {
+      "reason": "result_mismatch",
+      "count": 47
+    },
+    {
+      "reason": "expectation_mismatch",
+      "count": 1
+    }
+  ],
+  "artifacts": [
+    ".artifacts/coverage/035/broad-report.json"
+  ]
+}
