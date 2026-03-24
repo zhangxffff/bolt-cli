@@ -7,7 +7,9 @@ Captured at: 2026-03-24 UTC
 - Engine and Conan provider repo: `~/Workspace/bolt`
 - Stage `02` is closed as a Parquet-only MVP.
 - Stage `03A` is implemented locally: the ClickBench harness now supports both seed and full-corpus baseline generation.
+- Stage `03.6` is implemented locally: the ClickBench ledger now exposes a stable `repair_priority` queue that makes the aggregate and filter repair fronts explicit.
 - Stage `04A` is implemented locally: `bolt_sqllogictest` now has a tiny runner binary, a file-backed smoke fixture, and a machine-readable JSON report.
+- Stage `04.5` is implemented locally: the sqllogictest report schema now includes `known_failure_cases`, `unexpected_failure_cases`, and stable `category_counts`.
 - Stage `04.6` is implemented locally for the first repo-local PR smoke gate: `.github/workflows/pr-smoke.yml` runs the Python and Rust smoke tests and uploads a stub-driven sqllogictest report artifact.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
@@ -28,8 +30,10 @@ Captured at: 2026-03-24 UTC
 - `03`: in progress
   - seed harness slice was committed in `1df1bd6`
   - local full-corpus baseline generator is now implemented and verified
+  - repair-priority summary is now implemented locally
 - `04`: in progress
   - local smoke runner binary is now implemented and verified
+  - report schema stabilization is now implemented locally
   - first repo-local PR-smoke workflow is now implemented locally
 
 ## Recent Commits
@@ -85,6 +89,9 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
   - total queries: `43`
   - current bucket counts: `38 compatibility_gap`, `5 runtime_gap`
   - no current passes yet
+  - current repair fronts:
+    - rank `1`: aggregate-driven `compatibility_gap` via `unsupported_rel.aggregate`
+    - rank `2`: `equal` / `not_equal` / `like` driven `runtime_gap`
 
 ### Stage `04`
 - `rust/bolt_sqllogictest/`
@@ -98,7 +105,24 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
   - supports a tiny `statement <expectation>` fixture subset
   - runs `bolt-cli --format json <sql>`
   - prints a machine-readable JSON report with summary + per-case records
+  - report `summary` now also includes:
+    - `known_failure_cases`
+    - `unexpected_failure_cases`
+    - `category_counts`
   - uploads the stub-driven smoke report as `pr-smoke-sqllogictest-report` in the first PR workflow
+- Planned CI layering after the first repo-local gate:
+  - `pr-smoke`
+    - current state: landed
+    - scope: repo-local Python and Rust tests plus stub-driven sqllogictest smoke report
+    - artifact: `pr-smoke-sqllogictest-report`
+  - `optional-medium`
+    - current state: design only
+    - intended scope: curated sqllogictest imports plus richer smoke coverage, still without requiring a hosted real `bolt-cli` build
+    - likely artifacts: medium sqllogictest JSON report and curated known-failure summary
+  - `nightly-full`
+    - current state: blocked on stable `bolt` provisioning for hosted runners
+    - intended scope: real-binary sqllogictest plus larger ClickBench/corpus coverage
+    - likely artifacts: full sqllogictest report, ClickBench ledger, and summary markdown
 
 ### `bolt` INV-B
 - Local changes exist in:
@@ -164,8 +188,9 @@ These unrelated pre-existing local changes are also still present and were not t
   - `bolt/common/base/SimdUtil.h` via `BitUtil.cpp`
 - The current Stage `03` `frontend_gap` bucket remains heuristic. The Stage `02` contract does not emit it explicitly.
 - Full ClickBench fidelity may still require helper-side table options such as `binary_as_string=true`.
+- Hosted CI still cannot provision `bolt/main@local/dev` in a stable way, so all real-binary CI expansion remains downstream of that packaging/provisioning problem.
 
 ## Recommended Next Steps
-1. Commit the local `bolt-cli` Stage `03/04` follow-up changes, including the first repo-local PR smoke workflow.
-2. Expand the sqllogictest report schema and corpus layering beyond the local smoke fixtures.
+1. Commit the local `bolt-cli` Stage `03/04` follow-up changes, including the repair-priority ledger summary, the stabilized sqllogictest report schema, and the first repo-local PR smoke workflow.
+2. Expand corpus layering beyond the local smoke fixtures and decide how much of `optional-medium` can remain repo-local before hosted `bolt` provisioning is solved.
 3. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.

@@ -300,7 +300,9 @@ def build_summary(results: list[BenchmarkResult]) -> dict[str, Any]:
 
     bucket_query_ids: dict[str, list[int]] = {}
     diagnostic_code_query_ids: dict[str, set[int]] = {}
+    aggregate_front_query_ids: set[int] = set()
     query_buckets: dict[str, str] = {}
+    runtime_filter_fronts: dict[str, set[int]] = {}
 
     for result in results:
         bucket = result.bucket.value
@@ -316,6 +318,18 @@ def build_summary(results: list[BenchmarkResult]) -> dict[str, Any]:
 
         for code in seen_codes:
             diagnostic_code_query_ids.setdefault(code, set()).add(result.query_id)
+            if (
+                result.bucket == BenchmarkBucket.COMPATIBILITY_GAP
+                and code == "unsupported_rel.aggregate"
+            ):
+                aggregate_front_query_ids.add(result.query_id)
+
+        if result.bucket == BenchmarkBucket.RUNTIME_GAP:
+            match = re.search(r"filter name '([^']+)'", result.message)
+            if match is not None:
+                filter_name = match.group(1).lower()
+                if filter_name in {"equal", "not_equal", "like"}:
+                    runtime_filter_fronts.setdefault(filter_name, set()).add(result.query_id)
 
     sorted_bucket_query_ids = {
         bucket: sorted(query_ids)
@@ -325,6 +339,41 @@ def build_summary(results: list[BenchmarkResult]) -> dict[str, Any]:
         code: sorted(query_ids)
         for code, query_ids in sorted(diagnostic_code_query_ids.items())
     }
+    repair_priority: list[dict[str, Any]] = []
+    if aggregate_front_query_ids:
+        repair_priority.append(
+            {
+                "bucket": BenchmarkBucket.COMPATIBILITY_GAP.value,
+                "diagnostic_codes": ["unsupported_rel.aggregate"],
+                "front": "aggregate",
+                "label": "aggregate-driven compatibility_gap",
+                "query_count": len(aggregate_front_query_ids),
+                "query_ids": sorted(aggregate_front_query_ids),
+                "rank": 1,
+            }
+        )
+    if runtime_filter_fronts:
+        runtime_query_ids = sorted(
+            {
+                query_id
+                for query_ids in runtime_filter_fronts.values()
+                for query_id in query_ids
+            }
+        )
+        repair_priority.append(
+            {
+                "bucket": BenchmarkBucket.RUNTIME_GAP.value,
+                "filter_names": {
+                    filter_name: sorted(query_ids)
+                    for filter_name, query_ids in sorted(runtime_filter_fronts.items())
+                },
+                "front": "filter",
+                "label": "equal / not_equal / like driven runtime_gap",
+                "query_count": len(runtime_query_ids),
+                "query_ids": runtime_query_ids,
+                "rank": len(repair_priority) + 1,
+            }
+        )
 
     return {
         "bucket_counts": {
@@ -337,6 +386,7 @@ def build_summary(results: list[BenchmarkResult]) -> dict[str, Any]:
             for code, query_ids in sorted_diagnostic_code_query_ids.items()
         },
         "diagnostic_code_query_ids": sorted_diagnostic_code_query_ids,
+        "repair_priority": repair_priority,
         "query_buckets": {
             query_id: query_buckets[query_id]
             for query_id in sorted(query_buckets, key=int)

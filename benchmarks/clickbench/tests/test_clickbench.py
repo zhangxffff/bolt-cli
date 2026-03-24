@@ -225,6 +225,17 @@ class ClickBenchHarnessTest(unittest.TestCase):
                     "unsupported_expr.scalar_function": [2],
                     "unsupported_rel.aggregate": [0, 2],
                 },
+                "repair_priority": [
+                    {
+                        "bucket": "compatibility_gap",
+                        "diagnostic_codes": ["unsupported_rel.aggregate"],
+                        "front": "aggregate",
+                        "label": "aggregate-driven compatibility_gap",
+                        "query_count": 2,
+                        "query_ids": [0, 2],
+                        "rank": 1,
+                    },
+                ],
                 "query_buckets": {
                     "0": "compatibility_gap",
                     "2": "compatibility_gap",
@@ -249,6 +260,111 @@ class ClickBenchHarnessTest(unittest.TestCase):
             payload["results"][1]["diagnostics"],
         )
         self.assertEqual("unsupported_rel.aggregate", payload["results"][0]["diagnostics"][0]["code"])
+
+    def test_builds_repair_priority_runtime_fronts_from_full_ledger(self) -> None:
+        results = [
+            BenchmarkResult(
+                query_id=0,
+                name="count_all_hits",
+                sql_file="q0.sql",
+                bucket=BenchmarkBucket.COMPATIBILITY_GAP,
+                status="error",
+                category="compatibility_gap",
+                planner="datafusion-substrait",
+                exit_code=1,
+                duration_ms=12.5,
+                dataset=str(self.dataset_path),
+                rewritten_sql="WITH hits AS (...) SELECT COUNT(*) FROM hits;",
+                diagnostics=[{"code": "unsupported_rel.aggregate"}],
+                message="aggregate not supported",
+            ),
+            BenchmarkResult(
+                query_id=19,
+                name="point_lookup_user",
+                sql_file="q19.sql",
+                bucket=BenchmarkBucket.RUNTIME_GAP,
+                status="error",
+                category="runtime_error",
+                planner="datafusion-substrait",
+                exit_code=1,
+                duration_ms=9.25,
+                dataset=str(self.dataset_path),
+                rewritten_sql='WITH hits AS (...) SELECT "UserID" FROM hits WHERE "UserID" = 1;',
+                diagnostics=[],
+                message="Reason: Substrait conversion not supported for filter name 'equal'",
+            ),
+            BenchmarkResult(
+                query_id=23,
+                name="search_phrase",
+                sql_file="q23.sql",
+                bucket=BenchmarkBucket.RUNTIME_GAP,
+                status="error",
+                category="runtime_error",
+                planner="datafusion-substrait",
+                exit_code=1,
+                duration_ms=9.75,
+                dataset=str(self.dataset_path),
+                rewritten_sql='WITH hits AS (...) SELECT * FROM hits WHERE "SearchPhrase" LIKE \'%foo%\';',
+                diagnostics=[],
+                message="Reason: Substrait conversion not supported for filter name 'like'",
+            ),
+            BenchmarkResult(
+                query_id=24,
+                name="non_mobile_hits",
+                sql_file="q24.sql",
+                bucket=BenchmarkBucket.RUNTIME_GAP,
+                status="error",
+                category="runtime_error",
+                planner="datafusion-substrait",
+                exit_code=1,
+                duration_ms=10.1,
+                dataset=str(self.dataset_path),
+                rewritten_sql='WITH hits AS (...) SELECT * FROM hits WHERE "MobilePhoneModel" <> \'\';',
+                diagnostics=[],
+                message="Reason: Substrait conversion not supported for filter name 'not_equal'",
+            ),
+        ]
+
+        payload = build_ledger_payload(
+            results,
+            corpus_mode="full",
+            corpus_source={
+                "repository": "https://github.com/apache/datafusion",
+                "query_dir": str(self.upstream_query_dir),
+            },
+            reference_commit="52.2.0",
+            dataset_path=self.dataset_path,
+            bolt_cli=self.cli_path,
+            generated_at="2026-03-24T00:00:00Z",
+        )
+
+        self.assertEqual(
+            [
+                {
+                    "bucket": "compatibility_gap",
+                    "diagnostic_codes": ["unsupported_rel.aggregate"],
+                    "front": "aggregate",
+                    "label": "aggregate-driven compatibility_gap",
+                    "query_count": 1,
+                    "query_ids": [0],
+                    "rank": 1,
+                },
+                {
+                    "bucket": "runtime_gap",
+                    "filter_names": {
+                        "equal": [19],
+                        "like": [23],
+                        "not_equal": [24],
+                    },
+                    "front": "filter",
+                    "label": "equal / not_equal / like driven runtime_gap",
+                    "query_count": 3,
+                    "query_ids": [19, 23, 24],
+                    "rank": 2,
+                },
+            ],
+            payload["summary"]["repair_priority"],
+        )
 
     def test_write_ledger_persists_top_level_run_metadata(self) -> None:
         results = [
@@ -298,6 +414,7 @@ class ClickBenchHarnessTest(unittest.TestCase):
                 },
                 "diagnostic_code_counts": {},
                 "diagnostic_code_query_ids": {},
+                "repair_priority": [],
                 "query_buckets": {
                     "2": "compatibility_gap",
                 },

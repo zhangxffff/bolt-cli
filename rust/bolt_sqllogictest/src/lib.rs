@@ -76,6 +76,19 @@ pub struct RunSummary {
     pub total_cases: usize,
     pub passed_cases: usize,
     pub failed_cases: usize,
+    pub known_failure_cases: usize,
+    pub unexpected_failure_cases: usize,
+    pub category_counts: CategoryCounts,
+}
+
+#[derive(Debug, Default, Serialize)]
+pub struct CategoryCounts {
+    pub pass: usize,
+    pub frontend_gap: usize,
+    pub compatibility_gap: usize,
+    pub runtime_error: usize,
+    pub protocol_error: usize,
+    pub unknown_error: usize,
 }
 
 #[derive(Debug, Serialize)]
@@ -204,6 +217,26 @@ pub fn run_fixture(cli_path: &Path, fixture_path: &Path) -> Result<SmokeRunRepor
         .collect::<Vec<_>>();
     let passed_cases = results.iter().filter(|report| report.matched).count();
     let total_cases = results.len();
+    let known_failure_cases = results
+        .iter()
+        .filter(|report| report.known_failure.is_some())
+        .count();
+    let unexpected_failure_cases = results
+        .iter()
+        .filter(|report| {
+            !report.matched
+                && !report
+                    .known_failure
+                    .as_ref()
+                    .is_some_and(|known_failure| known_failure.matched)
+        })
+        .count();
+    let mut category_counts = CategoryCounts::default();
+    for report in &results {
+        if let Some(category) = report.actual_category {
+            category_counts.record(category);
+        }
+    }
 
     Ok(SmokeRunReport {
         bolt_cli: cli_path.display().to_string(),
@@ -212,6 +245,9 @@ pub fn run_fixture(cli_path: &Path, fixture_path: &Path) -> Result<SmokeRunRepor
             total_cases,
             passed_cases,
             failed_cases: total_cases.saturating_sub(passed_cases),
+            known_failure_cases,
+            unexpected_failure_cases,
+            category_counts,
         },
         results,
     })
@@ -445,6 +481,19 @@ fn classify_error_category(
 
 fn known_failure_path(fixture_path: &Path) -> std::path::PathBuf {
     fixture_path.with_extension("known_failures.json")
+}
+
+impl CategoryCounts {
+    fn record(&mut self, category: OutcomeCategory) {
+        match category {
+            OutcomeCategory::Pass => self.pass += 1,
+            OutcomeCategory::FrontendGap => self.frontend_gap += 1,
+            OutcomeCategory::CompatibilityGap => self.compatibility_gap += 1,
+            OutcomeCategory::RuntimeError => self.runtime_error += 1,
+            OutcomeCategory::ProtocolError => self.protocol_error += 1,
+            OutcomeCategory::UnknownError => self.unknown_error += 1,
+        }
+    }
 }
 
 impl OutcomeExpectation {

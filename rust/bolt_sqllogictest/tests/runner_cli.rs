@@ -27,6 +27,12 @@ impl Drop for TestDir {
     }
 }
 
+fn write_fixture(test_dir: &TestDir, name: &str, contents: &str) -> PathBuf {
+    let fixture_path = test_dir.path.join(name);
+    fs::write(&fixture_path, contents).expect("fixture should be written");
+    fixture_path
+}
+
 fn write_stub_cli(test_dir: &TestDir) -> PathBuf {
     let script_path = test_dir.path.join("fake-bolt-cli.sh");
     fs::write(
@@ -103,6 +109,14 @@ fn binary_runs_fixture_and_prints_machine_readable_report() {
     assert_eq!(report["summary"]["total_cases"], 5);
     assert_eq!(report["summary"]["passed_cases"], 5);
     assert_eq!(report["summary"]["failed_cases"], 0);
+    assert_eq!(report["summary"]["known_failure_cases"], 2);
+    assert_eq!(report["summary"]["unexpected_failure_cases"], 0);
+    assert_eq!(report["summary"]["category_counts"]["pass"], 1);
+    assert_eq!(report["summary"]["category_counts"]["frontend_gap"], 0);
+    assert_eq!(report["summary"]["category_counts"]["compatibility_gap"], 1);
+    assert_eq!(report["summary"]["category_counts"]["runtime_error"], 1);
+    assert_eq!(report["summary"]["category_counts"]["protocol_error"], 1);
+    assert_eq!(report["summary"]["category_counts"]["unknown_error"], 1);
 
     assert_eq!(report["results"][0]["expected_category"], "pass");
     assert_eq!(report["results"][0]["actual_category"], "pass");
@@ -121,4 +135,69 @@ fn binary_runs_fixture_and_prints_machine_readable_report() {
     assert_eq!(report["results"][4]["actual_category"], "protocol_error");
     assert_eq!(report["results"][4]["known_failure"]["reason"], "smoke_protocol_error");
     assert_eq!(report["results"][4]["known_failure"]["matched"], true);
+}
+
+#[test]
+fn binary_reports_runner_side_contract_failures_in_stable_schema() {
+    let test_dir = TestDir::new();
+    let cli_path = test_dir.path.join("invalid-json-cli.sh");
+    fs::write(
+        &cli_path,
+        r#"#!/bin/sh
+printf '%s\n' 'not-json'
+"#,
+    )
+    .expect("stub cli should be written");
+
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+
+        let mut permissions = fs::metadata(&cli_path)
+            .expect("stub cli metadata should exist")
+            .permissions();
+        permissions.set_mode(0o755);
+        fs::set_permissions(&cli_path, permissions)
+            .expect("stub cli should be executable");
+    }
+
+    let fixture_path = write_fixture(
+        &test_dir,
+        "contract_failure.slt",
+        "statement ok\nSELECT 1;\n",
+    );
+
+    let binary_path = std::env::var("CARGO_BIN_EXE_bolt_sqllogictest")
+        .expect("cargo should provide the bolt_sqllogictest binary path");
+
+    let output = Command::new(binary_path)
+        .arg("--bolt-cli")
+        .arg(&cli_path)
+        .arg("--fixture")
+        .arg(&fixture_path)
+        .output()
+        .expect("binary should run");
+
+    assert_eq!(output.status.code(), Some(1));
+
+    let report: Value =
+        serde_json::from_slice(&output.stdout).expect("runner should print valid json");
+
+    assert_eq!(report["summary"]["total_cases"], 1);
+    assert_eq!(report["summary"]["passed_cases"], 0);
+    assert_eq!(report["summary"]["failed_cases"], 1);
+    assert_eq!(report["summary"]["known_failure_cases"], 0);
+    assert_eq!(report["summary"]["unexpected_failure_cases"], 1);
+    assert_eq!(report["summary"]["category_counts"]["pass"], 0);
+    assert_eq!(report["summary"]["category_counts"]["frontend_gap"], 0);
+    assert_eq!(report["summary"]["category_counts"]["compatibility_gap"], 0);
+    assert_eq!(report["summary"]["category_counts"]["runtime_error"], 0);
+    assert_eq!(report["summary"]["category_counts"]["protocol_error"], 0);
+    assert_eq!(report["summary"]["category_counts"]["unknown_error"], 0);
+
+    assert_eq!(report["results"][0]["expected_category"], "pass");
+    assert_eq!(report["results"][0]["actual_category"], Value::Null);
+    assert_eq!(report["results"][0]["matched"], false);
+    assert_eq!(report["results"][0]["failure_reason"], "invalid_json_contract");
+    assert_eq!(report["results"][0]["known_failure"], Value::Null);
 }

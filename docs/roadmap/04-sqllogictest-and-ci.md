@@ -137,11 +137,28 @@ Status:
 
 ### 04.5 Expand report schema
 - Keep the JSON report machine-readable and stable.
-- Ensure it includes:
-  - summary counts
-  - per-case records
-  - known-failure expectation versus actual result
-  - runner-side failure reasons such as spawn failure or invalid contract
+- The stabilized summary schema now includes:
+  - `total_cases`
+  - `passed_cases`
+  - `failed_cases`
+  - `known_failure_cases`
+  - `unexpected_failure_cases`
+  - `category_counts` keyed by actual runner outcome:
+    - `pass`
+    - `frontend_gap`
+    - `compatibility_gap`
+    - `runtime_error`
+    - `protocol_error`
+    - `unknown_error`
+- Keep the per-case schema stable:
+  - `expected_category`
+  - `actual_category`
+  - `matched`
+  - `known_failure`
+  - `failure_reason`
+- Runner-side failures such as spawn failure or invalid contract still surface through per-case `failure_reason` while preserving the Stage `02` CLI JSON/error contract boundary.
+Status:
+- done
 
 ### 04.6 Add CI entrypoints
 - Stage the CI path in three layers:

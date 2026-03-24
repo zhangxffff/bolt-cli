@@ -29,10 +29,10 @@ This stage starts only after `02` and runs in parallel with `04`.
 | Last Updated At | 2026-03-24 UTC |
 | Completed At | TBD |
 | Changed Files | `benchmarks/clickbench/clickbench.py`; `benchmarks/clickbench/tests/test_clickbench.py`; `docs/roadmap/03-clickbench-and-compatibility.md` |
-| Commands Run | `python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'`; `python3 benchmarks/clickbench/clickbench.py list`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries list`; `python3 benchmarks/clickbench/clickbench.py run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json`; `git diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md` |
-| Verification Result | passed for the fuller baseline generator: the existing seed manifest flow still runs, the harness can now scan the full upstream ClickBench query directory, rewrite benchmark-only setup in the harness, and emit a stable machine-readable ledger with top-level provenance and run metadata |
+| Commands Run | `python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'`; `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`; `python3 benchmarks/clickbench/clickbench.py list`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries list`; `python3 benchmarks/clickbench/clickbench.py run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger-stage036.json`; `git diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md` |
+| Verification Result | passed for the Stage `03.6` repair-priority extension: the full-ledger `summary` now keeps the existing bucket and diagnostic indexes while making the current repair queue explicit as `repair_priority` fronts for aggregate-driven `compatibility_gap` and `equal` / `not_equal` / `like` driven `runtime_gap` |
 | Review Result | self-reviewed |
-| Next Action | use the full-corpus ledger to drive bucket-by-bucket burn-down and decide whether ClickBench-specific table options such as `binary_as_string=true` need to become helper request data |
+| Next Action | use `summary.repair_priority` from the full-corpus ledger to drive the post-Stage `03` burn-down order, starting with aggregate support and then the `equal` / `not_equal` / `like` filter runtime gaps |
 
 ## Evidence And Verification
 - Local references:
@@ -57,7 +57,11 @@ This stage starts only after `02` and runs in parallel with `04`.
 - Verified against the local `hits.parquet` dataset:
   - seed mode still emits a 3-row ledger for `q0`, `q19`, and `q2`
   - full mode emits a 43-row ledger with top-level `corpus_mode`, `corpus_source`, `reference_commit`, `dataset`, `bolt_cli`, `generated_at`, and `results`
-  - the current full-corpus baseline is dominated by `compatibility_gap` rows with `unsupported_rel.aggregate`, which is expected at the current Stage `02` validator/runtime boundary
+  - the refreshed full-ledger baseline remains `43` queries total with `38 compatibility_gap`, `5 runtime_gap`, and `0 pass`
+  - the current full-corpus baseline is still dominated by `compatibility_gap` rows with `unsupported_rel.aggregate`, which is expected at the current Stage `02` validator/runtime boundary
+  - the full-ledger `summary.repair_priority` front now records:
+    - rank `1`: aggregate-driven `compatibility_gap` with diagnostic `unsupported_rel.aggregate` across query ids `0-18`, `20-22`, and `27-42` (`38` queries)
+    - rank `2`: `equal` / `not_equal` / `like` driven `runtime_gap` across query ids `19`, `23`, `24`, `25`, and `26` (`5` queries total; split as `equal -> [19]`, `like -> [23]`, `not_equal -> [24, 25, 26]`)
 
 ## Decision Log
 - Keep compatibility and benchmark work together so regressions are visible in one place.
@@ -114,3 +118,6 @@ Current decision:
   - aggregate-driven `compatibility_gap`
   - `equal` / `not_equal` / `like` driven `runtime_gap`
 - Feed this queue into the post-Stage `03` implementation plan instead of relying on ad hoc query sampling.
+Current baseline:
+- `summary.repair_priority[0]` is the aggregate front with `38` queries and diagnostic `unsupported_rel.aggregate`.
+- `summary.repair_priority[1]` is the runtime filter front with `5` queries split as `equal -> [19]`, `like -> [23]`, and `not_equal -> [24, 25, 26]`.
