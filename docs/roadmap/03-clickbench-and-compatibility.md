@@ -5,6 +5,8 @@ Stage `03` lives entirely in this repo and turns the MVP query path into a bench
 
 This stage starts only after `02` and runs in parallel with `04`.
 
+The repair strategy for this stage is now rewrite-first: DataFusion-specific Substrait shape mismatches should be normalized in `bolt-cli`. If a rewritten plan is still unsupported by `bolt`, that gap is recorded as optional follow-up support rather than silently expanding the Stage `03` mainline contract.
+
 ## Scope Locked
 - Keep a repo-local seed manifest for focused smoke coverage and add a full upstream scan mode for baseline generation.
 - Build a local harness that prepares benchmark-specific setup, including `hits_raw -> hits`, without widening the CLI contract.
@@ -97,6 +99,7 @@ This stage starts only after `02` and runs in parallel with `04`.
 - Drive the compatibility burn-down list from stable diagnostic codes, not free-form logs.
 - Use a mixed seed slice instead of the first three ClickBench queries so the first ledger covers both validator-side and converter/runtime-side failures.
 - Keep full-corpus provenance and run metadata at the ledger top level so baseline artifacts stay comparable across runs.
+- Treat DataFusion-specific Substrait rewrites as a `bolt-cli` responsibility first; only escalate to `bolt` TODOs when a canonical post-rewrite plan still fails there.
 
 ## Blockers
 - Benchmark inputs and result schema depend on the stabilized `02` output contract.
@@ -150,3 +153,11 @@ Current decision:
 Current baseline:
 - `summary.repair_priority[0]` is the aggregate front with `38` queries and diagnostic `unsupported_rel.aggregate`.
 - `summary.repair_priority[1]` is the runtime filter front with `5` queries split as `equal -> [19]`, `like -> [23]`, and `not_equal -> [24, 25, 26]`.
+
+### 03.7 Record optional post-rewrite gaps
+- When a DataFusion-shaped query can be lowered into a Bolt-compatible Substrait candidate, try that rewrite in `bolt-cli` first.
+- If the post-rewrite candidate still fails in canonical `bolt` conversion or runtime, record it as an optional-support TODO instead of treating it as a hidden Stage `03` blocker.
+- Seed optional queue items for follow-up tracking:
+  - aggregate shapes that remain unsupported after the first rewrite allowlist
+  - `equal`, `not_equal`, and `like` read-filter gaps if they remain after canonicalization
+  - function alias families that do not admit a clean Bolt-compatible target

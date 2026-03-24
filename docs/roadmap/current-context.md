@@ -5,6 +5,8 @@ Captured at: 2026-03-24 UTC
 ## Summary
 - Primary implementation repo: `~/Workspace/bolt-cli`
 - Engine and Conan provider repo: `~/Workspace/bolt`
+- The DataFusion-to-Bolt-compatible Substrait rewrite/lowering layer belongs in `bolt-cli`, not in `bolt`.
+- If a rewritten plan is still unsupported by canonical `bolt`, that gap should be recorded as optional follow-up support instead of widening the mainline contract silently.
 - Stage `02` is closed as a Parquet-only MVP.
 - Stage `03A` is implemented locally: the ClickBench harness now supports both seed and full-corpus baseline generation.
 - Stage `03.6` is implemented locally: the ClickBench ledger now exposes a stable `repair_priority` queue that makes the aggregate and filter repair fronts explicit.
