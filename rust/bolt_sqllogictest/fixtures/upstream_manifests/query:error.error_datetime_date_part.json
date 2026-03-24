@@ -1,0 +1,49 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:datetime:date_part",
+  "total_cases": 9,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_51",
+    "eligible_cases": 9,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/date_part.slt:240",
+    "datetime/date_part.slt:243",
+    "datetime/date_part.slt:966",
+    "datetime/date_part.slt:969",
+    "datetime/date_part.slt:972",
+    "datetime/date_part.slt:975",
+    "datetime/date_part.slt:1163",
+    "datetime/date_part.slt:1166",
+    "datetime/date_part.slt:1169"
+  ],
+  "broad_cases": [
+    "datetime/date_part.slt:240",
+    "datetime/date_part.slt:243",
+    "datetime/date_part.slt:966",
+    "datetime/date_part.slt:969",
+    "datetime/date_part.slt:972",
+    "datetime/date_part.slt:975",
+    "datetime/date_part.slt:1163",
+    "datetime/date_part.slt:1166",
+    "datetime/date_part.slt:1169"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/date_part.slt",
+      "query_error_cases": 9,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
