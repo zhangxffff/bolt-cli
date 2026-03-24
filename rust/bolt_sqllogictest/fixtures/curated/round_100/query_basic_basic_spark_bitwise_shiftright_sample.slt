@@ -1,0 +1,221 @@
+query I
+SELECT shiftright(4::int, 1::int);
+----
+2
+
+query I
+SELECT shiftright(8::int, 2::int);
+----
+2
+
+query I
+SELECT shiftright(16::int, 3::int);
+----
+2
+
+query I
+SELECT shiftright(4::bigint, 1::int);
+----
+2
+
+query I
+SELECT shiftright(8::bigint, 2::int);
+----
+2
+
+query I
+SELECT shiftright(4::int, 1::bigint);
+----
+2
+
+query I
+SELECT shiftright(1::int, 32::int);
+----
+1
+
+query I
+SELECT shiftright(2::int, 33::int);
+----
+1
+
+query I
+SELECT shiftright(3::int, 64::int);
+----
+3
+
+query I
+SELECT shiftright(4::int, -1::int);
+----
+0
+
+query I
+SELECT shiftright(8::int, -2::int);
+----
+0
+
+query I
+SELECT shiftright(16::int, -3::int);
+----
+0
+
+query I
+SELECT shiftright(5::int, 0::int);
+----
+5
+
+query I
+SELECT shiftright(0::int, 5::int);
+----
+0
+
+query I
+SELECT shiftright(-4::int, 1::int);
+----
+-2
+
+query I
+SELECT shiftright(-8::int, 2::int);
+----
+-2
+
+query I
+SELECT shiftright(-16::int, 3::int);
+----
+-2
+
+query I
+SELECT shiftright(2147483647::int, 1::int);
+----
+1073741823
+
+query I
+SELECT shiftright(NULL::int, 1::int);
+----
+NULL
+
+query I
+SELECT shiftright(1::int, NULL::int);
+----
+NULL
+
+query I
+SELECT shiftright(NULL::int, NULL::int);
+----
+NULL
+
+query I
+select shiftright(3::int,-31);
+----
+1
+
+query I
+select shiftright(3::int,-32);
+----
+3
+
+query IT
+SELECT
+	shiftright(arrow_cast(value, 'Int32'), shift),
+	arrow_typeof(shiftright(arrow_cast(value, 'Int32'), shift))
+FROM VALUES
+(4, 1),
+(8, 2),
+(16, 3),
+(32, 4),
+(null, 2),
+(8, null)
+t(value, shift)
+----
+2 Int32
+2 Int32
+2 Int32
+2 Int32
+NULL Int32
+NULL Int32
+
+query IT
+SELECT
+	shiftright(arrow_cast(value, 'Int32'), shift),
+	arrow_typeof(shiftright(arrow_cast(value, 'Int32'), shift))
+FROM VALUES
+(1, 32),
+(2, 33),
+(3, 64)
+t(value, shift)
+----
+1 Int32
+1 Int32
+3 Int32
+
+query IT
+SELECT
+	shiftright(arrow_cast(value, 'Int32'), shift),
+	arrow_typeof(shiftright(arrow_cast(value, 'Int32'), shift))
+FROM VALUES
+(4, -1),
+(8, -2),
+(16, -3)
+t(value, shift)
+----
+0 Int32
+0 Int32
+0 Int32
+
+query IT
+SELECT
+	shiftright(arrow_cast(value, 'Int32'), shift),
+	arrow_typeof(shiftright(arrow_cast(value, 'Int32'), shift))
+FROM VALUES
+(-4, 1),
+(-8, 2),
+(-16, 3)
+t(value, shift)
+----
+-2 Int32
+-2 Int32
+-2 Int32
+
+query IT
+SELECT
+	shiftright(arrow_cast(value, 'Int64'), shift),
+	arrow_typeof(shiftright(arrow_cast(value, 'Int64'), shift))
+FROM VALUES (4, 1), (8, 2), (16, 3) t(value, shift)
+----
+2 Int64
+2 Int64
+2 Int64
+
+query IT
+SELECT
+	shiftright(arrow_cast(value, 'UInt32'), shift),
+	arrow_typeof(shiftright(arrow_cast(value, 'UInt32'), shift))
+FROM VALUES (4, 1), (8, 2), (16, 3) t(value, shift)
+----
+2 UInt32
+2 UInt32
+2 UInt32
+
+query IT
+SELECT
+	shiftright(arrow_cast(value, 'UInt64'), shift),
+	arrow_typeof(shiftright(arrow_cast(value, 'UInt64'), shift))
+FROM VALUES (4, 1), (8, 2), (16, 3) t(value, shift)
+----
+2 UInt64
+2 UInt64
+2 UInt64
+
+query IT
+SELECT shiftright(null, 1), arrow_typeof(shiftright(null, 1));
+----
+NULL Int32
+
+query IT
+SELECT shiftright(null, null), arrow_typeof(shiftright(null, null));
+----
+NULL Int32
+
+query IT
+SELECT shiftright(1::bigint, null), arrow_typeof(shiftright(1::bigint, null));
+----
+NULL Int64
