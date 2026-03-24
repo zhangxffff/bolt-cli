@@ -318,8 +318,26 @@ These unrelated pre-existing local changes are also still present and were not t
 - Full ClickBench fidelity may still require helper-side table options such as `binary_as_string=true`.
 - Hosted CI still cannot provision `bolt/main@local/dev` in a stable way, so all real-binary CI expansion remains downstream of that packaging/provisioning problem.
 
+## Latest Coverage Campaign
+- The `query:error` coverage-first campaign completed Rounds `045-068` using extracted upstream query-error blocks rather than whole-file imports.
+- Positive fronts landed across timestamp, map, array, math, scalar, encoding, decimal, regexp, select, and Spark URL/date helpers.
+- Round `068` (`query:error:aggregate`) was the new zero-gain stop:
+  - `35` cases
+  - `35` runnable
+  - `0` pass
+  - stable failure: `invalid_json_contract`
+- The corrected global snapshot after Round `068` is:
+  - artifact: `.artifacts/coverage/snapshots/068/global-summary.json`
+  - `4471` total cases
+  - `1353` passing cases
+  - `3118` failing cases
+  - summary category counts:
+    - `pass`: `1575`
+    - `compatibility_gap`: `50`
+    - `runtime_error`: `963`
+
 ## Recommended Next Steps
-1. Start the next coverage-first loop on `query:error`, not `query:basic` or `query:rowsort`, because the current rowsort front has already hit a new zero-gain stop at Round `044`.
-2. Treat `query:rowsort:order.invalid_json_contract` as the first deferred optional front to revisit only after the runner and CLI result contract for this family is stabilized.
-3. Keep `aggregate` rewrite/lowering separate from the active coverage loop; it is still the dominant `compatibility_gap` family and should remain a planned follow-up rather than re-entering the fast-growth loop immediately.
+1. Start the next coverage-first loop on the highest-yield remaining pattern after `query:error`; `statement:error` is the strongest near-term candidate because the runner already supports it.
+2. Keep `query:error:aggregate.invalid_json_contract` in the TODO queue until the error-path JSON contract is stabilized.
+3. Keep aggregate rewrite/lowering separate from the active fast-growth loop; it is still a planned follow-up, not the next low-cost coverage front.
 4. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.
