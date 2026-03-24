@@ -1,0 +1,65 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:scalar",
+  "total_cases": 17,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_49",
+    "eligible_cases": 17,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "scalar.slt:313",
+    "scalar.slt:317",
+    "scalar.slt:331",
+    "scalar.slt:508",
+    "scalar.slt:512",
+    "scalar.slt:526",
+    "scalar.slt:926",
+    "scalar.slt:930",
+    "scalar.slt:997",
+    "scalar.slt:1376",
+    "scalar.slt:1379",
+    "scalar.slt:1749",
+    "scalar.slt:1757",
+    "scalar.slt:1767",
+    "scalar.slt:1770",
+    "scalar.slt:1903",
+    "scalar.slt:2140"
+  ],
+  "broad_cases": [
+    "scalar.slt:313",
+    "scalar.slt:317",
+    "scalar.slt:331",
+    "scalar.slt:508",
+    "scalar.slt:512",
+    "scalar.slt:526",
+    "scalar.slt:926",
+    "scalar.slt:930",
+    "scalar.slt:997",
+    "scalar.slt:1376",
+    "scalar.slt:1379",
+    "scalar.slt:1749",
+    "scalar.slt:1757",
+    "scalar.slt:1767",
+    "scalar.slt:1770",
+    "scalar.slt:1903",
+    "scalar.slt:2140"
+  ],
+  "representative_files": [
+    {
+      "file": "scalar.slt",
+      "query_error_cases": 17,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
