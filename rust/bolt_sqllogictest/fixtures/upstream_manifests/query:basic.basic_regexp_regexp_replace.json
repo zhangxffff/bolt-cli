@@ -1,0 +1,61 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:regexp:regexp_replace",
+  "total_cases": 15,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_125",
+    "eligible_cases": 15,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "regexp/regexp_replace.slt:21",
+    "regexp/regexp_replace.slt:42",
+    "regexp/regexp_replace.slt:61",
+    "regexp/regexp_replace.slt:66",
+    "regexp/regexp_replace.slt:71",
+    "regexp/regexp_replace.slt:76",
+    "regexp/regexp_replace.slt:81",
+    "regexp/regexp_replace.slt:86",
+    "regexp/regexp_replace.slt:91",
+    "regexp/regexp_replace.slt:96",
+    "regexp/regexp_replace.slt:101",
+    "regexp/regexp_replace.slt:106",
+    "regexp/regexp_replace.slt:111",
+    "regexp/regexp_replace.slt:116",
+    "regexp/regexp_replace.slt:121"
+  ],
+  "broad_cases": [
+    "regexp/regexp_replace.slt:21",
+    "regexp/regexp_replace.slt:42",
+    "regexp/regexp_replace.slt:61",
+    "regexp/regexp_replace.slt:66",
+    "regexp/regexp_replace.slt:71",
+    "regexp/regexp_replace.slt:76",
+    "regexp/regexp_replace.slt:81",
+    "regexp/regexp_replace.slt:86",
+    "regexp/regexp_replace.slt:91",
+    "regexp/regexp_replace.slt:96",
+    "regexp/regexp_replace.slt:101",
+    "regexp/regexp_replace.slt:106",
+    "regexp/regexp_replace.slt:111",
+    "regexp/regexp_replace.slt:116",
+    "regexp/regexp_replace.slt:121"
+  ],
+  "representative_files": [
+    {
+      "file": "regexp/regexp_replace.slt",
+      "query_basic_cases": 15,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

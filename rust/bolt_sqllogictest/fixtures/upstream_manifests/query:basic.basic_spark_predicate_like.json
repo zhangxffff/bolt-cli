@@ -1,0 +1,55 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:predicate:like",
+  "total_cases": 12,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_127",
+    "eligible_cases": 12,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/predicate/like.slt:26",
+    "spark/predicate/like.slt:31",
+    "spark/predicate/like.slt:36",
+    "spark/predicate/like.slt:41",
+    "spark/predicate/like.slt:46",
+    "spark/predicate/like.slt:51",
+    "spark/predicate/like.slt:56",
+    "spark/predicate/like.slt:61",
+    "spark/predicate/like.slt:66",
+    "spark/predicate/like.slt:71",
+    "spark/predicate/like.slt:76",
+    "spark/predicate/like.slt:81"
+  ],
+  "broad_cases": [
+    "spark/predicate/like.slt:26",
+    "spark/predicate/like.slt:31",
+    "spark/predicate/like.slt:36",
+    "spark/predicate/like.slt:41",
+    "spark/predicate/like.slt:46",
+    "spark/predicate/like.slt:51",
+    "spark/predicate/like.slt:56",
+    "spark/predicate/like.slt:61",
+    "spark/predicate/like.slt:66",
+    "spark/predicate/like.slt:71",
+    "spark/predicate/like.slt:76",
+    "spark/predicate/like.slt:81"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/predicate/like.slt",
+      "query_basic_cases": 12,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
