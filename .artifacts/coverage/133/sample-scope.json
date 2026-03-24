@@ -1,0 +1,23 @@
+{
+  "scope": "sample",
+  "cases": 26,
+  "runnable_cases": 26,
+  "passed_cases": 10,
+  "failed_cases": 16,
+  "skipped_cases": 0,
+  "classified_failures": [
+    {
+      "reason": "invalid_json_contract",
+      "count": 16
+    }
+  ],
+  "top_failure_reasons": [
+    {
+      "reason": "invalid_json_contract",
+      "count": 16
+    }
+  ],
+  "artifacts": [
+    ".artifacts/coverage/133/sample-report.json"
+  ]
+}

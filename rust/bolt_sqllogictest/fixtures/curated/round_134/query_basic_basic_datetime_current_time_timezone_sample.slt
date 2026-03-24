@@ -1,0 +1,51 @@
+query B
+SELECT current_time() = current_time();
+----
+true
+
+query T
+SELECT arrow_typeof(current_time());
+----
+Time64(ns)
+
+query B
+SELECT current_time() = current_time();
+----
+true
+
+query T
+SELECT arrow_typeof(current_time());
+----
+Time64(ns)
+
+query B
+SELECT current_time() = current_time();
+----
+true
+
+query B
+SELECT current_time() = current_time();
+----
+true
+
+query B
+SELECT 
+  current_time() = current_time() AND
+  current_time() = current_time();
+----
+true
+
+query B
+SELECT current_time() = current_time();
+----
+true
+
+query B
+SELECT current_time() = current_time();
+----
+true
+
+query B
+SELECT current_time() = current_time();
+----
+true

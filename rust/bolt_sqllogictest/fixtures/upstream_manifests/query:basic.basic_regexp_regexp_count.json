@@ -1,0 +1,83 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:regexp:regexp_count",
+  "total_cases": 26,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_133",
+    "eligible_cases": 26,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "regexp/regexp_count.slt:24",
+    "regexp/regexp_count.slt:29",
+    "regexp/regexp_count.slt:34",
+    "regexp/regexp_count.slt:39",
+    "regexp/regexp_count.slt:44",
+    "regexp/regexp_count.slt:49",
+    "regexp/regexp_count.slt:66",
+    "regexp/regexp_count.slt:82",
+    "regexp/regexp_count.slt:98",
+    "regexp/regexp_count.slt:115",
+    "regexp/regexp_count.slt:131",
+    "regexp/regexp_count.slt:147",
+    "regexp/regexp_count.slt:164",
+    "regexp/regexp_count.slt:186",
+    "regexp/regexp_count.slt:202",
+    "regexp/regexp_count.slt:218",
+    "regexp/regexp_count.slt:235",
+    "regexp/regexp_count.slt:251",
+    "regexp/regexp_count.slt:267",
+    "regexp/regexp_count.slt:284",
+    "regexp/regexp_count.slt:302",
+    "regexp/regexp_count.slt:307",
+    "regexp/regexp_count.slt:312",
+    "regexp/regexp_count.slt:317",
+    "regexp/regexp_count.slt:325",
+    "regexp/regexp_count.slt:332"
+  ],
+  "broad_cases": [
+    "regexp/regexp_count.slt:24",
+    "regexp/regexp_count.slt:29",
+    "regexp/regexp_count.slt:34",
+    "regexp/regexp_count.slt:39",
+    "regexp/regexp_count.slt:44",
+    "regexp/regexp_count.slt:49",
+    "regexp/regexp_count.slt:66",
+    "regexp/regexp_count.slt:82",
+    "regexp/regexp_count.slt:98",
+    "regexp/regexp_count.slt:115",
+    "regexp/regexp_count.slt:131",
+    "regexp/regexp_count.slt:147",
+    "regexp/regexp_count.slt:164",
+    "regexp/regexp_count.slt:186",
+    "regexp/regexp_count.slt:202",
+    "regexp/regexp_count.slt:218",
+    "regexp/regexp_count.slt:235",
+    "regexp/regexp_count.slt:251",
+    "regexp/regexp_count.slt:267",
+    "regexp/regexp_count.slt:284",
+    "regexp/regexp_count.slt:302",
+    "regexp/regexp_count.slt:307",
+    "regexp/regexp_count.slt:312",
+    "regexp/regexp_count.slt:317",
+    "regexp/regexp_count.slt:325",
+    "regexp/regexp_count.slt:332"
+  ],
+  "representative_files": [
+    {
+      "file": "regexp/regexp_count.slt",
+      "query_basic_cases": 26,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

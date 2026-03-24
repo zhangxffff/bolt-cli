@@ -1,0 +1,285 @@
+query I
+SELECT regexp_count('123123123123123', '(12)3');
+----
+5
+
+query I
+SELECT regexp_count('123123123123', '123', 1);
+----
+4
+
+query I
+SELECT regexp_count('123123123123', '123', 3);
+----
+3
+
+query I
+SELECT regexp_count('123123123123', '123', 33);
+----
+0
+
+query I
+SELECT regexp_count('ABCABCABCABC', 'Abc', 1, '');
+----
+0
+
+query I
+SELECT regexp_count('ABCABCABCABC', 'Abc', 1, 'i');
+----
+4
+
+query I
+SELECT regexp_count(str, '\w') from regexp_test_data;
+----
+0
+3
+3
+3
+3
+3
+4
+4
+10
+6
+4
+7
+
+query I
+SELECT regexp_count(str, '\w{2}', start) from regexp_test_data;
+----
+0
+1
+1
+1
+1
+0
+2
+1
+4
+1
+2
+3
+
+query I
+SELECT regexp_count(str, 'ab', 1, 'i') from regexp_test_data;
+----
+0
+1
+1
+1
+1
+1
+0
+0
+0
+0
+0
+0
+
+query I
+SELECT regexp_count(str, pattern) from regexp_test_data;
+----
+0
+1
+1
+0
+0
+0
+0
+1
+1
+1
+1
+1
+
+query I
+SELECT regexp_count(str, pattern, start) from regexp_test_data;
+----
+0
+1
+1
+0
+0
+0
+0
+0
+1
+1
+1
+1
+
+query I
+SELECT regexp_count(str, pattern, start, flags) from regexp_test_data;
+----
+0
+1
+1
+1
+0
+0
+0
+0
+1
+1
+1
+1
+
+query I
+SELECT regexp_count(arrow_cast(str, 'Utf8'), arrow_cast(pattern, 'LargeUtf8'),  arrow_cast(start, 'Int32'), flags) from regexp_test_data;
+----
+0
+1
+1
+1
+0
+0
+0
+0
+1
+1
+1
+1
+
+query I
+SELECT regexp_count(str, '\w') from t_stringview;
+----
+0
+3
+3
+3
+3
+3
+4
+4
+10
+6
+4
+7
+
+query I
+SELECT regexp_count(str, '\w{2}', start) from t_stringview;
+----
+0
+1
+1
+1
+1
+0
+2
+1
+4
+1
+2
+3
+
+query I
+SELECT regexp_count(str, 'ab', 1, 'i') from t_stringview;
+----
+0
+1
+1
+1
+1
+1
+0
+0
+0
+0
+0
+0
+
+query I
+SELECT regexp_count(str, pattern) from t_stringview;
+----
+0
+1
+1
+0
+0
+0
+0
+1
+1
+1
+1
+1
+
+query I
+SELECT regexp_count(str, pattern, start) from t_stringview;
+----
+0
+1
+1
+0
+0
+0
+0
+0
+1
+1
+1
+1
+
+query I
+SELECT regexp_count(str, pattern, start, flags) from t_stringview;
+----
+0
+1
+1
+1
+0
+0
+0
+0
+1
+1
+1
+1
+
+query I
+SELECT regexp_count(arrow_cast(str, 'Utf8'), arrow_cast(pattern, 'LargeUtf8'),  arrow_cast(start, 'Int32'), flags) from t_stringview;
+----
+0
+1
+1
+1
+0
+0
+0
+0
+1
+1
+1
+1
+
+query I
+SELECT regexp_count(NULL, NULL);
+----
+0
+
+query I
+SELECT regexp_count(NULL, 'a');
+----
+0
+
+query I
+SELECT regexp_count('a', NULL);
+----
+0
+
+query I
+SELECT regexp_count(NULL, NULL, NULL, NULL);
+----
+0
+
+query I
+SELECT regexp_count(str, pattern, start, flags) from empty_table;
+----
+
+query I
+SELECT regexp_count(str, pattern, start, flags) from empty_table;
+----
+0
+0
+0
+0
