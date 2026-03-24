@@ -1,0 +1,2 @@
+query error DataFusion error: Arrow error: Divide by zero error
+SELECT NVL(NULL, 1/0);

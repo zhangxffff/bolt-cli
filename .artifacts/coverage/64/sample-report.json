@@ -1,0 +1,69 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_64/query_error_error_nvl_full.slt",
+  "summary": {
+    "total_cases": 1,
+    "passed_cases": 1,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 0,
+      "compatibility_gap": 0,
+      "runtime_error": 1,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_64/query_error_error_nvl_full.slt",
+      "line_number": 1,
+      "sql": "SELECT NVL(NULL, 1/0);",
+      "expected_category": "error",
+      "actual_category": "runtime_error",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "Exception: BoltRuntimeError\nError Source: RUNTIME\nError Code: NOT_IMPLEMENTED\nReason: Parsing for Substrait type not supported: \nRetriable: False\nFunction: parseType\nFile: /home/zhangxffff/Workspace/bolt/bolt/substrait/SubstraitParser.cpp\nLine: 88\nStack trace:\n# 0  _ZN9bytedance4bolt7process10StackTraceC2Ei\n# 1  _ZN9bytedance4bolt13BoltExceptionC2EPKcmS3_St17basic_string_viewIcSt11char_traitsIcEES7_S7_S7_bNS1_4TypeES7_\n# 2  _ZN9bytedance4bolt6detail13boltCheckFailINS0_16BoltRuntimeErrorERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvRKNS1_17BoltCheckFailArgsET0_\n# 3  _ZN9bytedance4bolt9substrait15SubstraitParser9parseTypeERKN9substrait4TypeE.localalias\n# 4  _ZN9bytedance4bolt9substrait26SubstraitBoltExprConverter10toBoltExprERKN9substrait25Expression_ScalarFunctionERKSt10shared_ptrIKNS0_7RowTypeEE\n# 5  _ZN9bytedance4bolt9substrait26SubstraitBoltExprConverter10toBoltExprERKN9substrait10ExpressionERKSt10shared_ptrIKNS0_7RowTypeEE\n# 6  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait10ProjectRelE\n# 7  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait3RelE\n# 8  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait7RelRootE\n# 9  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait4PlanE\n# 10 _ZNK9bytedance4bolt4tool3cli7runtime11BoltRuntime7executeERKN9substrait4PlanERKSt6vectorINS2_12TableBindingESaISA_EE\n# 11 _ZNK9bytedance4bolt4tool3cli9CliRunner3runERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISA_EE\n# 12 main\n# 13 0x0000000000000000\n# 14 __libc_start_main\n# 15 _start\n",
+      "exit_code": 1
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_64/query_error_error_nvl_full.slt",
+      "summary": {
+        "total_cases": 1,
+        "passed_cases": 1,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 0,
+          "compatibility_gap": 0,
+          "runtime_error": 1,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_64/query_error_error_nvl_full.slt",
+          "line_number": 1,
+          "sql": "SELECT NVL(NULL, 1/0);",
+          "expected_category": "error",
+          "actual_category": "runtime_error",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "Exception: BoltRuntimeError\nError Source: RUNTIME\nError Code: NOT_IMPLEMENTED\nReason: Parsing for Substrait type not supported: \nRetriable: False\nFunction: parseType\nFile: /home/zhangxffff/Workspace/bolt/bolt/substrait/SubstraitParser.cpp\nLine: 88\nStack trace:\n# 0  _ZN9bytedance4bolt7process10StackTraceC2Ei\n# 1  _ZN9bytedance4bolt13BoltExceptionC2EPKcmS3_St17basic_string_viewIcSt11char_traitsIcEES7_S7_S7_bNS1_4TypeES7_\n# 2  _ZN9bytedance4bolt6detail13boltCheckFailINS0_16BoltRuntimeErrorERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvRKNS1_17BoltCheckFailArgsET0_\n# 3  _ZN9bytedance4bolt9substrait15SubstraitParser9parseTypeERKN9substrait4TypeE.localalias\n# 4  _ZN9bytedance4bolt9substrait26SubstraitBoltExprConverter10toBoltExprERKN9substrait25Expression_ScalarFunctionERKSt10shared_ptrIKNS0_7RowTypeEE\n# 5  _ZN9bytedance4bolt9substrait26SubstraitBoltExprConverter10toBoltExprERKN9substrait10ExpressionERKSt10shared_ptrIKNS0_7RowTypeEE\n# 6  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait10ProjectRelE\n# 7  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait3RelE\n# 8  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait7RelRootE\n# 9  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait4PlanE\n# 10 _ZNK9bytedance4bolt4tool3cli7runtime11BoltRuntime7executeERKN9substrait4PlanERKSt6vectorINS2_12TableBindingESaISA_EE\n# 11 _ZNK9bytedance4bolt4tool3cli9CliRunner3runERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISA_EE\n# 12 main\n# 13 0x0000000000000000\n# 14 __libc_start_main\n# 15 _start\n",
+          "exit_code": 1
+        }
+      ]
+    }
+  ]
+}
