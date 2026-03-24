@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "round-summary.schema.json",
+  "title": "Sqllogictest Coverage Round Summary",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "round_id",
+    "target_patterns",
+    "sample_cases",
+    "broad_cases",
+    "runnable_cases",
+    "passed_cases",
+    "failed_cases",
+    "skipped_cases",
+    "classified_failures",
+    "top_failure_reasons",
+    "artifacts",
+    "sample",
+    "broad"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "round_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "sample_cases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "broad_cases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "runnable_cases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "passed_cases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed_cases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skipped_cases": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "classified_failures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reason", "count"],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "top_failure_reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["reason", "count"],
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "new_supported_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "new_todo_patterns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sample": {
+      "$ref": "#/$defs/scopeSummary"
+    },
+    "broad": {
+      "$ref": "#/$defs/scopeSummary"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "scopeSummary": {
+      "type": "object",
+      "required": [
+        "cases",
+        "runnable_cases",
+        "passed_cases",
+        "failed_cases",
+        "skipped_cases",
+        "classified_failures",
+        "top_failure_reasons",
+        "artifacts"
+      ],
+      "properties": {
+        "cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runnable_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "passed_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "classified_failures": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reasonCount"
+          }
+        },
+        "top_failure_reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reasonCount"
+          }
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "reasonCount": {
+      "type": "object",
+      "required": ["reason", "count"],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

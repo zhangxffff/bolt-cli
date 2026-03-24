@@ -1,0 +1,91 @@
+{
+  "artifacts": [
+    "/home/zhangxffff/Workspace/bolt-cli/.artifacts/coverage/001/broad-report.json",
+    "/home/zhangxffff/Workspace/bolt-cli/.artifacts/coverage/001/sample-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      "/home/zhangxffff/Workspace/bolt-cli/.artifacts/coverage/001/broad-report.json"
+    ],
+    "cases": 60,
+    "classified_failures": [
+      {
+        "count": 55,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 2,
+        "reason": "result_mismatch"
+      }
+    ],
+    "failed_cases": 57,
+    "passed_cases": 3,
+    "runnable_cases": 5,
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 55,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 2,
+        "reason": "result_mismatch"
+      }
+    ]
+  },
+  "broad_cases": 60,
+  "classified_failures": [
+    {
+      "count": 55,
+      "reason": "invalid_json_contract"
+    },
+    {
+      "count": 2,
+      "reason": "result_mismatch"
+    }
+  ],
+  "failed_cases": 57,
+  "new_supported_patterns": [],
+  "new_todo_patterns": [],
+  "passed_cases": 3,
+  "round_id": "001",
+  "runnable_cases": 5,
+  "sample": {
+    "artifacts": [
+      "/home/zhangxffff/Workspace/bolt-cli/.artifacts/coverage/001/sample-report.json"
+    ],
+    "cases": 20,
+    "classified_failures": [
+      {
+        "count": 19,
+        "reason": "invalid_json_contract"
+      }
+    ],
+    "failed_cases": 19,
+    "passed_cases": 1,
+    "runnable_cases": 1,
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 19,
+        "reason": "invalid_json_contract"
+      }
+    ]
+  },
+  "sample_cases": 20,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "query:basic"
+  ],
+  "top_failure_reasons": [
+    {
+      "count": 55,
+      "reason": "invalid_json_contract"
+    },
+    {
+      "count": 2,
+      "reason": "result_mismatch"
+    }
+  ]
+}

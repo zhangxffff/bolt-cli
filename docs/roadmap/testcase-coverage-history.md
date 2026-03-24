@@ -17,6 +17,7 @@ Use this template for every new round:
 - Broad cases:
 - Runnable cases:
 - Passed cases:
+- New passes this round:
 - Failed cases:
 - Classified failures:
 - Skipped cases:
@@ -29,3 +30,29 @@ Use this template for every new round:
 ## Baseline
 - No coverage-first rounds recorded yet.
 - Start recording from the first upstream-pattern round, not from the earlier handcrafted smoke-only milestones.
+
+### Round `001`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`
+- Corpus scope: upstream-derived DataFusion sqllogictest `query:basic` slice from [query:basic.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.json)
+- Sample cases: `20`
+- Broad cases: `60`
+- Runnable cases: `5`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `57`
+- Classified failures: `57`
+- Skipped cases: `0`
+- New supported patterns: `query:basic`
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (55)`, `result_mismatch (2)`
+- Related commit: `feat: coverage round 001 support query:basic (+3 pass, +5 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/001/summary.json`
+  - `.artifacts/coverage/001/sample-report.json`
+  - `.artifacts/coverage/001/broad-report.json`
+
+## Commit Rule
+- If a round adds any newly passing testcase, that round must end with a dedicated git commit.
+- The corresponding commit message must include the round id and the coverage delta summary.
+- The `Related commit` field in the round entry should point to that exact commit.

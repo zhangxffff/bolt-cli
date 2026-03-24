@@ -43,6 +43,12 @@ case "$sql" in
   "SELECT 1;")
     printf '%s\n' '{"status":"ok","planner":"datafusion-substrait","message":"planned"}'
     ;;
+  "SELECT 1")
+    printf '%s\n' '{"status":"ok","planner":"datafusion-substrait","message":"planned"}'
+    ;;
+  "SELECT 1+2, 3/4, cos(0)")
+    printf '%s\n' '{"status":"ok","planner":"datafusion-substrait","message":"planned"}'
+    ;;
   "SELEKT 1;")
     printf '%s\n' '{"status":"error","category":"unknown_error","planner":"bolt-cli","message":"parse error"}'
     ;;
@@ -75,6 +81,78 @@ esac
     }
 
     script_path
+}
+
+#[test]
+fn binary_runs_query_basic_fixture_and_prints_machine_readable_report() {
+    let test_dir = TestDir::new();
+    let cli_path = write_stub_cli(&test_dir);
+    let fixture_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("fixtures")
+        .join("curated")
+        .join("query_basic.slt");
+
+    let binary_path = std::env::var("CARGO_BIN_EXE_bolt_sqllogictest")
+        .expect("cargo should provide the bolt_sqllogictest binary path");
+
+    let output = Command::new(binary_path)
+        .arg("--bolt-cli")
+        .arg(&cli_path)
+        .arg("--fixture")
+        .arg(&fixture_path)
+        .output()
+        .expect("binary should run");
+
+    assert!(
+        output.status.success(),
+        "runner should exit successfully: stdout={}, stderr={}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+
+    let report: Value =
+        serde_json::from_slice(&output.stdout).expect("runner should print valid json");
+
+    assert_eq!(report["fixtures"].as_array().map(Vec::len), Some(1));
+    assert_eq!(
+        report["fixtures"][0]["fixture"],
+        fixture_path.display().to_string()
+    );
+    assert_eq!(report["fixtures"][0]["summary"]["total_cases"], 2);
+    assert_eq!(report["fixtures"][0]["summary"]["passed_cases"], 2);
+    assert_eq!(report["fixtures"][0]["summary"]["failed_cases"], 0);
+    assert_eq!(report["fixtures"][0]["summary"]["known_failure_cases"], 0);
+    assert_eq!(
+        report["fixtures"][0]["summary"]["unexpected_failure_cases"],
+        0
+    );
+
+    assert_eq!(report["summary"]["total_cases"], 2);
+    assert_eq!(report["summary"]["passed_cases"], 2);
+    assert_eq!(report["summary"]["failed_cases"], 0);
+    assert_eq!(report["summary"]["known_failure_cases"], 0);
+    assert_eq!(report["summary"]["unexpected_failure_cases"], 0);
+    assert_eq!(report["summary"]["category_counts"]["pass"], 2);
+    assert_eq!(report["summary"]["category_counts"]["frontend_gap"], 0);
+    assert_eq!(report["summary"]["category_counts"]["compatibility_gap"], 0);
+    assert_eq!(report["summary"]["category_counts"]["runtime_error"], 0);
+    assert_eq!(report["summary"]["category_counts"]["protocol_error"], 0);
+    assert_eq!(report["summary"]["category_counts"]["unknown_error"], 0);
+
+    assert_eq!(report["results"].as_array().map(Vec::len), Some(2));
+    assert_eq!(
+        report["results"][0]["fixture"],
+        fixture_path.display().to_string()
+    );
+    assert_eq!(report["results"][0]["expected_category"], "pass");
+    assert_eq!(report["results"][0]["actual_category"], "pass");
+    assert_eq!(report["results"][0]["matched"], true);
+    assert_eq!(report["results"][0]["sql"], "SELECT 1");
+
+    assert_eq!(report["results"][1]["expected_category"], "pass");
+    assert_eq!(report["results"][1]["actual_category"], "pass");
+    assert_eq!(report["results"][1]["matched"], true);
+    assert_eq!(report["results"][1]["sql"], "SELECT 1+2, 3/4, cos(0)");
 }
 
 #[test]
@@ -186,13 +264,14 @@ fn binary_runs_fixture_directory_and_reports_per_fixture_summaries() {
         serde_json::from_slice(&output.stdout).expect("runner should print valid json");
 
     assert_eq!(report["fixture"], fixture_dir.display().to_string());
-    assert_eq!(report["summary"]["total_cases"], 5);
-    assert_eq!(report["summary"]["passed_cases"], 5);
+    assert_eq!(report["summary"]["total_cases"], 7);
+    assert_eq!(report["summary"]["passed_cases"], 7);
     assert_eq!(report["summary"]["failed_cases"], 0);
     assert_eq!(report["summary"]["known_failure_cases"], 2);
     assert_eq!(report["summary"]["unexpected_failure_cases"], 0);
+    assert_eq!(report["summary"]["category_counts"]["pass"], 3);
 
-    assert_eq!(report["fixtures"].as_array().map(Vec::len), Some(2));
+    assert_eq!(report["fixtures"].as_array().map(Vec::len), Some(3));
 
     assert_eq!(
         report["fixtures"][0]["fixture"],
@@ -207,8 +286,14 @@ fn binary_runs_fixture_directory_and_reports_per_fixture_summaries() {
     );
     assert_eq!(report["fixtures"][1]["summary"]["total_cases"], 3);
     assert_eq!(report["fixtures"][1]["summary"]["known_failure_cases"], 2);
+    assert_eq!(
+        report["fixtures"][2]["fixture"],
+        fixture_dir.join("query_basic.slt").display().to_string()
+    );
+    assert_eq!(report["fixtures"][2]["summary"]["total_cases"], 2);
+    assert_eq!(report["fixtures"][2]["summary"]["passed_cases"], 2);
 
-    assert_eq!(report["results"].as_array().map(Vec::len), Some(5));
+    assert_eq!(report["results"].as_array().map(Vec::len), Some(7));
     assert_eq!(
         report["results"][0]["fixture"],
         fixture_dir.join("baseline.slt").display().to_string()
@@ -225,6 +310,12 @@ fn binary_runs_fixture_directory_and_reports_per_fixture_summaries() {
         report["results"][4]["known_failure"]["reason"],
         "curated_protocol_error"
     );
+    assert_eq!(
+        report["results"][5]["fixture"],
+        fixture_dir.join("query_basic.slt").display().to_string()
+    );
+    assert_eq!(report["results"][5]["sql"], "SELECT 1");
+    assert_eq!(report["results"][6]["sql"], "SELECT 1+2, 3/4, cos(0)");
 }
 
 #[test]

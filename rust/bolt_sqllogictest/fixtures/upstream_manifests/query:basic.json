@@ -1,0 +1,177 @@
+{
+  "pattern_id": "query:basic",
+  "total_cases": 10142,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "setup_free_round_robin_top12_zero_error",
+    "eligible_cases": 348,
+    "eligible_files": 12
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/url/try_parse_url.slt:24",
+    "spark/bitwise/bit_count.slt:28",
+    "spark/bitwise/bitwise_not.slt:28",
+    "spark/bitwise/shiftright.slt:28",
+    "spark/bitwise/shiftrightunsigned.slt:28",
+    "spark/math/shiftleft.slt:28",
+    "spark/string/luhn_check.slt:19",
+    "spark/datetime/make_dt_interval.slt:26",
+    "spark/string/substring.slt:19",
+    "spark/datetime/date_diff.slt:19",
+    "spark/json/json_tuple.slt:25",
+    "spark/aggregate/try_sum.slt:18",
+    "spark/url/try_parse_url.slt:29",
+    "spark/bitwise/bit_count.slt:33",
+    "spark/bitwise/bitwise_not.slt:33",
+    "spark/bitwise/shiftright.slt:33",
+    "spark/bitwise/shiftrightunsigned.slt:33",
+    "spark/math/shiftleft.slt:33",
+    "spark/string/luhn_check.slt:25",
+    "spark/datetime/make_dt_interval.slt:33"
+  ],
+  "broad_cases": [
+    "spark/url/try_parse_url.slt:24",
+    "spark/bitwise/bit_count.slt:28",
+    "spark/bitwise/bitwise_not.slt:28",
+    "spark/bitwise/shiftright.slt:28",
+    "spark/bitwise/shiftrightunsigned.slt:28",
+    "spark/math/shiftleft.slt:28",
+    "spark/string/luhn_check.slt:19",
+    "spark/datetime/make_dt_interval.slt:26",
+    "spark/string/substring.slt:19",
+    "spark/datetime/date_diff.slt:19",
+    "spark/json/json_tuple.slt:25",
+    "spark/aggregate/try_sum.slt:18",
+    "spark/url/try_parse_url.slt:29",
+    "spark/bitwise/bit_count.slt:33",
+    "spark/bitwise/bitwise_not.slt:33",
+    "spark/bitwise/shiftright.slt:33",
+    "spark/bitwise/shiftrightunsigned.slt:33",
+    "spark/math/shiftleft.slt:33",
+    "spark/string/luhn_check.slt:25",
+    "spark/datetime/make_dt_interval.slt:33",
+    "spark/string/substring.slt:24",
+    "spark/datetime/date_diff.slt:24",
+    "spark/json/json_tuple.slt:31",
+    "spark/aggregate/try_sum.slt:23",
+    "spark/url/try_parse_url.slt:34",
+    "spark/bitwise/bit_count.slt:38",
+    "spark/bitwise/bitwise_not.slt:38",
+    "spark/bitwise/shiftright.slt:38",
+    "spark/bitwise/shiftrightunsigned.slt:38",
+    "spark/math/shiftleft.slt:38",
+    "spark/string/luhn_check.slt:31",
+    "spark/datetime/make_dt_interval.slt:40",
+    "spark/string/substring.slt:29",
+    "spark/datetime/date_diff.slt:29",
+    "spark/json/json_tuple.slt:37",
+    "spark/aggregate/try_sum.slt:28",
+    "spark/url/try_parse_url.slt:39",
+    "spark/bitwise/bit_count.slt:43",
+    "spark/bitwise/bitwise_not.slt:43",
+    "spark/bitwise/shiftright.slt:44",
+    "spark/bitwise/shiftrightunsigned.slt:44",
+    "spark/math/shiftleft.slt:44",
+    "spark/string/luhn_check.slt:36",
+    "spark/datetime/make_dt_interval.slt:46",
+    "spark/string/substring.slt:35",
+    "spark/datetime/date_diff.slt:34",
+    "spark/json/json_tuple.slt:43",
+    "spark/aggregate/try_sum.slt:33",
+    "spark/url/try_parse_url.slt:44",
+    "spark/bitwise/bit_count.slt:48",
+    "spark/bitwise/bitwise_not.slt:48",
+    "spark/bitwise/shiftright.slt:49",
+    "spark/bitwise/shiftrightunsigned.slt:49",
+    "spark/math/shiftleft.slt:49",
+    "spark/string/luhn_check.slt:41",
+    "spark/datetime/make_dt_interval.slt:51",
+    "spark/string/substring.slt:40",
+    "spark/datetime/date_diff.slt:40",
+    "spark/json/json_tuple.slt:49",
+    "spark/aggregate/try_sum.slt:38"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/url/try_parse_url.slt",
+      "basic_cases": 45,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/bitwise/bit_count.slt",
+      "basic_cases": 42,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/bitwise/bitwise_not.slt",
+      "basic_cases": 34,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/bitwise/shiftright.slt",
+      "basic_cases": 33,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/bitwise/shiftrightunsigned.slt",
+      "basic_cases": 32,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/math/shiftleft.slt",
+      "basic_cases": 31,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/string/luhn_check.slt",
+      "basic_cases": 26,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/datetime/make_dt_interval.slt",
+      "basic_cases": 22,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/string/substring.slt",
+      "basic_cases": 22,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/datetime/date_diff.slt",
+      "basic_cases": 21,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/json/json_tuple.slt",
+      "basic_cases": 20,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/aggregate/try_sum.slt",
+      "basic_cases": 20,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "The slice is setup-free and deterministic, but it still spans multiple function families and type signatures, so semantic gaps can vary by file even without catalog or multi-statement setup."
+  }
+}

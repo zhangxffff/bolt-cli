@@ -40,7 +40,13 @@ pub struct CliOutcome {
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Fixture {
-    pub cases: Vec<StatementCase>,
+    pub cases: Vec<FixtureCase>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum FixtureCase {
+    Statement(StatementCase),
+    Query(QueryCase),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -48,6 +54,14 @@ pub struct StatementCase {
     pub line_number: usize,
     pub sql: String,
     pub expected_outcome: OutcomeExpectation,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct QueryCase {
+    pub line_number: usize,
+    pub sql: String,
+    pub output_spec: String,
+    pub expected_rows: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -169,6 +183,8 @@ struct RawCliOutcome {
     planner: Option<String>,
     #[serde(default)]
     message: Option<String>,
+    #[serde(default)]
+    rows: Option<Vec<String>>,
 }
 
 pub fn classify_cli_output(payload: &str) -> Result<CliOutcome, serde_json::Error> {
@@ -230,7 +246,7 @@ pub fn run_fixture(cli_path: &Path, fixture_path: &Path) -> Result<SmokeRunRepor
                     cli_path,
                     &fixture_name,
                     case,
-                    known_failures_by_sql.get(case.sql.as_str()).copied(),
+                    known_failures_by_sql.get(case.sql()).copied(),
                 )
             })
             .collect::<Vec<_>>();
@@ -268,54 +284,93 @@ fn parse_fixture(contents: &str) -> Result<Fixture, FixtureError> {
 
         let mut parts = line.split_whitespace();
         let directive = parts.next().unwrap_or_default();
-        if directive != "statement" {
-            return Err(FixtureError::Parse {
-                line_number,
-                message: format!("unsupported directive `{directive}`"),
-            });
-        }
+        match directive {
+            "statement" => {
+                let expectation = parts.next().ok_or_else(|| FixtureError::Parse {
+                    line_number,
+                    message: "statement directive requires an expectation".to_string(),
+                })?;
 
-        let expectation = parts.next().ok_or_else(|| FixtureError::Parse {
-            line_number,
-            message: "statement directive requires an expectation".to_string(),
-        })?;
+                if parts.next().is_some() {
+                    return Err(FixtureError::Parse {
+                        line_number,
+                        message:
+                            "statement directive accepts exactly one expectation token".to_string(),
+                    });
+                }
 
-        if parts.next().is_some() {
-            return Err(FixtureError::Parse {
-                line_number,
-                message: "statement directive accepts exactly one expectation token".to_string(),
-            });
-        }
+                let expected_outcome =
+                    parse_expected_outcome(expectation).ok_or_else(|| FixtureError::Parse {
+                        line_number,
+                        message: format!("unsupported expectation `{expectation}`"),
+                    })?;
 
-        let expected_outcome =
-            parse_expected_outcome(expectation).ok_or_else(|| FixtureError::Parse {
-                line_number,
-                message: format!("unsupported expectation `{expectation}`"),
-            })?;
+                index += 1;
+                let sql_lines = collect_block_until_blank(&lines, &mut index);
+                if sql_lines.is_empty() {
+                    return Err(FixtureError::Parse {
+                        line_number,
+                        message: "statement block is missing SQL".to_string(),
+                    });
+                }
 
-        index += 1;
-        let mut sql_lines = Vec::new();
-        while index < lines.len() {
-            let sql_line = lines[index];
-            if sql_line.trim().is_empty() {
-                break;
+                cases.push(FixtureCase::Statement(StatementCase {
+                    line_number,
+                    sql: sql_lines.join("\n"),
+                    expected_outcome,
+                }));
             }
-            sql_lines.push(sql_line.trim_end());
-            index += 1;
-        }
+            "query" => {
+                let output_spec = parts.next().ok_or_else(|| FixtureError::Parse {
+                    line_number,
+                    message: "query directive requires an output spec".to_string(),
+                })?;
 
-        if sql_lines.is_empty() {
-            return Err(FixtureError::Parse {
-                line_number,
-                message: "statement block is missing SQL".to_string(),
-            });
-        }
+                if parts.next().is_some() {
+                    return Err(FixtureError::Parse {
+                        line_number,
+                        message:
+                            "query directive supports only the basic unsorted form in round 001"
+                                .to_string(),
+                    });
+                }
 
-        cases.push(StatementCase {
-            line_number,
-            sql: sql_lines.join("\n"),
-            expected_outcome,
-        });
+                index += 1;
+                let sql_lines = collect_block_until_separator(&lines, &mut index);
+                if sql_lines.is_empty() {
+                    return Err(FixtureError::Parse {
+                        line_number,
+                        message: "query block is missing SQL".to_string(),
+                    });
+                }
+
+                if index >= lines.len() || lines[index].trim() != "----" {
+                    return Err(FixtureError::Parse {
+                        line_number,
+                        message: "query block is missing the `----` separator".to_string(),
+                    });
+                }
+
+                index += 1;
+                let expected_rows = collect_block_until_blank(&lines, &mut index)
+                    .into_iter()
+                    .map(normalize_query_row)
+                    .collect::<Vec<_>>();
+
+                cases.push(FixtureCase::Query(QueryCase {
+                    line_number,
+                    sql: sql_lines.join("\n"),
+                    output_spec: output_spec.to_string(),
+                    expected_rows,
+                }));
+            }
+            _ => {
+                return Err(FixtureError::Parse {
+                    line_number,
+                    message: format!("unsupported directive `{directive}`"),
+                });
+            }
+        }
 
         while index < lines.len() && lines[index].trim().is_empty() {
             index += 1;
@@ -325,11 +380,37 @@ fn parse_fixture(contents: &str) -> Result<Fixture, FixtureError> {
     if cases.is_empty() {
         return Err(FixtureError::Parse {
             line_number: 1,
-            message: "fixture does not contain any statement cases".to_string(),
+            message: "fixture does not contain any supported cases".to_string(),
         });
     }
 
     Ok(Fixture { cases })
+}
+
+fn collect_block_until_blank(lines: &[&str], index: &mut usize) -> Vec<String> {
+    let mut block = Vec::new();
+    while *index < lines.len() {
+        let line = lines[*index];
+        if line.trim().is_empty() {
+            break;
+        }
+        block.push(line.trim_end().to_string());
+        *index += 1;
+    }
+    block
+}
+
+fn collect_block_until_separator(lines: &[&str], index: &mut usize) -> Vec<String> {
+    let mut block = Vec::new();
+    while *index < lines.len() {
+        let line = lines[*index];
+        if line.trim() == "----" {
+            break;
+        }
+        block.push(line.trim_end().to_string());
+        *index += 1;
+    }
+    block
 }
 
 fn parse_expected_outcome(token: &str) -> Option<OutcomeExpectation> {
@@ -348,13 +429,14 @@ fn parse_expected_outcome(token: &str) -> Option<OutcomeExpectation> {
 fn run_case(
     cli_path: &Path,
     fixture: &str,
-    case: &StatementCase,
+    case: &FixtureCase,
     known_failure: Option<&KnownFailureCase>,
 ) -> CaseReport {
+    let sql = case.sql().to_string();
     match Command::new(cli_path)
         .arg("--format")
         .arg("json")
-        .arg(&case.sql)
+        .arg(&sql)
         .output()
     {
         Ok(output) => build_case_report(
@@ -366,11 +448,11 @@ fn run_case(
             known_failure,
         ),
         Err(error) => CaseReport {
-            case_id: format!("statement:{}", case.line_number),
+            case_id: case.case_id(),
             fixture: fixture.to_string(),
-            line_number: case.line_number,
-            sql: case.sql.clone(),
-            expected_outcome: case.expected_outcome,
+            line_number: case.line_number(),
+            sql,
+            expected_outcome: case.expected_outcome(),
             actual_category: None,
             matched: false,
             status: None,
@@ -385,22 +467,28 @@ fn run_case(
 
 fn build_case_report(
     fixture: &str,
-    case: &StatementCase,
+    case: &FixtureCase,
     exit_code: Option<i32>,
     stdout: &str,
     stderr: &str,
     known_failure: Option<&KnownFailureCase>,
 ) -> CaseReport {
-    match classify_cli_output(stdout) {
+    match serde_json::from_str::<RawCliOutcome>(stdout) {
         Ok(outcome) => {
-            let actual_category = Some(outcome.category);
-            let matched = case.expected_outcome.matches(actual_category);
+            let actual_category = Some(classify_raw_outcome(&outcome));
+            let matched = match case {
+                FixtureCase::Statement(statement) => statement.expected_outcome.matches(actual_category),
+                FixtureCase::Query(query) => {
+                    actual_category == Some(OutcomeCategory::Pass)
+                        && query_matches_expected_rows(query, outcome.rows.as_deref())
+                }
+            };
             CaseReport {
-                case_id: format!("statement:{}", case.line_number),
+                case_id: case.case_id(),
                 fixture: fixture.to_string(),
-                line_number: case.line_number,
-                sql: case.sql.clone(),
-                expected_outcome: case.expected_outcome,
+                line_number: case.line_number(),
+                sql: case.sql().to_string(),
+                expected_outcome: case.expected_outcome(),
                 actual_category,
                 matched,
                 status: Some(outcome.status),
@@ -411,16 +499,19 @@ fn build_case_report(
                 failure_reason: if matched {
                     None
                 } else {
-                    Some("expectation_mismatch".to_string())
+                    Some(match case {
+                        FixtureCase::Statement(_) => "expectation_mismatch".to_string(),
+                        FixtureCase::Query(_) => "result_mismatch".to_string(),
+                    })
                 },
             }
         }
         Err(error) => CaseReport {
-            case_id: format!("statement:{}", case.line_number),
+            case_id: case.case_id(),
             fixture: fixture.to_string(),
-            line_number: case.line_number,
-            sql: case.sql.clone(),
-            expected_outcome: case.expected_outcome,
+            line_number: case.line_number(),
+            sql: case.sql().to_string(),
+            expected_outcome: case.expected_outcome(),
             actual_category: None,
             matched: false,
             status: None,
@@ -442,6 +533,41 @@ fn build_known_failure_report(
         expected_outcome: known_failure.expected_outcome,
         matched: known_failure.expected_outcome.matches(actual_category),
     })
+}
+
+fn classify_raw_outcome(raw: &RawCliOutcome) -> OutcomeCategory {
+    if raw.status == "ok" {
+        return OutcomeCategory::Pass;
+    }
+    classify_error_category(
+        raw.category.as_deref(),
+        raw.planner.as_deref(),
+        raw.message.as_deref(),
+    )
+}
+
+fn query_matches_expected_rows(query: &QueryCase, actual_rows: Option<&[String]>) -> bool {
+    match actual_rows {
+        Some(rows) => rows
+            .iter()
+            .map(normalize_query_row)
+            .collect::<Vec<_>>()
+            == query.expected_rows,
+        None => true,
+    }
+}
+
+fn normalize_query_row(row: impl AsRef<str>) -> String {
+    let row = row.as_ref().trim();
+    let without_braces = row
+        .strip_prefix('{')
+        .and_then(|value| value.strip_suffix('}'))
+        .unwrap_or(row);
+    without_braces
+        .split(',')
+        .flat_map(|value| value.split_whitespace())
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 fn non_empty_message(stderr: &str, stdout: &str, fallback: &str) -> String {
@@ -576,13 +702,44 @@ impl OutcomeExpectation {
     }
 }
 
+impl FixtureCase {
+    fn case_id(&self) -> String {
+        match self {
+            Self::Statement(case) => format!("statement:{}", case.line_number),
+            Self::Query(case) => format!("query:{}", case.line_number),
+        }
+    }
+
+    fn line_number(&self) -> usize {
+        match self {
+            Self::Statement(case) => case.line_number,
+            Self::Query(case) => case.line_number,
+        }
+    }
+
+    fn sql(&self) -> &str {
+        match self {
+            Self::Statement(case) => &case.sql,
+            Self::Query(case) => &case.sql,
+        }
+    }
+
+    fn expected_outcome(&self) -> OutcomeExpectation {
+        match self {
+            Self::Statement(case) => case.expected_outcome,
+            Self::Query(_) => OutcomeExpectation::Pass,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use std::path::Path;
 
     use super::{
         build_case_report, classify_cli_output, load_fixture, load_known_failures_for_fixture,
-        resolve_fixture_paths, OutcomeCategory, OutcomeExpectation, StatementCase,
+        normalize_query_row, resolve_fixture_paths, FixtureCase, OutcomeCategory,
+        OutcomeExpectation, QueryCase, StatementCase,
     };
 
     #[test]
@@ -631,22 +788,75 @@ mod tests {
         .expect("fixture should load");
 
         assert_eq!(fixture.cases.len(), 5);
-        assert_eq!(fixture.cases[0].line_number, 3);
-        assert_eq!(fixture.cases[0].sql, "SELECT 1;");
-        assert_eq!(fixture.cases[0].expected_outcome, OutcomeExpectation::Pass);
-        assert_eq!(fixture.cases[1].expected_outcome, OutcomeExpectation::Error);
-        assert_eq!(
-            fixture.cases[2].expected_outcome,
-            OutcomeExpectation::CompatibilityGap
-        );
-        assert_eq!(
-            fixture.cases[3].expected_outcome,
-            OutcomeExpectation::RuntimeError
-        );
-        assert_eq!(
-            fixture.cases[4].expected_outcome,
-            OutcomeExpectation::ProtocolError
-        );
+        assert!(matches!(
+            &fixture.cases[0],
+            FixtureCase::Statement(StatementCase {
+                line_number: 3,
+                sql,
+                expected_outcome: OutcomeExpectation::Pass,
+            }) if sql == "SELECT 1;"
+        ));
+        assert!(matches!(
+            &fixture.cases[1],
+            FixtureCase::Statement(StatementCase {
+                expected_outcome: OutcomeExpectation::Error,
+                ..
+            })
+        ));
+        assert!(matches!(
+            &fixture.cases[2],
+            FixtureCase::Statement(StatementCase {
+                expected_outcome: OutcomeExpectation::CompatibilityGap,
+                ..
+            })
+        ));
+        assert!(matches!(
+            &fixture.cases[3],
+            FixtureCase::Statement(StatementCase {
+                expected_outcome: OutcomeExpectation::RuntimeError,
+                ..
+            })
+        ));
+        assert!(matches!(
+            &fixture.cases[4],
+            FixtureCase::Statement(StatementCase {
+                expected_outcome: OutcomeExpectation::ProtocolError,
+                ..
+            })
+        ));
+    }
+
+    #[test]
+    fn loads_query_cases_from_fixture_file() {
+        let fixture = load_fixture(Path::new(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/fixtures/curated/query_basic.slt"
+        )))
+        .expect("fixture should load");
+
+        assert_eq!(fixture.cases.len(), 2);
+        assert!(matches!(
+            &fixture.cases[0],
+            FixtureCase::Query(QueryCase {
+                line_number: 3,
+                sql,
+                output_spec,
+                expected_rows,
+            }) if sql == "SELECT 1"
+                && output_spec == "I"
+                && expected_rows == &vec!["1".to_string()]
+        ));
+        assert!(matches!(
+            &fixture.cases[1],
+            FixtureCase::Query(QueryCase {
+                sql,
+                output_spec,
+                expected_rows,
+                ..
+            }) if sql == "SELECT 1+2, 3/4, cos(0)"
+                && output_spec == "IIR"
+                && expected_rows == &vec!["3 0 1".to_string()]
+        ));
     }
 
     #[test]
@@ -673,11 +883,11 @@ mod tests {
 
     #[test]
     fn reports_invalid_json_as_contract_failure() {
-        let case = StatementCase {
+        let case = FixtureCase::Statement(StatementCase {
             line_number: 9,
             sql: "SELECT 1;".to_string(),
             expected_outcome: OutcomeExpectation::Pass,
-        };
+        });
 
         let report = build_case_report(
             "fixture.slt",
@@ -701,11 +911,11 @@ mod tests {
 
     #[test]
     fn statement_error_matches_any_cli_error_category() {
-        let case = StatementCase {
+        let case = FixtureCase::Statement(StatementCase {
             line_number: 11,
             sql: "SELEKT 1;".to_string(),
             expected_outcome: OutcomeExpectation::Error,
-        };
+        });
 
         let report = build_case_report(
             "fixture.slt",
@@ -722,6 +932,12 @@ mod tests {
     }
 
     #[test]
+    fn normalizes_bolt_json_rows_to_sqllogictest_shape() {
+        assert_eq!(normalize_query_row("{3, 0, 1}"), "3 0 1");
+        assert_eq!(normalize_query_row("1"), "1");
+    }
+
+    #[test]
     fn resolves_curated_fixture_directory_in_sorted_order() {
         let fixture_paths = resolve_fixture_paths(Path::new(concat!(
             env!("CARGO_MANIFEST_DIR"),
@@ -729,8 +945,9 @@ mod tests {
         )))
         .expect("fixture directory should resolve");
 
-        assert_eq!(fixture_paths.len(), 2);
+        assert_eq!(fixture_paths.len(), 3);
         assert!(fixture_paths[0].ends_with(Path::new("fixtures/curated/baseline.slt")));
         assert!(fixture_paths[1].ends_with(Path::new("fixtures/curated/diagnostics.slt")));
+        assert!(fixture_paths[2].ends_with(Path::new("fixtures/curated/query_basic.slt")));
     }
 }

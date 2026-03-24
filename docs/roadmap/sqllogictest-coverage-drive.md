@@ -89,6 +89,11 @@ Each round follows the same sequence:
 - append round metrics to [Testcase Coverage History](./testcase-coverage-history.md)
 - append deferred patterns to [Testcase Pattern TODO](./testcase-pattern-todo.md)
 
+7. Commit
+- if the round produces any newly passing testcase, create a git commit immediately
+- do not batch multiple successful rounds into one commit
+- if a round produces only docs/TODO updates and zero new passing testcases, a commit is optional
+
 ## Fast Coverage Measurement
 To keep the loop short, coverage measurement should happen in three layers:
 
@@ -159,6 +164,23 @@ Required fields:
 ### Human Output
 - append one section to [Testcase Coverage History](./testcase-coverage-history.md)
 
+### Version Control Output
+- when `passed_cases` increases or a previously failing testcase becomes passing, create one commit for that round
+- include the round details directly in the commit message
+
+Recommended commit format:
+
+Subject:
+- `feat: coverage round <round-id> support <pattern-id> (+<new-pass> pass, +<new-runnable> runnable)`
+
+Body:
+- `Patterns:` active pattern ids
+- `Sample:` sample case counts and pass rate
+- `Broad:` broad case counts and pass rate
+- `Delta:` new runnable, new pass, new TODO pattern counts
+- `Top failures:` dominant remaining reasons
+- `Artifacts:` summary JSON path and history section reference
+
 ## Subagent Decomposition
 ### Subagent A: Corpus Miner
 Write scope:
@@ -214,6 +236,7 @@ Responsibilities:
 - choose the active pattern
 - resolve conflicts between workers
 - integrate and verify returned slices
+- enforce the commit rule when a round adds new passing testcases
 
 ## Initial Task Queue
 ### Round 1

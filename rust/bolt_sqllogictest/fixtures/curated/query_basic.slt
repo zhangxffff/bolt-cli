@@ -1,0 +1,11 @@
+# Curated upstream-derived query:basic fixture.
+
+query I
+SELECT 1
+----
+1
+
+query IIR
+SELECT 1+2, 3/4, cos(0)
+----
+3 0 1
