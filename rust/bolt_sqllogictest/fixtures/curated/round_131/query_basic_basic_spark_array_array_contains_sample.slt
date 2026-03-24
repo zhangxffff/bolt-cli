@@ -1,0 +1,82 @@
+query B
+SELECT array_contains(array(1, 2, 3), 2);
+----
+true
+
+query B
+SELECT array_contains(array(1, 2, 3), 4);
+----
+false
+
+query B
+SELECT array_contains(array(1, NULL, 3), 2);
+----
+NULL
+
+query B
+SELECT array_contains(array(1, NULL, 3), 1);
+----
+true
+
+query B
+SELECT array_contains(array(1, NULL, 3), 3);
+----
+true
+
+query B
+SELECT array_contains(NULL, 1);
+----
+NULL
+
+query B
+SELECT array_contains(array(1, 2, 3), NULL);
+----
+NULL
+
+query B
+SELECT array_contains(array(), 1);
+----
+false
+
+query B
+SELECT array_contains(array(NULL, NULL), 1);
+----
+NULL
+
+query B
+SELECT array_contains(array('a', 'b', 'c'), 'b');
+----
+true
+
+query B
+SELECT array_contains(array('a', 'b', 'c'), 'd');
+----
+false
+
+query B
+SELECT array_contains(array('a', NULL, 'c'), 'd');
+----
+NULL
+
+query IBB
+SELECT column1,
+       array_contains(column2, column3),
+       array_contains(column2, 10)
+FROM test_arrays
+ORDER BY column1;
+----
+1 false false
+2 NULL NULL
+3 false false
+4 NULL NULL
+5 true true
+
+query B
+SELECT array_contains(array(array(1, 2), array(3, 4)), array(3, 4));
+----
+true
+
+query B
+SELECT array_contains(array(array(1, 2), array(3, 4)), array(5, 6));
+----
+false
