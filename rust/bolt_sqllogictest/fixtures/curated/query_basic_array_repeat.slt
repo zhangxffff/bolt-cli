@@ -1,0 +1,71 @@
+# Curated upstream-derived query:basic array_repeat fixture.
+
+query T
+SELECT array_repeat('ab'::string, 3::int)
+----
+[ab ab ab]
+
+query T
+SELECT array_repeat('ab'::string, 2::int)
+----
+[ab ab]
+
+query T
+SELECT array_repeat('ab'::string, 1::int)
+----
+[ab]
+
+query T
+SELECT array_repeat('ab'::string, 0::int)
+----
+[]
+
+query T
+SELECT array_repeat(3::int, 3::int)
+----
+[3 3 3]
+
+query T
+SELECT array_repeat(3::int, 2::int)
+----
+[3 3]
+
+query T
+SELECT array_repeat(3::int, 1::int)
+----
+[3]
+
+query T
+SELECT array_repeat(3::int, 0::int)
+----
+[]
+
+query T
+SELECT array_repeat(array(1::int, 2::int), 2::int)
+----
+[[1 2] [1 2]]
+
+query T
+SELECT array_repeat(array(1::int, 2::int), 1::int)
+----
+[[1 2]]
+
+query T
+SELECT array_repeat(array(1::int, 2::int), 0::int)
+----
+[]
+
+query T
+SELECT array_repeat(NULL::int, 3::int)
+----
+[NULL NULL NULL]
+
+query T
+SELECT array_repeat(NULL::int, 1::int)
+----
+[NULL]
+
+query T
+SELECT array_repeat(NULL::int, 0::int)
+----
+[]

@@ -666,6 +666,9 @@ fn query_matches_expected_rows(query: &QueryCase, actual_rows: Option<&[String]>
 
 fn normalize_query_row(row: impl AsRef<str>) -> String {
     let row = row.as_ref().trim();
+    if let Some(normalized_array) = normalize_velox_array_row(row) {
+        return normalized_array;
+    }
     let without_braces = row
         .strip_prefix('{')
         .and_then(|value| value.strip_suffix('}'))
@@ -682,6 +685,79 @@ fn normalize_query_row(row: impl AsRef<str>) -> String {
         return "NULL".to_string();
     }
     normalized
+}
+
+fn normalize_velox_array_row(row: &str) -> Option<String> {
+    let payload = velox_counted_array_payload(row)?;
+    Some(format!("[{}]", normalize_velox_array_items(payload)))
+}
+
+fn velox_counted_array_payload(row: &str) -> Option<&str> {
+    let inner = row
+        .strip_prefix('{')
+        .and_then(|value| value.strip_suffix('}'))
+        .unwrap_or(row);
+    let marker = " elements starting at ";
+    let marker_index = inner.find(marker)?;
+    let payload = inner[marker_index + marker.len()..]
+        .split_once(' ')
+        .map(|(_, value)| value)?;
+    payload.strip_prefix('{')?.strip_suffix('}')
+}
+
+fn normalize_velox_array_items(payload: &str) -> String {
+    let payload = payload.trim();
+    if payload.is_empty() {
+        return String::new();
+    }
+
+    split_top_level_items(payload)
+        .into_iter()
+        .map(normalize_velox_array_item)
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+fn split_top_level_items(payload: &str) -> Vec<&str> {
+    let mut items = Vec::new();
+    let mut brace_depth = 0usize;
+    let mut start = 0usize;
+    let bytes = payload.as_bytes();
+    let mut index = 0usize;
+
+    while index < bytes.len() {
+        match bytes[index] {
+            b'{' => brace_depth += 1,
+            b'}' => brace_depth = brace_depth.saturating_sub(1),
+            b',' if brace_depth == 0 => {
+                let next_is_space = bytes.get(index + 1) == Some(&b' ');
+                if next_is_space {
+                    items.push(payload[start..index].trim());
+                    start = index + 2;
+                    index += 1;
+                }
+            }
+            _ => {}
+        }
+        index += 1;
+    }
+
+    items.push(payload[start..].trim());
+    items
+}
+
+fn normalize_velox_array_item(item: &str) -> String {
+    let item = item.trim();
+    if item.eq_ignore_ascii_case("null") {
+        return "NULL".to_string();
+    }
+    if let Some(payload) = velox_counted_array_payload(item) {
+        return format!("[{}]", normalize_velox_array_items(payload));
+    }
+    if let Some(inner) = item.strip_prefix('{').and_then(|value| value.strip_suffix('}')) {
+        return format!("[{}]", normalize_velox_array_items(inner));
+    }
+    item.to_string()
 }
 
 fn non_empty_message(stderr: &str, stdout: &str, fallback: &str) -> String {
@@ -1051,6 +1127,27 @@ mod tests {
         assert_eq!(normalize_query_row("1"), "1");
         assert_eq!(normalize_query_row("{}"), "(empty)");
         assert_eq!(normalize_query_row("{null}"), "NULL");
+        assert_eq!(
+            normalize_query_row("{2 elements starting at 0 {123, 123}}"),
+            "[123 123]"
+        );
+        assert_eq!(
+            normalize_query_row(
+                "{3 elements starting at 0 {{123, 123}, {123, 123}, {123, 123}}}"
+            ),
+            "[[123 123] [123 123] [123 123]]"
+        );
+        assert_eq!(normalize_query_row("{0 elements starting at 0 {}}"), "[]");
+        assert_eq!(
+            normalize_query_row("{2 elements starting at 0 {{NULL}, {NULL}}}"),
+            "[[NULL] [NULL]]"
+        );
+        assert_eq!(
+            normalize_query_row(
+                "{2 elements starting at 0 {2 elements starting at 0 {123, 123}, 2 elements starting at 2 {123, 123}}}"
+            ),
+            "[[123 123] [123 123]]"
+        );
     }
 
     #[test]
@@ -1061,28 +1158,32 @@ mod tests {
         )))
         .expect("fixture directory should resolve");
 
-        assert_eq!(fixture_paths.len(), 8);
+        assert_eq!(fixture_paths.len(), 9);
         assert!(fixture_paths[0].ends_with(Path::new("fixtures/curated/baseline.slt")));
         assert!(fixture_paths[1].ends_with(Path::new("fixtures/curated/diagnostics.slt")));
         assert!(fixture_paths[2].ends_with(Path::new("fixtures/curated/query_basic.slt")));
         assert!(
             fixture_paths[3]
-                .ends_with(Path::new("fixtures/curated/query_basic_ascii.slt"))
+                .ends_with(Path::new("fixtures/curated/query_basic_array_repeat.slt"))
         );
         assert!(
             fixture_paths[4]
-                .ends_with(Path::new("fixtures/curated/query_basic_concat.slt"))
+                .ends_with(Path::new("fixtures/curated/query_basic_ascii.slt"))
         );
         assert!(
             fixture_paths[5]
-                .ends_with(Path::new("fixtures/curated/query_basic_length_family.slt"))
+                .ends_with(Path::new("fixtures/curated/query_basic_concat.slt"))
         );
         assert!(
             fixture_paths[6]
-                .ends_with(Path::new("fixtures/curated/query_basic_substring_full.slt"))
+                .ends_with(Path::new("fixtures/curated/query_basic_length_family.slt"))
         );
         assert!(
             fixture_paths[7]
+                .ends_with(Path::new("fixtures/curated/query_basic_substring_full.slt"))
+        );
+        assert!(
+            fixture_paths[8]
                 .ends_with(Path::new("fixtures/curated/query_basic_substring_sample.slt"))
         );
     }

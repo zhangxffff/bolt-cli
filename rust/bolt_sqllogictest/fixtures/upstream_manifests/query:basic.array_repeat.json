@@ -1,0 +1,50 @@
+{
+  "broad_cases": [
+    "spark/array/array_repeat.slt:3",
+    "spark/array/array_repeat.slt:8",
+    "spark/array/array_repeat.slt:13",
+    "spark/array/array_repeat.slt:18",
+    "spark/array/array_repeat.slt:23",
+    "spark/array/array_repeat.slt:28",
+    "spark/array/array_repeat.slt:33",
+    "spark/array/array_repeat.slt:38",
+    "spark/array/array_repeat.slt:43",
+    "spark/array/array_repeat.slt:48",
+    "spark/array/array_repeat.slt:53",
+    "spark/array/array_repeat.slt:58",
+    "spark/array/array_repeat.slt:63",
+    "spark/array/array_repeat.slt:68"
+  ],
+  "estimated_risk": "low",
+  "excluded_patterns": [
+    "none"
+  ],
+  "pattern_id": "query:basic",
+  "representative_files": [
+    {
+      "basic_cases": 14,
+      "file": "spark/array/array_repeat.slt",
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "sample_cases": [
+    "spark/array/array_repeat.slt:3",
+    "spark/array/array_repeat.slt:8",
+    "spark/array/array_repeat.slt:13",
+    "spark/array/array_repeat.slt:18",
+    "spark/array/array_repeat.slt:23",
+    "spark/array/array_repeat.slt:28",
+    "spark/array/array_repeat.slt:33",
+    "spark/array/array_repeat.slt:38",
+    "spark/array/array_repeat.slt:43",
+    "spark/array/array_repeat.slt:48",
+    "spark/array/array_repeat.slt:53",
+    "spark/array/array_repeat.slt:58",
+    "spark/array/array_repeat.slt:63",
+    "spark/array/array_repeat.slt:68"
+  ],
+  "setup_flags": [],
+  "subpattern_id": "spark:array:array_repeat",
+  "total_cases": 14
+}

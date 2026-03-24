@@ -21,6 +21,7 @@ Captured at: 2026-03-24 UTC
 - Coverage-first Round `003` now pivots to the setup-free `spark:string:length_family` sub-slice of `query:basic`, with a third baseline recorded under `.artifacts/coverage/003/summary.json`.
 - Coverage-first Round `004` now pivots to the setup-free `spark:string:concat` sub-slice of `query:basic`, with a fourth baseline recorded under `.artifacts/coverage/004/summary.json`.
 - Coverage-first Round `005` now pivots to the setup-free `spark:string:ascii` sub-slice of `query:basic`, with a fifth baseline recorded under `.artifacts/coverage/005/summary.json`.
+- Coverage-first Round `006` now pivots to the setup-free `spark:array:array_repeat` sub-slice of `query:basic`, with a sixth baseline recorded under `.artifacts/coverage/006/summary.json` and a second three-round snapshot recorded under `.artifacts/coverage/snapshots/006/global-summary.json`.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -54,6 +55,8 @@ Captured at: 2026-03-24 UTC
   - first three-round global snapshot: `32` cases, `32` runnable, `25` passing, `7` failing
   - current Round `004` broad baseline: `10` cases, `10` runnable, `6` passing, `4` failing
   - current Round `005` broad baseline: `6` cases, `6` runnable, `4` passing, `2` failing
+  - current Round `006` broad baseline: `14` cases, `14` runnable, `6` passing, `8` failing
+  - second three-round global snapshot: `62` cases, `62` runnable, `41` passing, `21` failing
 
 ## Recent Commits
 ### `bolt-cli`
