@@ -11,10 +11,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
 from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
 from typing import Any, Iterable
@@ -75,6 +77,15 @@ def _load_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _strip_clickbench_directives(sql: str) -> str:
+    lines = []
+    for line in sql.splitlines():
+        if line.lstrip().startswith("--"):
+            continue
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
 def load_query_definitions(manifest_path: Path) -> list[QueryDefinition]:
     """Load query definitions from the repo-local ClickBench manifest."""
 
@@ -88,7 +99,7 @@ def load_query_definitions(manifest_path: Path) -> list[QueryDefinition]:
                 query_id=int(entry["id"]),
                 name=str(entry["name"]),
                 sql_file=sql_file,
-                sql=sql_file.read_text(encoding="utf-8").strip(),
+                sql=_strip_clickbench_directives(sql_file.read_text(encoding="utf-8")),
                 provenance=str(entry["provenance"]),
                 requires_hits_view=bool(entry.get("requires_hits_view", False)),
                 dataset_alias=str(entry.get("dataset_alias", "hits_raw")),
@@ -98,6 +109,72 @@ def load_query_definitions(manifest_path: Path) -> list[QueryDefinition]:
             )
         )
     return definitions
+
+
+def load_upstream_query_definitions(
+    query_dir: Path,
+    dataset_format: str,
+) -> list[QueryDefinition]:
+    """Scan the upstream ClickBench query directory into harness definitions."""
+
+    definitions: list[QueryDefinition] = []
+    for sql_file in sorted(query_dir.glob("q*.sql"), key=lambda path: int(path.stem[1:])):
+        match = re.fullmatch(r"q(\d+)", sql_file.stem)
+        if match is None:
+            continue
+        query_id = int(match.group(1))
+        definitions.append(
+            QueryDefinition(
+                query_id=query_id,
+                name=sql_file.stem,
+                sql_file=sql_file.resolve(),
+                sql=_strip_clickbench_directives(sql_file.read_text(encoding="utf-8")),
+                provenance=f"Scanned from upstream ClickBench query dir {query_dir}",
+                requires_hits_view=True,
+                dataset_alias="hits_raw",
+                expected_bucket=BenchmarkBucket.RUNTIME_GAP,
+                dataset_format=dataset_format,
+                notes="Full-corpus upstream scan.",
+            )
+        )
+    return definitions
+
+
+def load_corpus(
+    manifest_path: Path,
+    corpus_mode: str,
+    upstream_query_dir: Path | None = None,
+) -> list[QueryDefinition]:
+    """Load either the seed manifest corpus or the upstream full corpus."""
+
+    if corpus_mode == "seed":
+        return load_query_definitions(manifest_path)
+    if corpus_mode != "full":
+        raise ValueError(f"unsupported corpus mode: {corpus_mode}")
+    if upstream_query_dir is None:
+        raise ValueError("full corpus mode requires --upstream-query-dir")
+    manifest = _load_json(manifest_path)
+    dataset_format = str(manifest.get("dataset_format", "parquet"))
+    return load_upstream_query_definitions(upstream_query_dir, dataset_format=dataset_format)
+
+
+def _build_corpus_source(
+    manifest_path: Path,
+    corpus_mode: str,
+    upstream_query_dir: Path | None = None,
+) -> tuple[dict[str, Any], str | None]:
+    manifest = _load_json(manifest_path)
+    source = manifest.get("source")
+    if not isinstance(source, dict):
+        source = {}
+    corpus_source = dict(source)
+    if corpus_mode == "seed":
+        corpus_source["manifest"] = str(manifest_path)
+    elif upstream_query_dir is not None:
+        corpus_source["query_dir"] = str(upstream_query_dir)
+    return corpus_source, (
+        None if corpus_source.get("reference_commit") is None else str(corpus_source["reference_commit"])
+    )
 
 
 def _classify_category(category: str | None) -> BenchmarkBucket | None:
@@ -153,9 +230,10 @@ def classify_bolt_output(payload: str | dict[str, Any]) -> BenchmarkBucket:
 def render_query(query: QueryDefinition) -> str:
     """Rewrite ClickBench setup into one-shot SQL consumable by bolt-cli."""
 
+    query_sql = _strip_clickbench_directives(query.sql)
     if not query.requires_hits_view:
-        return query.sql
-    return f"{HITS_VIEW_SQL}{query.sql}"
+        return query_sql
+    return f"{HITS_VIEW_SQL}{query_sql}"
 
 
 def build_command(cli_path: Path, dataset_path: Path, query: QueryDefinition) -> list[str]:
@@ -217,11 +295,30 @@ def run_query(cli_path: Path, dataset_path: Path, query: QueryDefinition) -> Ben
     )
 
 
-def write_ledger(output_path: Path, results: list[BenchmarkResult]) -> None:
-    """Write the machine-readable ClickBench ledger."""
+def build_ledger_payload(
+    results: list[BenchmarkResult],
+    *,
+    corpus_mode: str,
+    corpus_source: dict[str, Any],
+    reference_commit: str | None,
+    dataset_path: Path,
+    bolt_cli: Path,
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    """Build the machine-readable ClickBench ledger payload."""
 
-    payload = {
+    return {
+        "bolt_cli": str(bolt_cli),
+        "corpus_mode": corpus_mode,
+        "corpus_source": corpus_source,
+        "dataset": str(dataset_path),
+        "generated_at": (
+            generated_at
+            if generated_at is not None
+            else datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        ),
         "query_count": len(results),
+        "reference_commit": reference_commit,
         "results": [
             {
                 **asdict(result),
@@ -230,6 +327,30 @@ def write_ledger(output_path: Path, results: list[BenchmarkResult]) -> None:
             for result in results
         ],
     }
+
+
+def write_ledger(
+    output_path: Path,
+    results: list[BenchmarkResult],
+    *,
+    corpus_mode: str,
+    corpus_source: dict[str, Any],
+    reference_commit: str | None,
+    dataset_path: Path,
+    bolt_cli: Path,
+    generated_at: str | None = None,
+) -> None:
+    """Write the machine-readable ClickBench ledger."""
+
+    payload = build_ledger_payload(
+        results,
+        corpus_mode=corpus_mode,
+        corpus_source=corpus_source,
+        reference_commit=reference_commit,
+        dataset_path=dataset_path,
+        bolt_cli=bolt_cli,
+        generated_at=generated_at,
+    )
     output_path.write_text(json.dumps(payload, indent=2, sort_keys=True), encoding="utf-8")
 
 
@@ -261,6 +382,17 @@ def build_parser() -> argparse.ArgumentParser:
         default=Path(__file__).with_name("queries") / "manifest.json",
         help="Path to the ClickBench manifest snapshot.",
     )
+    parser.add_argument(
+        "--corpus-mode",
+        choices=("seed", "full"),
+        default="seed",
+        help="Select the repo-local seed corpus or scan the full upstream query directory.",
+    )
+    parser.add_argument(
+        "--upstream-query-dir",
+        type=Path,
+        help="Path to the upstream ClickBench query directory when --corpus-mode=full.",
+    )
 
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -291,13 +423,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    queries = load_query_definitions(args.manifest)
-
     if args.command == "list":
+        queries = load_corpus(args.manifest, args.corpus_mode, args.upstream_query_dir)
         print(_format_query_listing(queries))
         return 0
 
     if args.command == "classify":
+        queries = load_corpus(args.manifest, args.corpus_mode, args.upstream_query_dir)
         response_text = (
             args.response_file.read_text(encoding="utf-8")
             if args.response_file is not None
@@ -308,6 +440,7 @@ def main(argv: list[str] | None = None) -> int:
             json.dumps(
                 {
                     "bucket": bucket.value,
+                    "corpus_mode": args.corpus_mode,
                     "query_count": len(queries),
                     "manifest": str(args.manifest),
                 },
@@ -316,20 +449,32 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    queries = load_corpus(args.manifest, args.corpus_mode, args.upstream_query_dir)
     selected_queries = _select_queries(queries, args.query_id, args.all)
     results = [run_query(args.bolt_cli, args.dataset, query) for query in selected_queries]
-    payload = {
-        "query_count": len(results),
-        "results": [
-            {
-                **asdict(result),
-                "bucket": result.bucket.value,
-            }
-            for result in results
-        ],
-    }
+    corpus_source, reference_commit = _build_corpus_source(
+        args.manifest,
+        args.corpus_mode,
+        args.upstream_query_dir,
+    )
+    payload = build_ledger_payload(
+        results,
+        corpus_mode=args.corpus_mode,
+        corpus_source=corpus_source,
+        reference_commit=reference_commit,
+        dataset_path=args.dataset,
+        bolt_cli=args.bolt_cli,
+    )
     if args.output is not None:
-        write_ledger(args.output, results)
+        write_ledger(
+            args.output,
+            results,
+            corpus_mode=args.corpus_mode,
+            corpus_source=corpus_source,
+            reference_commit=reference_commit,
+            dataset_path=args.dataset,
+            bolt_cli=args.bolt_cli,
+        )
     print(json.dumps(payload, indent=2, sort_keys=True))
     return 0
 

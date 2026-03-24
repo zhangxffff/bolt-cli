@@ -28,11 +28,11 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 | Started At | 2026-03-24 UTC |
 | Last Updated At | 2026-03-24 UTC |
 | Completed At | TBD |
-| Changed Files | `rust/Cargo.toml`; `rust/bolt_sqllogictest/Cargo.toml`; `rust/bolt_sqllogictest/src/lib.rs`; `docs/roadmap/04-sqllogictest-and-ci.md` |
-| Commands Run | `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest` |
-| Verification Result | passed for the initial output-classification slice |
+| Changed Files | `rust/bolt_sqllogictest/Cargo.toml`; `rust/bolt_sqllogictest/fixtures/smoke.slt`; `rust/bolt_sqllogictest/src/lib.rs`; `rust/bolt_sqllogictest/src/main.rs`; `rust/bolt_sqllogictest/tests/runner_cli.rs`; `docs/roadmap/04-sqllogictest-and-ci.md` |
+| Commands Run | `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/.../fake-bolt-cli --fixture rust/bolt_sqllogictest/fixtures/smoke.slt` |
+| Verification Result | passed for the minimal smoke-runner slice using a stubbed `bolt-cli` subprocess and the file-backed smoke fixture; real `bolt-cli` smoke invocation path documented separately for later environment-level checks |
 | Review Result | self-reviewed |
-| Next Action | add the first runner wrapper around `bolt-cli`, then layer in corpus selection and known-failure metadata |
+| Next Action | expand fixture coverage beyond the first `statement ok` smoke case, then layer in known-failure metadata and CI entrypoints |
 
 ## Evidence And Verification
 - Local DataFusion references:
@@ -40,14 +40,29 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
   - `~/Workspace/datafusion/datafusion/sqllogictest/src/engines/datafusion_engine/runner.rs`
   - `~/Workspace/datafusion/datafusion/sqllogictest/src/test_context.rs`
 - The runner is expected to be a thin wrapper over the CLI contract, not a second embedded engine entrypoint.
-- The first landed slice is a repo-local `rust/bolt_sqllogictest` crate that classifies current `bolt-cli` JSON output into machine-readable sqllogictest-facing buckets:
+- The first landed slice was a repo-local `rust/bolt_sqllogictest` crate that classifies current `bolt-cli` JSON output into machine-readable sqllogictest-facing buckets:
   - `Pass`
   - `FrontendGap`
   - `CompatibilityGap`
   - `RuntimeError`
   - `ProtocolError`
   - `UnknownError`
-- This slice is intentionally limited to output parsing and contract classification; it does not yet execute `.slt` files.
+- Stage `04A` now wraps that classifier in a minimal subprocess runner:
+  - reads a tiny file-backed smoke fixture from `rust/bolt_sqllogictest/fixtures/smoke.slt`
+  - supports a narrow `statement <expectation>` subset for now
+  - invokes `bolt-cli --format json <sql>`
+  - reuses `classify_cli_output` as the only JSON interpretation layer
+  - prints a machine-readable JSON report with summary counts and per-case records
+- The current report keeps known-failure structure intentionally simple:
+  - `expected_category`
+  - `actual_category`
+  - `matched`
+  - `failure_reason` for runner-side issues such as spawn failure or invalid JSON contract
+- Default tests do not require a real `bolt-cli` binary:
+  - unit tests cover fixture parsing and invalid JSON reporting
+  - an integration test drives the new binary against a stub subprocess that emits Stage `02` JSON
+- A focused real smoke invocation path is now defined for later environment-level checks:
+  - `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --fixture rust/bolt_sqllogictest/fixtures/smoke.slt`
 
 ## Decision Log
 - Keep sqllogictest outside the core C++ binary.

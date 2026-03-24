@@ -2,15 +2,19 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 from benchmarks.clickbench.clickbench import (
     BenchmarkBucket,
     BenchmarkResult,
     QueryDefinition,
+    build_ledger_payload,
     build_command,
     classify_bolt_output,
+    load_corpus,
     load_query_definitions,
+    load_upstream_query_definitions,
     render_query,
     write_ledger,
 )
@@ -21,6 +25,9 @@ class ClickBenchHarnessTest(unittest.TestCase):
         self.repo_root = Path(__file__).resolve().parents[3]
         self.manifest_path = (
             self.repo_root / "benchmarks" / "clickbench" / "queries" / "manifest.json"
+        )
+        self.upstream_query_dir = Path(
+            "/home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries"
         )
         self.dataset_path = Path("/tmp/hits.parquet")
         self.cli_path = Path("/tmp/bolt-cli")
@@ -37,6 +44,31 @@ class ClickBenchHarnessTest(unittest.TestCase):
         self.assertEqual(BenchmarkBucket.COMPATIBILITY_GAP, queries[0].expected_bucket)
         self.assertEqual(BenchmarkBucket.RUNTIME_GAP, queries[1].expected_bucket)
         self.assertEqual("parquet", queries[0].dataset_format)
+
+    def test_load_corpus_defaults_to_seed_manifest(self) -> None:
+        queries = load_corpus(self.manifest_path, corpus_mode="seed")
+
+        self.assertEqual([0, 19, 2], [query.query_id for query in queries])
+
+    def test_full_corpus_requires_upstream_query_dir(self) -> None:
+        with self.assertRaisesRegex(ValueError, "requires --upstream-query-dir"):
+            load_corpus(self.manifest_path, corpus_mode="full")
+
+    def test_scans_full_upstream_query_directory(self) -> None:
+        queries = load_upstream_query_definitions(
+            self.upstream_query_dir,
+            dataset_format="parquet",
+        )
+
+        self.assertEqual(43, len(queries))
+        self.assertEqual(list(range(43)), [query.query_id for query in queries])
+        self.assertEqual("q0", queries[0].name)
+        self.assertEqual("q42.sql", queries[-1].sql_file.name)
+        self.assertTrue(queries[0].requires_hits_view)
+        self.assertEqual("hits_raw", queries[0].dataset_alias)
+        self.assertEqual(BenchmarkBucket.RUNTIME_GAP, queries[0].expected_bucket)
+        self.assertEqual("parquet", queries[0].dataset_format)
+        self.assertEqual("SELECT COUNT(*) FROM hits;", queries[0].sql)
 
     def test_renders_hits_view_prelude_for_seed_queries(self) -> None:
         query = QueryDefinition(
@@ -88,8 +120,28 @@ class ClickBenchHarnessTest(unittest.TestCase):
         self.assertIn("WITH hits AS", command[-1])
         self.assertIn('SELECT "UserID" FROM hits WHERE "UserID" = 435090932899640449;', command[-1])
 
+    def test_builds_bolt_cli_command_for_full_query_without_upstream_directives(self) -> None:
+        query = QueryDefinition(
+            query_id=0,
+            name="q0",
+            sql_file=Path("q0.sql"),
+            sql='-- set datafusion.execution.parquet.binary_as_string = true\nSELECT COUNT(*) FROM hits;',
+            provenance="upstream",
+            requires_hits_view=True,
+            dataset_alias="hits_raw",
+            expected_bucket=BenchmarkBucket.RUNTIME_GAP,
+            dataset_format="parquet",
+            notes="full",
+        )
+
+        command = build_command(self.cli_path, self.dataset_path, query)
+
+        self.assertEqual(str(self.cli_path), command[0])
+        self.assertIn("WITH hits AS", command[-1])
+        self.assertIn("SELECT COUNT(*) FROM hits;", command[-1])
+        self.assertNotIn("binary_as_string", command[-1])
+
     def test_writes_machine_readable_ledger(self) -> None:
-        output_path = Path("/tmp/clickbench-ledger-test.json")
         results = [
             BenchmarkResult(
                 query_id=0,
@@ -108,12 +160,66 @@ class ClickBenchHarnessTest(unittest.TestCase):
             )
         ]
 
-        write_ledger(output_path, results)
-        payload = json.loads(output_path.read_text(encoding="utf-8"))
+        payload = build_ledger_payload(
+            results,
+            corpus_mode="full",
+            corpus_source={
+                "repository": "https://github.com/apache/datafusion",
+                "query_dir": str(self.upstream_query_dir),
+            },
+            reference_commit="52.2.0",
+            dataset_path=self.dataset_path,
+            bolt_cli=self.cli_path,
+            generated_at="2026-03-24T00:00:00Z",
+        )
 
         self.assertEqual(1, payload["query_count"])
+        self.assertEqual("full", payload["corpus_mode"])
+        self.assertEqual("52.2.0", payload["reference_commit"])
+        self.assertEqual(str(self.dataset_path), payload["dataset"])
+        self.assertEqual(str(self.cli_path), payload["bolt_cli"])
+        self.assertEqual("2026-03-24T00:00:00Z", payload["generated_at"])
         self.assertEqual("compatibility_gap", payload["results"][0]["bucket"])
         self.assertEqual("unsupported_rel.aggregate", payload["results"][0]["diagnostics"][0]["code"])
+
+    def test_write_ledger_persists_top_level_run_metadata(self) -> None:
+        results = [
+            BenchmarkResult(
+                query_id=2,
+                name="aggregate_hits",
+                sql_file="q2.sql",
+                bucket=BenchmarkBucket.COMPATIBILITY_GAP,
+                status="error",
+                category="compatibility_gap",
+                planner="datafusion-substrait",
+                exit_code=1,
+                duration_ms=8.5,
+                dataset=str(self.dataset_path),
+                rewritten_sql="WITH hits AS (...) SELECT COUNT(*) FROM hits;",
+                diagnostics=[],
+                message="aggregate not supported",
+            )
+        ]
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output_path = Path(temp_dir) / "clickbench-ledger.json"
+
+            write_ledger(
+                output_path,
+                results,
+                corpus_mode="seed",
+                corpus_source={"manifest": str(self.manifest_path)},
+                reference_commit="52.2.0",
+                dataset_path=self.dataset_path,
+                bolt_cli=self.cli_path,
+                generated_at="2026-03-24T00:00:00Z",
+            )
+            payload = json.loads(output_path.read_text(encoding="utf-8"))
+
+        self.assertEqual("seed", payload["corpus_mode"])
+        self.assertEqual(str(self.dataset_path), payload["dataset"])
+        self.assertEqual(str(self.cli_path), payload["bolt_cli"])
+        self.assertEqual("2026-03-24T00:00:00Z", payload["generated_at"])
 
     def test_classifies_current_json_contract_buckets(self) -> None:
         self.assertEqual(

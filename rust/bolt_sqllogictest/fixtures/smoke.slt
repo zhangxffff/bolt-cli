@@ -1,0 +1,4 @@
+# Minimal Stage 04A smoke fixture.
+
+statement ok
+SELECT 1;

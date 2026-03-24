@@ -6,7 +6,7 @@ Stage `03` lives entirely in this repo and turns the MVP query path into a bench
 This stage starts only after `02` and runs in parallel with `04`.
 
 ## Scope Locked
-- Snapshot the ClickBench query corpus and benchmark metadata into this repo with upstream provenance.
+- Keep a repo-local seed manifest for focused smoke coverage and add a full upstream scan mode for baseline generation.
 - Build a local harness that prepares benchmark-specific setup, including `hits_raw -> hits`, without widening the CLI contract.
 - Reuse shared diagnostics from [Substrait Compatibility Layer Plan](./substrait-compatibility-layer.md).
 - Keep ClickBench independent from optional catalog work.
@@ -28,11 +28,11 @@ This stage starts only after `02` and runs in parallel with `04`.
 | Started At | 2026-03-24 UTC |
 | Last Updated At | 2026-03-24 UTC |
 | Completed At | TBD |
-| Changed Files | `benchmarks/clickbench/clickbench.py`; `benchmarks/clickbench/queries/manifest.json`; `benchmarks/clickbench/queries/q0.sql`; `benchmarks/clickbench/queries/q2.sql`; `benchmarks/clickbench/queries/q19.sql`; `benchmarks/clickbench/tests/test_clickbench.py`; `docs/roadmap/03-clickbench-and-compatibility.md` |
-| Commands Run | `python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'`; `python3 benchmarks/clickbench/clickbench.py list`; `python3 benchmarks/clickbench/clickbench.py run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-ledger.json`; `python3 -m json.tool /tmp/clickbench-ledger.json` |
-| Verification Result | passed for the first runnable harness slice: the repo-local seed corpus rewrites benchmark setup into one-shot SQL, executes through `bolt-cli`, and emits a machine-readable ledger with stable bucket classification |
+| Changed Files | `benchmarks/clickbench/clickbench.py`; `benchmarks/clickbench/tests/test_clickbench.py`; `docs/roadmap/03-clickbench-and-compatibility.md` |
+| Commands Run | `python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'`; `python3 benchmarks/clickbench/clickbench.py list`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries list`; `python3 benchmarks/clickbench/clickbench.py run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json`; `git diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md` |
+| Verification Result | passed for the fuller baseline generator: the existing seed manifest flow still runs, the harness can now scan the full upstream ClickBench query directory, rewrite benchmark-only setup in the harness, and emit a stable machine-readable ledger with top-level provenance and run metadata |
 | Review Result | self-reviewed |
-| Next Action | expand the corpus beyond the seed slice and decide whether ClickBench-specific table options such as `binary_as_string=true` need to become helper request data |
+| Next Action | use the full-corpus ledger to drive bucket-by-bucket burn-down and decide whether ClickBench-specific table options such as `binary_as_string=true` need to become helper request data |
 
 ## Evidence And Verification
 - Local references:
@@ -41,25 +41,30 @@ This stage starts only after `02` and runs in parallel with `04`.
   - `~/Workspace/ClickBench/datafusion/create.sql`
   - `~/Workspace/datafusion/benchmarks/src/clickbench.rs`
 - The stage consumes the shared Substrait diagnostics defined in this repo instead of inventing benchmark-only buckets.
-- The first runnable harness slice now includes:
-  - repo-local seed manifest metadata
+- The harness now supports two corpus modes:
+  - `seed`: load the repo-local manifest slice for focused smoke coverage
+  - `full`: scan `/home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries` for `q0.sql` through `q42.sql`
+- The runnable harness behavior now includes:
+  - repo-local seed manifest metadata plus top-level corpus provenance for generated ledgers
   - a `WITH hits AS (...)` rewrite that keeps benchmark-specific setup out of the CLI core
+  - stripping ClickBench-only comment directives such as `binary_as_string=true` inside the harness before invoking `bolt-cli`
   - command construction for `bolt-cli --format json --table hits_raw=...`
   - subprocess execution and machine-readable ledger output
-- The active seed corpus is now:
+- The active seed corpus remains:
   - `q0.sql` -> expected `compatibility_gap`
   - `q19.sql` -> expected `runtime_gap`
   - `q2.sql` -> expected `compatibility_gap`
-- Verified ledger buckets against the local `hits.parquet` dataset:
-  - `count_all_hits` -> `compatibility_gap` with `unsupported_rel.aggregate`
-  - `point_lookup_user` -> `runtime_gap` with `Substrait conversion not supported for filter name 'equal'`
-  - `aggregate_hits` -> `compatibility_gap` with `unsupported_rel.aggregate`
+- Verified against the local `hits.parquet` dataset:
+  - seed mode still emits a 3-row ledger for `q0`, `q19`, and `q2`
+  - full mode emits a 43-row ledger with top-level `corpus_mode`, `corpus_source`, `reference_commit`, `dataset`, `bolt_cli`, `generated_at`, and `results`
+  - the current full-corpus baseline is dominated by `compatibility_gap` rows with `unsupported_rel.aggregate`, which is expected at the current Stage `02` validator/runtime boundary
 
 ## Decision Log
 - Keep compatibility and benchmark work together so regressions are visible in one place.
 - Keep benchmark-specific view setup in the harness and out of the CLI core.
 - Drive the compatibility burn-down list from stable diagnostic codes, not free-form logs.
 - Use a mixed seed slice instead of the first three ClickBench queries so the first ledger covers both validator-side and converter/runtime-side failures.
+- Keep full-corpus provenance and run metadata at the ledger top level so baseline artifacts stay comparable across runs.
 
 ## Blockers
 - Benchmark inputs and result schema depend on the stabilized `02` output contract.

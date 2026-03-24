@@ -6,8 +6,9 @@ Captured at: 2026-03-24 UTC
 - Primary implementation repo: `~/Workspace/bolt-cli`
 - Engine and Conan provider repo: `~/Workspace/bolt`
 - Stage `02` is closed as a Parquet-only MVP.
-- Stage `03` now has a first runnable ClickBench harness slice that invokes `bolt-cli` and writes a ledger.
-- Stage `04` remains at the sqllogictest classifier-library scaffold stage.
+- Stage `03A` is implemented locally: the ClickBench harness now supports both seed and full-corpus baseline generation.
+- Stage `04A` is implemented locally: `bolt_sqllogictest` now has a tiny runner binary, a file-backed smoke fixture, and a machine-readable JSON report.
+- `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
 - `00`: done
@@ -24,13 +25,14 @@ Captured at: 2026-03-24 UTC
     - wider Substrait relation coverage
     - catalog support
 - `03`: in progress
-  - local ClickBench harness now exists under `benchmarks/clickbench/`
-  - seed ledger verified against local `hits.parquet`
+  - seed harness slice was committed in `1df1bd6`
+  - local full-corpus baseline generator is now implemented and verified
 - `04`: in progress
-  - seed `bolt_sqllogictest` classifier crate exists under `rust/bolt_sqllogictest/`
+  - local smoke runner binary is now implemented and verified
 
 ## Recent Commits
 ### `bolt-cli`
+- `1df1bd6` `feat: add runnable clickbench harness slice`
 - `1fad4e9` `feat: close stage 02 and start stage 03/04 scaffolding`
 - `7082673` `feat: implement stage 02 parquet mvp path`
 - `ba3b56b` `feat: start stage 02 helper contract wiring`
@@ -44,83 +46,93 @@ Captured at: 2026-03-24 UTC
 These commands passed against `~/Workspace/bolt-cli` after the latest local changes:
 
 ```bash
-ctest --test-dir /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release -R 'bolt_cli(_compat|_runtime)?_test' --output-on-failure
-cargo test --manifest-path /home/zhangxffff/Workspace/bolt-cli/rust/Cargo.toml
 cd /home/zhangxffff/Workspace/bolt-cli && python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'
-cd /home/zhangxffff/Workspace/bolt-cli && python3 benchmarks/clickbench/clickbench.py run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-ledger.json
-python3 -m json.tool /tmp/clickbench-ledger.json
-git -C /home/zhangxffff/Workspace/bolt-cli diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/queries/manifest.json benchmarks/clickbench/queries/q19.sql benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md docs/roadmap/current-context.md
+cd /home/zhangxffff/Workspace/bolt-cli && cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest
+cd /home/zhangxffff/Workspace/bolt-cli && python3 benchmarks/clickbench/clickbench.py run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json
+cd /home/zhangxffff/Workspace/bolt-cli && python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json
+cd /home/zhangxffff/Workspace/bolt-cli && cmake --build _build/Release/_build/Release --target bolt_cli -- -j2
+cd /home/zhangxffff/Workspace/bolt-cli && python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger-post-filter.json
+git -C /home/zhangxffff/Workspace/bolt-cli diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md docs/roadmap/04-sqllogictest-and-ci.md rust/bolt_sqllogictest/src/lib.rs rust/bolt_sqllogictest/src/main.rs rust/bolt_sqllogictest/tests/runner_cli.rs rust/bolt_sqllogictest/fixtures/smoke.slt docs/roadmap/current-context.md
+git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitToBoltPlan.cpp bolt/substrait/tests/CMakeLists.txt bolt/substrait/tests/ReadRelFilterConversionTest.cpp
 ```
 
 ## What Exists Now
-### Stage `02`
-- Rust helper plans SQL with DataFusion and emits Substrait.
-- C++ runtime executes supported Substrait plans through `bolt::bolt_engine`.
-- Named-table scans are rebound to local files through explicit `--table`.
-- Current close-out tests lock:
-  - `SELECT 1`
-  - Parquet `--table`
-  - `--dump_substrait`
-  - aggregate -> `compatibility_gap`
-  - missing binding -> `runtime_error`
-  - malformed helper plan payload -> `protocol_error`
-
 ### Stage `03`
 - `benchmarks/clickbench/clickbench.py`
-  - loads repo-local query manifest
+  - still supports the repo-local seed manifest flow
+  - now also supports `--corpus-mode full --upstream-query-dir ...`
   - rewrites `hits_raw -> hits` setup into one-shot SQL with `WITH hits AS (...)`
+  - strips ClickBench-only comment directives before invoking `bolt-cli`
   - builds `bolt-cli --format json --table hits_raw=...` commands
   - executes the CLI and writes a machine-readable ledger
-  - classifies `bolt-cli` JSON into:
-    - `pass`
-    - `frontend_gap`
-    - `compatibility_gap`
-    - `converter_gap`
-    - `runtime_gap`
+  - emits top-level run metadata including:
+    - `corpus_mode`
+    - `corpus_source`
+    - `reference_commit`
+    - `dataset`
+    - `bolt_cli`
+    - `generated_at`
 - Active seed corpus:
-  - `benchmarks/clickbench/queries/q0.sql`
-  - `benchmarks/clickbench/queries/q19.sql`
-  - `benchmarks/clickbench/queries/q2.sql`
-- Verified seed ledger buckets:
-  - `q0 -> compatibility_gap`
-  - `q19 -> runtime_gap`
-  - `q2 -> compatibility_gap`
-- Unit tests:
-  - `benchmarks/clickbench/tests/test_clickbench.py`
+  - `q0`
+  - `q19`
+  - `q2`
+- Verified full-corpus baseline:
+  - total queries: `43`
+  - current bucket counts: `38 compatibility_gap`, `5 runtime_gap`
+  - no current passes yet
 
 ### Stage `04`
-- Rust crate:
-  - `rust/bolt_sqllogictest/`
-- Current scope:
-  - parse current `bolt-cli` JSON
-  - classify into:
-    - `Pass`
-    - `FrontendGap`
-    - `CompatibilityGap`
-    - `RuntimeError`
-    - `ProtocolError`
-    - `UnknownError`
-- Unit tests live in:
-  - `rust/bolt_sqllogictest/src/lib.rs`
+- `rust/bolt_sqllogictest/`
+  - existing JSON classification library remains the single interpretation layer
+  - new `src/main.rs` provides a tiny runner binary
+  - new `fixtures/smoke.slt` provides one file-backed smoke case
+  - new `tests/runner_cli.rs` validates the binary with a stub `bolt-cli`
+- Current runner behavior:
+  - accepts `--bolt-cli <path> --fixture <path>`
+  - supports a tiny `statement <expectation>` fixture subset
+  - runs `bolt-cli --format json <sql>`
+  - prints a machine-readable JSON report with summary + per-case records
+
+### `bolt` INV-B
+- Local changes exist in:
+  - `bolt/substrait/SubstraitToBoltPlan.cpp`
+  - `bolt/substrait/tests/CMakeLists.txt`
+  - `bolt/substrait/tests/ReadRelFilterConversionTest.cpp`
+- Intended effect:
+  - stop forcing `ReadRel.filter` through the narrow `toBoltFilter` path
+  - preserve the expression as `remainingFilter`
+  - allow existing Hive filter extraction / remaining-filter execution to cover `equal`, `not_equal`, and `like`
+- Current blocker:
+  - building `bolt_engine` is blocked by unrelated baseline compile failures in common/base code, so the patch is not yet environment-verified
 
 ## Uncommitted Changes In `bolt-cli`
 At capture time:
 
 ```text
  M benchmarks/clickbench/clickbench.py
- M benchmarks/clickbench/queries/manifest.json
  M benchmarks/clickbench/tests/test_clickbench.py
  M docs/roadmap/03-clickbench-and-compatibility.md
-?? benchmarks/clickbench/queries/q19.sql
-?? docs/roadmap/current-context.md
+ M docs/roadmap/04-sqllogictest-and-ci.md
+ M rust/bolt_sqllogictest/src/lib.rs
+?? rust/bolt_sqllogictest/fixtures/
+?? rust/bolt_sqllogictest/src/main.rs
+?? rust/bolt_sqllogictest/tests/
 ```
 
 Meaning:
-- Stage `03` now has runnable harness code and a verified seed ledger.
-- The active local worktree now includes both the runnable Stage `03` harness slice and the Stage `03` roadmap update, while this snapshot file remains intentionally uncommitted.
+- `03A` and `04A` are implemented locally and verified.
+- They are not committed yet.
 
 ## Uncommitted Changes In `bolt`
-These remain in `~/Workspace/bolt` and were not touched as part of the latest `bolt-cli` progress:
+These local changes are present in `~/Workspace/bolt`:
+
+```text
+ M bolt/substrait/SubstraitToBoltPlan.cpp
+ M bolt/substrait/tests/CMakeLists.txt
+?? bolt/substrait/tests/ReadRelFilterConversionTest.cpp
+```
+
+These unrelated pre-existing local changes are also still present and were not touched as part of the latest `bolt-cli` progress:
 
 ```text
  M bolt/tool/cli/tests/CliRunnerTest.cpp
@@ -136,16 +148,14 @@ These remain in `~/Workspace/bolt` and were not touched as part of the latest `b
 ?? stdout.log
 ```
 
-Treat those as unrelated local dirt unless explicitly revisiting the old monorepo implementation.
-
 ## Important Notes
-- The current Stage `03` `frontend_gap` bucket is heuristic. The Stage `02` contract does not emit it explicitly.
-- The harness currently assumes local Parquet input and explicit `hits_raw` binding.
+- Rebuilding `bolt-cli` after the local `bolt` filter patch did not change the full ClickBench baseline. The resulting ledger still reported the same `5` filter runtime gaps, which implies the rebuilt `bolt-cli` binary is not yet consuming a freshly rebuilt `bolt_engine` from the modified source tree.
+- A direct `cmake --build /home/zhangxffff/Workspace/bolt/_build/Release --target bolt_engine -- -j2` attempt is blocked by unrelated compile failures in:
+  - `bolt/common/base/SimdUtil.h` via `BitUtil.cpp`
+- The current Stage `03` `frontend_gap` bucket remains heuristic. The Stage `02` contract does not emit it explicitly.
 - Full ClickBench fidelity may still require helper-side table options such as `binary_as_string=true`.
-- `04` currently depends on `rust/Cargo.toml` including `bolt_sqllogictest` in the workspace.
 
 ## Recommended Next Steps
-1. Commit the current Stage `03` harness slice once you are satisfied with the seed ledger behavior.
-2. Decide whether to expand the corpus breadth first or add helper-side table options first.
-3. Advance Stage `04` by turning `bolt_sqllogictest` from a classifier library into a minimal runner that can execute a smoke `.slt` file through `bolt-cli`.
-4. Keep `bolt` untouched unless a new external-consumer packaging gap is proven by build or link failure.
+1. Commit the local `bolt-cli` Stage `03A` and `04A` changes as the next checkpoint.
+2. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.
+3. If `INV-B` is parked, continue from the full ClickBench ledger and the new sqllogictest runner, not from manual one-off experiments.
