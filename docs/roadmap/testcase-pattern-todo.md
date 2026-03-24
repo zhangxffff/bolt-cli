@@ -422,3 +422,21 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - All `35` extracted cases collapse to the same stable invalid JSON contract family, so keeping this aggregate slice in the active fast-growth loop would no longer add passing coverage.
 - What would unblock it:
   - Stabilize the aggregate error-path JSON contract emitted through the `bolt-cli` runner/helper boundary, then reevaluate whether any remaining aggregate cases should move to the rewrite or canonical optional queues.
+
+### Pattern: `statement:error:aggregate.invalid_json_contract`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `38` cases in the Round `079` aggregate statement:error slice
+- Representative files:
+  - `aggregate.slt`
+- Representative cases:
+  - `SELECT avg(c1) FROM (VALUES (1), (2), (3)) AS t(c1);`
+  - `SELECT min(c1), max(c1) FROM (VALUES (1), (2), (3)) AS t(c1);`
+  - `SELECT count(*) FROM (VALUES (1), (2), (3)) AS t(c1);`
+- Stable failure category: `protocol_error`
+- Stable diagnostic or reason: `invalid_json_contract`
+- Why deferred:
+  - Rounds `069-078` exhausted every positive `statement:error` front exposed by the initial extracted-file probe.
+  - Round `079` was used as the first zero-gain confirmation round for the `statement:error` campaign, and all `38` cases collapse to the same invalid JSON contract family without adding any new passing coverage.
+- What would unblock it:
+  - Stabilize the aggregate error-path JSON contract for statement execution through the `bolt-cli` runner/helper boundary, then reevaluate whether any residual aggregate statement-error cases need rewrite or canonical follow-up work.

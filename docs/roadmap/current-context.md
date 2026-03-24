@@ -335,9 +335,27 @@ These unrelated pre-existing local changes are also still present and were not t
     - `pass`: `1575`
     - `compatibility_gap`: `50`
     - `runtime_error`: `963`
+- The `statement:error` coverage-first campaign then completed Rounds `069-079` using extracted upstream statement-error blocks.
+- Positive fronts landed across Spark `format_string`, datetime timestamps/dates, `expr`, `set_variable`, string literal, bitwise getters, and Spark `mod` / `pmod`.
+- Round `079` (`statement:error:aggregate`) is the new zero-gain stop:
+  - `38` cases
+  - `38` runnable
+  - `0` pass
+  - stable failure: `invalid_json_contract`
+- The corrected global snapshot after Round `079` is:
+  - artifact: `.artifacts/coverage/snapshots/079/global-summary.json`
+  - `4595` total cases
+  - `1397` passing cases
+  - `3198` failing cases
+  - summary category counts:
+    - `pass`: `1575`
+    - `compatibility_gap`: `51`
+    - `runtime_error`: `1006`
 
 ## Recommended Next Steps
-1. Start the next coverage-first loop on the highest-yield remaining pattern after `query:error`; `statement:error` is the strongest near-term candidate because the runner already supports it.
-2. Keep `query:error:aggregate.invalid_json_contract` in the TODO queue until the error-path JSON contract is stabilized.
+1. Start the next coverage-first loop on the highest-yield remaining pattern after `statement:error`; the next candidate should come from a fresh extracted-file probe rather than re-entering the aggregate fronts.
+2. Keep both aggregate invalid-JSON fronts in the TODO queue:
+  - `query:error:aggregate.invalid_json_contract`
+  - `statement:error:aggregate.invalid_json_contract`
 3. Keep aggregate rewrite/lowering separate from the active fast-growth loop; it is still a planned follow-up, not the next low-cost coverage front.
 4. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.
