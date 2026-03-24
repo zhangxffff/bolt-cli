@@ -1061,20 +1061,24 @@ mod tests {
         )))
         .expect("fixture directory should resolve");
 
-        assert_eq!(fixture_paths.len(), 6);
+        assert_eq!(fixture_paths.len(), 7);
         assert!(fixture_paths[0].ends_with(Path::new("fixtures/curated/baseline.slt")));
         assert!(fixture_paths[1].ends_with(Path::new("fixtures/curated/diagnostics.slt")));
         assert!(fixture_paths[2].ends_with(Path::new("fixtures/curated/query_basic.slt")));
         assert!(
             fixture_paths[3]
-                .ends_with(Path::new("fixtures/curated/query_basic_length_family.slt"))
+                .ends_with(Path::new("fixtures/curated/query_basic_concat.slt"))
         );
         assert!(
             fixture_paths[4]
-                .ends_with(Path::new("fixtures/curated/query_basic_substring_full.slt"))
+                .ends_with(Path::new("fixtures/curated/query_basic_length_family.slt"))
         );
         assert!(
             fixture_paths[5]
+                .ends_with(Path::new("fixtures/curated/query_basic_substring_full.slt"))
+        );
+        assert!(
+            fixture_paths[6]
                 .ends_with(Path::new("fixtures/curated/query_basic_substring_sample.slt"))
         );
     }

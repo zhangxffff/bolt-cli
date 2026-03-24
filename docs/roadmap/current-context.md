@@ -19,6 +19,7 @@ Captured at: 2026-03-24 UTC
 - Coverage-first Round `001` is now running against upstream-derived `query:basic` fixtures, with the first real baseline recorded under `.artifacts/coverage/001/summary.json`.
 - Coverage-first Round `002` now pivots to the high-yield `spark:string:substring` sub-slice of `query:basic`, with a second baseline recorded under `.artifacts/coverage/002/summary.json`.
 - Coverage-first Round `003` now pivots to the setup-free `spark:string:length_family` sub-slice of `query:basic`, with a third baseline recorded under `.artifacts/coverage/003/summary.json`.
+- Coverage-first Round `004` now pivots to the setup-free `spark:string:concat` sub-slice of `query:basic`, with a fourth baseline recorded under `.artifacts/coverage/004/summary.json`.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -50,6 +51,7 @@ Captured at: 2026-03-24 UTC
   - current Round `002` broad baseline: `22` cases, `22` runnable, `15` passing, `7` failing
   - current Round `003` broad baseline: `8` cases, `8` runnable, `8` passing, `0` failing
   - first three-round global snapshot: `32` cases, `32` runnable, `25` passing, `7` failing
+  - current Round `004` broad baseline: `10` cases, `10` runnable, `6` passing, `4` failing
 
 ## Recent Commits
 ### `bolt-cli`

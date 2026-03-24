@@ -1,0 +1,42 @@
+{
+  "broad_cases": [
+    "spark/string/concat.slt:18",
+    "spark/string/concat.slt:24",
+    "spark/string/concat.slt:29",
+    "spark/string/concat.slt:34",
+    "spark/string/concat.slt:39",
+    "spark/string/concat.slt:44",
+    "spark/string/concat.slt:50",
+    "spark/string/concat.slt:56",
+    "spark/string/concat.slt:62",
+    "spark/string/concat.slt:68"
+  ],
+  "estimated_risk": "medium",
+  "excluded_patterns": [
+    "none"
+  ],
+  "pattern_id": "query:basic",
+  "representative_files": [
+    {
+      "basic_cases": 10,
+      "file": "spark/string/concat.slt",
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "sample_cases": [
+    "spark/string/concat.slt:18",
+    "spark/string/concat.slt:24",
+    "spark/string/concat.slt:29",
+    "spark/string/concat.slt:34",
+    "spark/string/concat.slt:39",
+    "spark/string/concat.slt:44",
+    "spark/string/concat.slt:50",
+    "spark/string/concat.slt:56",
+    "spark/string/concat.slt:62",
+    "spark/string/concat.slt:68"
+  ],
+  "setup_flags": [],
+  "subpattern_id": "spark:string:concat",
+  "total_cases": 10
+}
