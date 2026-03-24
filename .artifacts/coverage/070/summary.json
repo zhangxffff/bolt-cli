@@ -1,0 +1,80 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/070/sample-report.json",
+    ".artifacts/coverage/070/broad-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/070/broad-report.json"
+    ],
+    "cases": 20,
+    "classified_failures": [
+      {
+        "count": 15,
+        "reason": "invalid_json_contract"
+      }
+    ],
+    "failed_cases": 15,
+    "passed_cases": 5,
+    "runnable_cases": 20,
+    "scope": "broad",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 15,
+        "reason": "invalid_json_contract"
+      }
+    ]
+  },
+  "broad_cases": 20,
+  "classified_failures": [
+    {
+      "count": 15,
+      "reason": "invalid_json_contract"
+    }
+  ],
+  "failed_cases": 15,
+  "new_supported_patterns": [
+    "statement:error:datetime:timestamps"
+  ],
+  "new_todo_patterns": [],
+  "passed_cases": 5,
+  "round_id": "070",
+  "runnable_cases": 20,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/070/sample-report.json"
+    ],
+    "cases": 20,
+    "classified_failures": [
+      {
+        "count": 15,
+        "reason": "invalid_json_contract"
+      }
+    ],
+    "failed_cases": 15,
+    "passed_cases": 5,
+    "runnable_cases": 20,
+    "scope": "sample",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 15,
+        "reason": "invalid_json_contract"
+      }
+    ]
+  },
+  "sample_cases": 20,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "statement:error",
+    "statement:error:datetime:timestamps"
+  ],
+  "top_failure_reasons": [
+    {
+      "count": 15,
+      "reason": "invalid_json_contract"
+    }
+  ]
+}

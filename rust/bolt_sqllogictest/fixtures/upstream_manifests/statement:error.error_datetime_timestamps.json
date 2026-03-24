@@ -1,0 +1,71 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:datetime:timestamps",
+  "total_cases": 20,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_070",
+    "eligible_cases": 20,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/timestamps.slt:791",
+    "datetime/timestamps.slt:794",
+    "datetime/timestamps.slt:797",
+    "datetime/timestamps.slt:907",
+    "datetime/timestamps.slt:976",
+    "datetime/timestamps.slt:2264",
+    "datetime/timestamps.slt:2267",
+    "datetime/timestamps.slt:2270",
+    "datetime/timestamps.slt:2278",
+    "datetime/timestamps.slt:2283",
+    "datetime/timestamps.slt:2299",
+    "datetime/timestamps.slt:2302",
+    "datetime/timestamps.slt:2315",
+    "datetime/timestamps.slt:2327",
+    "datetime/timestamps.slt:3933",
+    "datetime/timestamps.slt:3937",
+    "datetime/timestamps.slt:3974",
+    "datetime/timestamps.slt:3978",
+    "datetime/timestamps.slt:3982",
+    "datetime/timestamps.slt:3986"
+  ],
+  "broad_cases": [
+    "datetime/timestamps.slt:791",
+    "datetime/timestamps.slt:794",
+    "datetime/timestamps.slt:797",
+    "datetime/timestamps.slt:907",
+    "datetime/timestamps.slt:976",
+    "datetime/timestamps.slt:2264",
+    "datetime/timestamps.slt:2267",
+    "datetime/timestamps.slt:2270",
+    "datetime/timestamps.slt:2278",
+    "datetime/timestamps.slt:2283",
+    "datetime/timestamps.slt:2299",
+    "datetime/timestamps.slt:2302",
+    "datetime/timestamps.slt:2315",
+    "datetime/timestamps.slt:2327",
+    "datetime/timestamps.slt:3933",
+    "datetime/timestamps.slt:3937",
+    "datetime/timestamps.slt:3974",
+    "datetime/timestamps.slt:3978",
+    "datetime/timestamps.slt:3982",
+    "datetime/timestamps.slt:3986"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/timestamps.slt",
+      "statement_error_cases": 20,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}
