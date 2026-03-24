@@ -1,0 +1,80 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/63/sample-report.json",
+    ".artifacts/coverage/63/broad-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/63/broad-report.json"
+    ],
+    "cases": 3,
+    "classified_failures": [
+      {
+        "count": 2,
+        "reason": "invalid_json_contract"
+      }
+    ],
+    "failed_cases": 2,
+    "passed_cases": 1,
+    "runnable_cases": 3,
+    "scope": "broad",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 2,
+        "reason": "invalid_json_contract"
+      }
+    ]
+  },
+  "broad_cases": 3,
+  "classified_failures": [
+    {
+      "count": 2,
+      "reason": "invalid_json_contract"
+    }
+  ],
+  "failed_cases": 2,
+  "new_supported_patterns": [
+    "query:error:spark:map:map_from_entries"
+  ],
+  "new_todo_patterns": [],
+  "passed_cases": 1,
+  "round_id": "63",
+  "runnable_cases": 3,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/63/sample-report.json"
+    ],
+    "cases": 3,
+    "classified_failures": [
+      {
+        "count": 2,
+        "reason": "invalid_json_contract"
+      }
+    ],
+    "failed_cases": 2,
+    "passed_cases": 1,
+    "runnable_cases": 3,
+    "scope": "sample",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 2,
+        "reason": "invalid_json_contract"
+      }
+    ]
+  },
+  "sample_cases": 3,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "query:error",
+    "query:error:spark:map:map_from_entries"
+  ],
+  "top_failure_reasons": [
+    {
+      "count": 2,
+      "reason": "invalid_json_contract"
+    }
+  ]
+}

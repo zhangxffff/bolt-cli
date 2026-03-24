@@ -1,0 +1,125 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_63/query_error_error_spark_map_map_from_entries_full.slt",
+  "summary": {
+    "total_cases": 3,
+    "passed_cases": 1,
+    "failed_cases": 2,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 2,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 0,
+      "compatibility_gap": 0,
+      "runtime_error": 1,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_63/query_error_error_spark_map_map_from_entries_full.slt",
+      "line_number": 1,
+      "sql": "SELECT map_from_entries(array[struct(NULL, 1)]);",
+      "expected_category": "error",
+      "actual_category": "runtime_error",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "Exception: BoltRuntimeError\nError Source: RUNTIME\nError Code: INVALID_STATE\nReason: The type extension only have unknown type.\nRetriable: False\nExpression: checkTypeExtension(substraitPlan)\nFunction: toBoltPlan\nFile: /home/zhangxffff/Workspace/bolt/bolt/substrait/SubstraitToBoltPlan.cpp\nLine: 631\nStack trace:\n# 0  _ZN9bytedance4bolt7process10StackTraceC2Ei\n# 1  _ZN9bytedance4bolt13BoltExceptionC2EPKcmS3_St17basic_string_viewIcSt11char_traitsIcEES7_S7_S7_bNS1_4TypeES7_\n# 2  _ZN9bytedance4bolt6detail13boltCheckFailINS0_16BoltRuntimeErrorEPKcEEvRKNS1_17BoltCheckFailArgsET0_\n# 3  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait4PlanE\n# 4  _ZNK9bytedance4bolt4tool3cli7runtime11BoltRuntime7executeERKN9substrait4PlanERKSt6vectorINS2_12TableBindingESaISA_EE\n# 5  _ZNK9bytedance4bolt4tool3cli9CliRunner3runERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISA_EE\n# 6  main\n# 7  0x0000000000000000\n# 8  __libc_start_main\n# 9  _start\n",
+      "exit_code": 1
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_63/query_error_error_spark_map_map_from_entries_full.slt",
+      "line_number": 4,
+      "sql": "SELECT map_from_entries(NULL);",
+      "expected_category": "error",
+      "actual_category": null,
+      "matched": false,
+      "status": null,
+      "planner": null,
+      "message": "{\"message\":\"failed to plan SQL 'SELECT map_from_entries(NULL);': Execution error: map_from_entries: expected array<struct<key, value>>, got Null\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+      "exit_code": null,
+      "failure_reason": "invalid_json_contract"
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_63/query_error_error_spark_map_map_from_entries_full.slt",
+      "line_number": 7,
+      "sql": "SELECT map_from_entries(array[NULL]);",
+      "expected_category": "error",
+      "actual_category": null,
+      "matched": false,
+      "status": null,
+      "planner": null,
+      "message": "{\"message\":\"failed to plan SQL 'SELECT map_from_entries(array[NULL]);': Execution error: map_from_entries: expected array<struct<key, value>>, got Null\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+      "exit_code": null,
+      "failure_reason": "invalid_json_contract"
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_63/query_error_error_spark_map_map_from_entries_full.slt",
+      "summary": {
+        "total_cases": 3,
+        "passed_cases": 1,
+        "failed_cases": 2,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 2,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 0,
+          "compatibility_gap": 0,
+          "runtime_error": 1,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_63/query_error_error_spark_map_map_from_entries_full.slt",
+          "line_number": 1,
+          "sql": "SELECT map_from_entries(array[struct(NULL, 1)]);",
+          "expected_category": "error",
+          "actual_category": "runtime_error",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "Exception: BoltRuntimeError\nError Source: RUNTIME\nError Code: INVALID_STATE\nReason: The type extension only have unknown type.\nRetriable: False\nExpression: checkTypeExtension(substraitPlan)\nFunction: toBoltPlan\nFile: /home/zhangxffff/Workspace/bolt/bolt/substrait/SubstraitToBoltPlan.cpp\nLine: 631\nStack trace:\n# 0  _ZN9bytedance4bolt7process10StackTraceC2Ei\n# 1  _ZN9bytedance4bolt13BoltExceptionC2EPKcmS3_St17basic_string_viewIcSt11char_traitsIcEES7_S7_S7_bNS1_4TypeES7_\n# 2  _ZN9bytedance4bolt6detail13boltCheckFailINS0_16BoltRuntimeErrorEPKcEEvRKNS1_17BoltCheckFailArgsET0_\n# 3  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait4PlanE\n# 4  _ZNK9bytedance4bolt4tool3cli7runtime11BoltRuntime7executeERKN9substrait4PlanERKSt6vectorINS2_12TableBindingESaISA_EE\n# 5  _ZNK9bytedance4bolt4tool3cli9CliRunner3runERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISA_EE\n# 6  main\n# 7  0x0000000000000000\n# 8  __libc_start_main\n# 9  _start\n",
+          "exit_code": 1
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_63/query_error_error_spark_map_map_from_entries_full.slt",
+          "line_number": 4,
+          "sql": "SELECT map_from_entries(NULL);",
+          "expected_category": "error",
+          "actual_category": null,
+          "matched": false,
+          "status": null,
+          "planner": null,
+          "message": "{\"message\":\"failed to plan SQL 'SELECT map_from_entries(NULL);': Execution error: map_from_entries: expected array<struct<key, value>>, got Null\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+          "exit_code": null,
+          "failure_reason": "invalid_json_contract"
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_63/query_error_error_spark_map_map_from_entries_full.slt",
+          "line_number": 7,
+          "sql": "SELECT map_from_entries(array[NULL]);",
+          "expected_category": "error",
+          "actual_category": null,
+          "matched": false,
+          "status": null,
+          "planner": null,
+          "message": "{\"message\":\"failed to plan SQL 'SELECT map_from_entries(array[NULL]);': Execution error: map_from_entries: expected array<struct<key, value>>, got Null\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+          "exit_code": null,
+          "failure_reason": "invalid_json_contract"
+        }
+      ]
+    }
+  ]
+}
