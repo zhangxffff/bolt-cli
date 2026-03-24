@@ -1,0 +1,54 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:hash:crc32",
+  "total_cases": 12,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_crc32",
+    "eligible_cases": 12,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/hash/crc32.slt:28",
+    "spark/hash/crc32.slt:33",
+    "spark/hash/crc32.slt:38",
+    "spark/hash/crc32.slt:44",
+    "spark/hash/crc32.slt:49",
+    "spark/hash/crc32.slt:54",
+    "spark/hash/crc32.slt:59",
+    "spark/hash/crc32.slt:64",
+    "spark/hash/crc32.slt:69",
+    "spark/hash/crc32.slt:74"
+  ],
+  "broad_cases": [
+    "spark/hash/crc32.slt:28",
+    "spark/hash/crc32.slt:33",
+    "spark/hash/crc32.slt:38",
+    "spark/hash/crc32.slt:44",
+    "spark/hash/crc32.slt:49",
+    "spark/hash/crc32.slt:54",
+    "spark/hash/crc32.slt:59",
+    "spark/hash/crc32.slt:64",
+    "spark/hash/crc32.slt:69",
+    "spark/hash/crc32.slt:74",
+    "spark/hash/crc32.slt:79",
+    "spark/hash/crc32.slt:84"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/hash/crc32.slt",
+      "basic_cases": 12,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and pilots cleanly with helper-side Spark UDF registration."
+  }
+}

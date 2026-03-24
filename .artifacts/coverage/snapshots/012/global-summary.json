@@ -1,0 +1,17 @@
+{
+  "artifact": ".artifacts/coverage/snapshots/012/global-report.json",
+  "category_counts": {
+    "compatibility_gap": 1,
+    "frontend_gap": 0,
+    "pass": 134,
+    "protocol_error": 0,
+    "runtime_error": 21,
+    "unknown_error": 0
+  },
+  "failed_cases": 33,
+  "fixture_scope": "query_basic + query_basic_substring_full + query_basic_length_family + query_basic_concat + query_basic_ascii + query_basic_array_repeat + round_007_bitwise_sample + round_008_pg_compat_boolean_type_coercion_full + round_009_pg_compat_types_full + round_010_rint_full + round_011_width_bucket_full + round_012_crc32_full",
+  "passed_cases": 123,
+  "runnable_cases": 156,
+  "snapshot_id": "012",
+  "total_cases": 156
+}
