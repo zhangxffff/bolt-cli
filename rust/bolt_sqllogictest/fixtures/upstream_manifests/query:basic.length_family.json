@@ -1,0 +1,50 @@
+{
+  "broad_cases": [
+    "spark/string/char_length.slt:18",
+    "spark/string/char_length.slt:23",
+    "spark/string/char_length.slt:28",
+    "spark/string/character_length.slt:18",
+    "spark/string/character_length.slt:23",
+    "spark/string/character_length.slt:28",
+    "spark/string/length.slt:18",
+    "spark/string/length.slt:23"
+  ],
+  "estimated_risk": "low",
+  "excluded_patterns": [
+    "none"
+  ],
+  "pattern_id": "query:basic",
+  "representative_files": [
+    {
+      "basic_cases": 3,
+      "file": "spark/string/char_length.slt",
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "basic_cases": 3,
+      "file": "spark/string/character_length.slt",
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "basic_cases": 2,
+      "file": "spark/string/length.slt",
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "sample_cases": [
+    "spark/string/char_length.slt:18",
+    "spark/string/char_length.slt:23",
+    "spark/string/char_length.slt:28",
+    "spark/string/character_length.slt:18",
+    "spark/string/character_length.slt:23",
+    "spark/string/character_length.slt:28",
+    "spark/string/length.slt:18",
+    "spark/string/length.slt:23"
+  ],
+  "setup_flags": [],
+  "subpattern_id": "spark:string:length_family",
+  "total_cases": 8
+}

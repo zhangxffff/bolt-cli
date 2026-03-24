@@ -1,0 +1,17 @@
+{
+  "artifact": ".artifacts/coverage/snapshots/003/global-report.json",
+  "category_counts": {
+    "compatibility_gap": 0,
+    "frontend_gap": 0,
+    "pass": 27,
+    "protocol_error": 0,
+    "runtime_error": 5,
+    "unknown_error": 0
+  },
+  "failed_cases": 7,
+  "fixture_scope": "query_basic + query_basic_substring_full + query_basic_length_family",
+  "passed_cases": 25,
+  "runnable_cases": 32,
+  "snapshot_id": "003",
+  "total_cases": 32
+}
