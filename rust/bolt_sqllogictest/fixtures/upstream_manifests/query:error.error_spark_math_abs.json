@@ -1,0 +1,47 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:spark:math:abs",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_52",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/math/abs.slt:45",
+    "spark/math/abs.slt:48",
+    "spark/math/abs.slt:51",
+    "spark/math/abs.slt:54",
+    "spark/math/abs.slt:129",
+    "spark/math/abs.slt:132",
+    "spark/math/abs.slt:135",
+    "spark/math/abs.slt:138"
+  ],
+  "broad_cases": [
+    "spark/math/abs.slt:45",
+    "spark/math/abs.slt:48",
+    "spark/math/abs.slt:51",
+    "spark/math/abs.slt:54",
+    "spark/math/abs.slt:129",
+    "spark/math/abs.slt:132",
+    "spark/math/abs.slt:135",
+    "spark/math/abs.slt:138"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/math/abs.slt",
+      "query_error_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
