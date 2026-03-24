@@ -1,0 +1,15 @@
+query error DataFusion error: Execution error: LIKE does not support escape_char other than the backslash \(\\\)
+SELECT
+    'a' LIKE '$%' ESCAPE '$',
+    '\a' LIKE '$%' ESCAPE '$',
+    '%' LIKE '$%' ESCAPE '$',
+    '\%' LIKE '$%' ESCAPE '$'
+
+query error DataFusion error: Execution error: LIKE does not support escape_char other than the backslash \(\\\)
+SELECT
+    'a' LIKE '$_' ESCAPE '$',
+    '\a' LIKE '$_' ESCAPE '$',
+    '_' LIKE '$_' ESCAPE '$',
+    '\_' LIKE '$_' ESCAPE '$',
+    'abc' LIKE 'a_c' ESCAPE '$',
+    'abc' LIKE 'a$_c' ESCAPE '$'
