@@ -4,8 +4,8 @@
 This document is the single source of truth for the `bolt-cli` command-line interface exposed by this repo.
 
 The contract is versioned by roadmap stage:
-- Stage `01`: current implemented foundation interface
-- Stage `02`: planned MVP query interface
+- Stage `01`: original foundation interface
+- Stage `02`: current in-progress MVP query interface
 - Stage `07`: optional future catalog-oriented additions
 
 Unless a flag is listed under "Current Implemented Interface", it must not be described as available in the current binary.
@@ -16,6 +16,7 @@ The current binary behavior is defined by `cpp/cli/Main.cpp` and `cpp/cli/CliRun
 ### Usage
 ```bash
 bolt-cli "<sql>" \
+  [--table <name>=<path> ...] \
   [--format table|json] \
   [--dump_substrait] \
   [--datafusion_frontend_binary <path>]
@@ -36,13 +37,16 @@ Rules:
 ### Current Flags
 | Flag | Type | Default | Current Status | Meaning |
 | --- | --- | --- | --- | --- |
+| `--table` | repeatable string | none | implemented in Stage `02` request slice | Explicit table binding in the form `<name>=<path>` |
 | `--format` | string | `table` | implemented | Output mode. Supported values: `table`, `json` |
-| `--dump_substrait` | bool | `false` | implemented | Dump Substrait output when available; currently emits the foundation stub output |
+| `--dump_substrait` | bool | `false` | implemented | Pass the dump request through the helper contract; runtime-side Substrait rendering is still pending |
 | `--datafusion_frontend_binary` | string | empty | implemented | Override the Rust helper binary path |
 
 ### Current Output Semantics
-- `--format table` prints the foundation stub text output.
-- `--format json` prints structured JSON stub output.
+- The current binary invokes the Rust helper through a subprocess.
+- The helper receives structured JSON with `version`, `sql`, `dump_substrait`, and `tables`.
+- `--format json` prints the helper's structured JSON response.
+- `--format table` currently also prints the helper response while the real table formatter is still pending.
 - Successful runs exit with code `0`.
 - Unsupported format is a user error.
 - Helper binary resolution supports:
@@ -50,8 +54,8 @@ Rules:
   - build-path fallback
   - installed-layout fallback under `libexec/bolt-cli/bolt_datafusion_frontend`
 
-## Stage `02` Planned MVP Interface
-### Planned Usage
+## Stage `02` Remaining MVP Work
+### Target Usage
 ```bash
 bolt-cli "<sql>" \
   --table <name>=<path> \
@@ -60,12 +64,15 @@ bolt-cli "<sql>" \
   [--dump_substrait]
 ```
 
-### Planned Additions
-| Flag | Type | Planned Status | Meaning |
-| --- | --- | --- | --- |
-| `--table` | repeatable string | planned for Stage `02` | Explicit table binding in the form `<name>=<path>` |
+### Remaining Work
+| Item | Status | Meaning |
+| --- | --- | --- |
+| DataFusion planning | pending | Convert SQL plus explicit table bindings into Substrait |
+| compatibility diagnostics | pending | Validate unsupported features before calling into `bolt` |
+| runtime execution | pending | Convert Substrait through `bolt` and execute queries |
+| deterministic table output | pending | Replace raw JSON passthrough with a real table formatter |
 
-Rules planned for Stage `02`:
+Rules still locked for Stage `02`:
 - `--table` is repeatable.
 - Only explicit table binding is supported for the MVP.
 - Local Parquet and ORC files are in scope.

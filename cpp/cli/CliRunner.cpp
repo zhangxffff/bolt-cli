@@ -31,11 +31,8 @@
 #include "CliRunner.h"
 #include "bolt/common/base/Exceptions.h"
 
-#include <cstdint>
 #include <filesystem>
 #include <iostream>
-
-#include <fmt/format.h>
 
 namespace bytedance::bolt::tool::cli {
 namespace {
@@ -44,52 +41,69 @@ constexpr std::string_view kTableFormat{"table"};
 constexpr std::string_view kJsonFormat{"json"};
 constexpr std::string_view kInstalledHelperSuffix{
     "libexec/bolt-cli/bolt_datafusion_frontend"};
+constexpr std::string_view kTableFlag{"--table"};
+constexpr std::string_view kTableFlagPrefix{"--table="};
 
 bool isSupportedFormat(std::string_view format) {
   return format == kTableFormat || format == kJsonFormat;
 }
 
-std::string escapeJsonString(std::string_view value) {
-  std::string escaped;
-  escaped.reserve(value.size());
+} // namespace
 
-  for (const unsigned char ch : value) {
-    switch (ch) {
-      case '\\':
-        escaped += "\\\\";
-        break;
-      case '"':
-        escaped += "\\\"";
-        break;
-      case '\b':
-        escaped += "\\b";
-        break;
-      case '\f':
-        escaped += "\\f";
-        break;
-      case '\n':
-        escaped += "\\n";
-        break;
-      case '\r':
-        escaped += "\\r";
-        break;
-      case '\t':
-        escaped += "\\t";
-        break;
-      default:
-        if (ch < 0x20) {
-          escaped += fmt::format("\\u{:04x}", static_cast<std::uint32_t>(ch));
-        } else {
-          escaped.push_back(static_cast<char>(ch));
-        }
-        break;
-    }
-  }
+TableBinding parseTableBinding(std::string_view spec) {
+  const auto delimiter = spec.find('=');
+  BOLT_USER_CHECK_NE(
+      delimiter,
+      std::string_view::npos,
+      "Invalid table binding '{}'. Expected <name>=<path>.",
+      spec);
+  BOLT_USER_CHECK_GT(
+      delimiter,
+      0,
+      "Invalid table binding '{}'. Expected <name>=<path>.",
+      spec);
+  BOLT_USER_CHECK_LT(
+      delimiter + 1,
+      spec.size(),
+      "Invalid table binding '{}'. Expected <name>=<path>.",
+      spec);
 
-  return escaped;
+  TableBinding binding;
+  binding.name = std::string(spec.substr(0, delimiter));
+  binding.path = std::string(spec.substr(delimiter + 1));
+  return binding;
 }
 
-} // namespace
+ExtractedTableBindings extractTableBindings(const std::vector<std::string>& argv) {
+  ExtractedTableBindings extracted;
+  if (argv.empty()) {
+    return extracted;
+  }
+
+  extracted.argv.reserve(argv.size());
+  extracted.argv.emplace_back(argv.front());
+
+  for (std::size_t index{1}; index < argv.size(); ++index) {
+    const auto& arg = argv.at(index);
+    if (arg == kTableFlag) {
+      BOLT_USER_CHECK_LT(
+          index + 1, argv.size(), "Missing value for --table.");
+      extracted.tableBindings.emplace_back(parseTableBinding(argv.at(index + 1)));
+      ++index;
+      continue;
+    }
+
+    if (arg.rfind(kTableFlagPrefix.data(), 0) == 0) {
+      extracted.tableBindings.emplace_back(
+          parseTableBinding(arg.substr(kTableFlagPrefix.size())));
+      continue;
+    }
+
+    extracted.argv.emplace_back(arg);
+  }
+
+  return extracted;
+}
 
 CliInvocation CliRunner::makeInvocation(
     const std::vector<std::string>& argv) const {
@@ -106,6 +120,7 @@ CliInvocation CliRunner::makeInvocation(
   invocation.sql = argv.at(1);
   invocation.format = config_.format;
   invocation.dumpSubstrait = config_.dumpSubstrait;
+  invocation.tableBindings = config_.tableBindings;
   invocation.helperBinaryPath = resolveHelperBinary(
       invocation.executablePath,
       config_.helperBinaryPath,
@@ -135,22 +150,17 @@ std::string CliRunner::resolveHelperBinary(
 
 int CliRunner::run(const std::vector<std::string>& argv) const {
   const auto invocation = makeInvocation(argv);
+  HelperRequest request;
+  request.sql = invocation.sql;
+  request.dumpSubstrait = invocation.dumpSubstrait;
+  request.tables = invocation.tableBindings;
+
+  HelperClient helperClient;
+  const auto response = helperClient.invoke(invocation.helperBinaryPath, request);
   if (invocation.format == kJsonFormat) {
-    std::cout << fmt::format(
-        "{{\"status\":\"stub\",\"sql\":\"{}\",\"format\":\"{}\",\"helper_binary_path\":\"{}\",\"dump_substrait\":{}}}\n",
-        escapeJsonString(invocation.sql),
-        escapeJsonString(invocation.format),
-        escapeJsonString(invocation.helperBinaryPath),
-        invocation.dumpSubstrait ? "true" : "false");
+    std::cout << response;
   } else {
-    std::cout << fmt::format(
-        "bolt-cli foundation skeleton is ready.\nSQL: {}\nformat: {}\nhelper: {}\n",
-        invocation.sql,
-        invocation.format,
-        invocation.helperBinaryPath);
-    if (invocation.dumpSubstrait) {
-      std::cout << "Substrait: {}\n";
-    }
+    std::cout << response;
   }
   return 0;
 }

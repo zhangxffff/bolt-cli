@@ -33,7 +33,9 @@
 
 #include <filesystem>
 #include <fstream>
+#include <sstream>
 
+#include <fmt/format.h>
 #include <gtest/gtest.h>
 
 using namespace bytedance::bolt::tool::cli;
@@ -69,6 +71,30 @@ class CliRunnerTest : public ::testing::Test {
     out << "stub";
     return path;
   }
+
+  std::filesystem::path writeExecutable(
+      const std::filesystem::path& path,
+      std::string_view contents) {
+    std::filesystem::create_directories(path.parent_path());
+    std::ofstream out(path);
+    out << contents;
+    out.close();
+    std::filesystem::permissions(
+        path,
+        std::filesystem::perms::owner_read |
+            std::filesystem::perms::owner_write |
+            std::filesystem::perms::owner_exec,
+        std::filesystem::perm_options::replace);
+    return path;
+  }
+
+  std::string readFile(const std::filesystem::path& path) const {
+    std::ifstream in(path);
+    std::ostringstream buffer;
+    buffer << in.rdbuf();
+    return buffer.str();
+  }
+
   std::filesystem::path tempDir_;
 };
 
@@ -129,11 +155,21 @@ TEST_F(CliRunnerTest, fallsBackToInstalledHelperLayout) {
       invocation.helperBinaryPath);
 }
 
-TEST_F(CliRunnerTest, runReturnsSuccessAndEmitsJsonStub) {
+TEST_F(CliRunnerTest, runEscapesSqlInStructuredHelperRequest) {
+  const auto requestCapturePath = tempDir_ / "captured-request-escaped.json";
+  const auto helperPath = writeExecutable(
+      tempDir_ / "bin" / "bolt_datafusion_frontend_escaped",
+      fmt::format(
+          "#!/usr/bin/env bash\n"
+          "set -euo pipefail\n"
+          "cat > \"{}\"\n"
+          "printf '%s\\n' "
+          "'{{\"status\":\"ok\",\"planner\":\"stub\",\"message\":\"helper invoked\"}}'\n",
+          requestCapturePath.string()));
+
   CliConfig config;
   config.format = "json";
-  config.buildHelperBinaryPath =
-      touch(tempDir_ / "release" / "bolt_datafusion_frontend").string();
+  config.helperBinaryPath = helperPath.string();
   CliRunner runner{config};
 
   testing::internal::CaptureStdout();
@@ -142,9 +178,78 @@ TEST_F(CliRunnerTest, runReturnsSuccessAndEmitsJsonStub) {
   const auto output = testing::internal::GetCapturedStdout();
 
   EXPECT_EQ(0, exitCode);
-  EXPECT_NE(std::string::npos, output.find("\"status\":\"stub\""));
-  EXPECT_NE(std::string::npos, output.find("\"format\":\"json\""));
-  EXPECT_NE(std::string::npos, output.find("SELECT \\\"x\\\"\\nFROM t"));
+  EXPECT_EQ(
+      "{\"status\":\"ok\",\"planner\":\"stub\",\"message\":\"helper invoked\"}\n",
+      output);
+
+  const auto request = readFile(requestCapturePath);
+  EXPECT_NE(std::string::npos, request.find("SELECT \\\"x\\\"\\nFROM t"));
+}
+
+TEST_F(CliRunnerTest, runInvokesHelperWithStructuredRequest) {
+  const auto requestCapturePath = tempDir_ / "captured-request.json";
+  const auto helperPath = writeExecutable(
+      tempDir_ / "bin" / "bolt_datafusion_frontend",
+      fmt::format(
+          "#!/usr/bin/env bash\n"
+          "set -euo pipefail\n"
+          "cat > \"{}\"\n"
+          "printf '%s\\n' "
+          "'{{\"status\":\"ok\",\"planner\":\"stub\",\"message\":\"helper invoked\"}}'\n",
+          requestCapturePath.string()));
+
+  CliConfig config;
+  config.format = "json";
+  config.helperBinaryPath = helperPath.string();
+  config.dumpSubstrait = true;
+  CliRunner runner{config};
+
+  testing::internal::CaptureStdout();
+  const auto exitCode = runner.run({"/tmp/bin/bolt-cli", "SELECT 1"});
+  const auto output = testing::internal::GetCapturedStdout();
+
+  EXPECT_EQ(0, exitCode);
+  EXPECT_EQ(
+      "{\"status\":\"ok\",\"planner\":\"stub\",\"message\":\"helper invoked\"}\n",
+      output);
+
+  const auto request = readFile(requestCapturePath);
+  EXPECT_NE(std::string::npos, request.find("\"sql\":\"SELECT 1\""));
+  EXPECT_NE(std::string::npos, request.find("\"dump_substrait\":true"));
+  EXPECT_NE(std::string::npos, request.find("\"tables\":[]"));
+}
+
+TEST_F(CliRunnerTest, extractsRepeatableTableBindingsFromCommandLine) {
+  const auto parsed = extractTableBindings(
+      {"/tmp/bin/bolt-cli",
+       "--table",
+       "hits=/tmp/hits.parquet",
+       "--format=json",
+       "SELECT 1",
+       "--table=users=/tmp/users.orc"});
+
+  ASSERT_EQ(2, parsed.tableBindings.size());
+  EXPECT_EQ("hits", parsed.tableBindings.at(0).name);
+  EXPECT_EQ("/tmp/hits.parquet", parsed.tableBindings.at(0).path);
+  EXPECT_EQ("users", parsed.tableBindings.at(1).name);
+  EXPECT_EQ("/tmp/users.orc", parsed.tableBindings.at(1).path);
+
+  ASSERT_EQ(3, parsed.argv.size());
+  EXPECT_EQ("/tmp/bin/bolt-cli", parsed.argv.at(0));
+  EXPECT_EQ("--format=json", parsed.argv.at(1));
+  EXPECT_EQ("SELECT 1", parsed.argv.at(2));
+}
+
+TEST_F(CliRunnerTest, rejectsInvalidTableBindingSpecs) {
+  expectUserError(
+      [&]() { extractTableBindings({"/tmp/bin/bolt-cli", "--table", "missing-separator"}); },
+      "Invalid table binding");
+  expectUserError(
+      [&]() { extractTableBindings({"/tmp/bin/bolt-cli", "--table", "name="}); },
+      "Invalid table binding");
+  expectUserError(
+      [&]() { extractTableBindings({"/tmp/bin/bolt-cli", "--table"}); },
+      "Missing value for --table");
 }
 
 } // namespace

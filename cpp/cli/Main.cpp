@@ -32,6 +32,7 @@
 
 #include <gflags/gflags.h>
 
+#include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
@@ -55,13 +56,31 @@ constexpr std::string_view kBuildHelperPath = BOLT_CLI_BUILD_HELPER_PATH;
 
 int main(int argc, char** argv) {
   gflags::SetUsageMessage(
-      "bolt-cli \"<sql>\" [--format table|json] [--dump_substrait]");
-  gflags::ParseCommandLineFlags(&argc, &argv, true);
+      "bolt-cli \"<sql>\" [--table name=path ...] [--format table|json] [--dump_substrait]");
+
+  std::vector<std::string> rawArgs;
+  rawArgs.reserve(argc);
+  for (int i = 0; i < argc; ++i) {
+    rawArgs.emplace_back(argv[i]);
+  }
+
+  const auto extracted = bytedance::bolt::tool::cli::extractTableBindings(rawArgs);
+  auto filteredArgs = extracted.argv;
+  std::vector<char*> filteredArgv;
+  filteredArgv.reserve(filteredArgs.size());
+  for (auto& arg : filteredArgs) {
+    filteredArgv.push_back(arg.data());
+  }
+
+  auto filteredArgc = static_cast<int>(filteredArgv.size());
+  auto* filteredArgvData = filteredArgv.data();
+  gflags::ParseCommandLineFlags(
+      &filteredArgc, &filteredArgvData, true);
 
   std::vector<std::string> args;
-  args.reserve(argc);
-  for (int i = 0; i < argc; ++i) {
-    args.emplace_back(argv[i]);
+  args.reserve(filteredArgc);
+  for (int i = 0; i < filteredArgc; ++i) {
+    args.emplace_back(filteredArgvData[i]);
   }
 
   bytedance::bolt::tool::cli::CliConfig config;
@@ -69,6 +88,7 @@ int main(int argc, char** argv) {
   config.helperBinaryPath = FLAGS_datafusion_frontend_binary;
   config.buildHelperBinaryPath = std::string(kBuildHelperPath);
   config.dumpSubstrait = FLAGS_dump_substrait;
+  config.tableBindings = extracted.tableBindings;
 
   bytedance::bolt::tool::cli::CliRunner runner{std::move(config)};
   return runner.run(args);

@@ -6,10 +6,16 @@ fn main() {
         .read_to_string(&mut request)
         .expect("failed to read stdin");
 
-    let response = serde_json::json!({
-        "status": "stub",
-        "message": "bolt_datafusion_frontend foundation stub",
-        "request_preview": request.trim(),
-    });
-    println!("{response}");
+    match bolt_datafusion_frontend::handle_request_json(&request) {
+        Ok(response) => println!("{response}"),
+        Err(error) => {
+            let response = serde_json::json!({
+                "status": "error",
+                "planner": "stub",
+                "message": error,
+            });
+            eprintln!("{response}");
+            std::process::exit(1);
+        }
+    }
 }

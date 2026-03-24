@@ -34,18 +34,18 @@ This is the gate before the roadmap splits into ClickBench (`03`) and sqllogicte
 ## Execution Status
 | Field | Value |
 | --- | --- |
-| Status | not_started |
+| Status | in_progress |
 | Owner | cli-mvp |
 | Write Scope | `docs/roadmap/02-mvp-query-path.md`; `cpp/*`; `rust/bolt_datafusion_frontend/*` |
 | Dependencies | `01`; [Bolt Dependency Boundary](./bolt-dependency-boundary.md) |
-| Started At | TBD |
+| Started At | 2026-03-24 UTC |
 | Last Updated At | 2026-03-24 UTC |
 | Completed At | TBD |
-| Changed Files | none yet |
-| Commands Run | none yet |
-| Verification Result | not run |
-| Review Result | pending |
-| Next Action | materialize helper protocol, runtime files, and compatibility scaffolding in this repo |
+| Changed Files | `cpp/cli/CliRunner.h`; `cpp/cli/CliRunner.cpp`; `cpp/cli/Main.cpp`; `cpp/cli/HelperClient.h`; `cpp/cli/HelperClient.cpp`; `cpp/tests/CliRunnerTest.cpp`; `rust/Cargo.toml`; `rust/bolt_datafusion_frontend/Cargo.toml`; `rust/bolt_datafusion_frontend/src/lib.rs`; `rust/bolt_datafusion_frontend/src/main.rs` |
+| Commands Run | `cmake --build _build/Release/_build/Release --target bolt_cli bolt_cli_test -- -j2`; `ctest --test-dir _build/Release/_build/Release -R bolt_cli_test --output-on-failure`; `cargo test --manifest-path rust/Cargo.toml -p bolt_datafusion_frontend`; `_build/Release/_build/Release/cpp/bolt-cli --format json --table hits=/tmp/hits.parquet --table users=/tmp/users.orc 'SELECT 1'`; `_build/Release/_build/Release/cpp/bolt-cli --format json --dump_substrait 'SELECT \"x\"\\nFROM t'` |
+| Verification Result | first Stage `02` slice is green: CLI accepts repeatable `--table`, invokes the Rust helper through a real subprocess, and the helper emits structured JSON that echoes the frozen request schema |
+| Review Result | self-reviewed |
+| Next Action | replace the helper stub with DataFusion planning, then land the minimum compatibility validator before adding the Bolt runtime |
 
 ## Evidence And Verification
 - Bolt-side execution references remain:
@@ -59,15 +59,24 @@ This is the gate before the roadmap splits into ClickBench (`03`) and sqllogicte
   - `~/Workspace/datafusion/datafusion-cli/src/exec.rs`
   - `~/Workspace/datafusion/datafusion-cli/src/main.rs`
 - The new repo already carries the CLI stub and optional DataFusion dependency, so the next implementation step is wiring, not repo shape.
+- First landed Stage `02` slice:
+  - CLI request schema is now frozen around `version`, `sql`, `dump_substrait`, and `tables`.
+  - `cpp/cli/Main.cpp` strips repeatable `--table` bindings before calling `gflags`.
+  - `cpp/cli/HelperClient.*` owns subprocess invocation and JSON request emission.
+  - `rust/bolt_datafusion_frontend/src/lib.rs` parses the structured request and emits a structured stage-`02` stub response.
+- Current verified CLI smoke output:
+  - `{"status":"ok","planner":"stub","message":"bolt_datafusion_frontend stage02 stub","request":{"version":1,"sql":"SELECT 1","dump_substrait":false,"tables":[{"name":"hits","path":"/tmp/hits.parquet"},{"name":"users","path":"/tmp/users.orc"}]}}`
+  - `{"status":"ok","planner":"stub","message":"bolt_datafusion_frontend stage02 stub","request":{"version":1,"sql":"SELECT \"x\"\\nFROM t","dump_substrait":true,"tables":[]}}`
 
 ## Decision Log
 - Do not move execution logic back into the `bolt` repo.
 - Keep the helper as a subprocess contract, not in-process FFI.
 - Keep DuckDB as a reference tool only, not as the main parser path.
 - Keep catalog out until optional Stage `07`.
+- Freeze the initial helper contract before DataFusion planning so later runtime work does not keep reshaping CLI arguments.
 
 ## Blockers
-- The helper protocol is still a stub and must be frozen before implementation starts.
+- The helper protocol stub is now frozen, but it still does not plan SQL with DataFusion.
 - More `bolt` packaging gaps may surface once Stage `02` begins including Substrait converter and runtime headers.
 
 ## Exit Criteria

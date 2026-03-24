@@ -39,7 +39,7 @@ The stage order stays locked as `00 -> 01 -> 02 -> (03 and 04 in parallel) -> 05
 | --- | --- | --- | --- | --- |
 | 0.1 | done | roadmap-docs | Migrated the roadmap tree from `bolt/doc/bolt-cli-plan` into `docs/roadmap`. | keep links and paths aligned with the new repo |
 | 0.2 | done | cli-foundation | Rehosted the Stage `01` stub into a standalone repo with root `CMakeLists.txt`, `conanfile.py`, local `cpp/` layout, Rust helper build wiring, and passing stub verification. | unlock `02` |
-| 0.3 | ready | cli-mvp | Stage `02` work is scoped to this repo and no longer lands under `bolt/tool/cli`. | start after `01` verification closes |
+| 0.3 | in_progress | cli-mvp | Stage `02` has started in this repo with the first helper-contract slice: repeatable `--table`, structured helper request/response, and real subprocess invocation. | continue with DataFusion planning, compatibility validation, and Bolt runtime wiring |
 | 0.4 | done | roadmap-docs | Repo-split ownership, dependency boundary, optional catalog plan, and standalone verification evidence are now tracked in this repo. | keep evidence current as implementation lands |
 
 ## Key References

@@ -1,4 +1,4 @@
-add_library(bolt_cli_base STATIC cli/CliRunner.cpp)
+add_library(bolt_cli_base STATIC cli/CliRunner.cpp cli/HelperClient.cpp)
 target_include_directories(bolt_cli_base PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/cli)
 target_link_libraries(
   bolt_cli_base

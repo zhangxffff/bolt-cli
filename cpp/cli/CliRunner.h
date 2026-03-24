@@ -30,6 +30,8 @@
 
 #pragma once
 
+#include "HelperClient.h"
+
 #include <string>
 #include <string_view>
 #include <utility>
@@ -42,6 +44,7 @@ struct CliConfig {
   std::string helperBinaryPath;
   std::string buildHelperBinaryPath;
   bool dumpSubstrait{false};
+  std::vector<TableBinding> tableBindings;
 };
 
 struct CliInvocation {
@@ -50,7 +53,18 @@ struct CliInvocation {
   std::string format;
   std::string helperBinaryPath;
   bool dumpSubstrait{false};
+  std::vector<TableBinding> tableBindings;
 };
+
+struct ExtractedTableBindings {
+  std::vector<std::string> argv;
+  std::vector<TableBinding> tableBindings;
+};
+
+TableBinding parseTableBinding(std::string_view spec);
+
+ExtractedTableBindings extractTableBindings(
+    const std::vector<std::string>& argv);
 
 class CliRunner {
  public:
