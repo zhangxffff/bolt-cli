@@ -1,0 +1,181 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+  "summary": {
+    "total_cases": 5,
+    "passed_cases": 1,
+    "failed_cases": 4,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 4,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 0,
+      "compatibility_gap": 0,
+      "runtime_error": 1,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+      "line_number": 1,
+      "sql": "SELECT * FROM test WHERE 12 ~ 'z'",
+      "expected_category": "error",
+      "actual_category": null,
+      "matched": false,
+      "status": null,
+      "planner": null,
+      "message": "{\"message\":\"failed to plan SQL 'SELECT * FROM test WHERE 12 ~ 'z'': Error during planning: table 'datafusion.public.test' not found\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+      "exit_code": null,
+      "failure_reason": "invalid_json_contract"
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+      "line_number": 4,
+      "sql": "SELECT * FROM t WHERE vendor_id_utf8 = 124;",
+      "expected_category": "error",
+      "actual_category": null,
+      "matched": false,
+      "status": null,
+      "planner": null,
+      "message": "{\"message\":\"failed to plan SQL 'SELECT * FROM t WHERE vendor_id_utf8 = 124;': Error during planning: table 'datafusion.public.t' not found\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+      "exit_code": null,
+      "failure_reason": "invalid_json_contract"
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+      "line_number": 7,
+      "sql": "SELECT * FROM t WHERE vendor_id_dict = 124",
+      "expected_category": "error",
+      "actual_category": null,
+      "matched": false,
+      "status": null,
+      "planner": null,
+      "message": "{\"message\":\"failed to plan SQL 'SELECT * FROM t WHERE vendor_id_dict = 124': Error during planning: table 'datafusion.public.t' not found\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+      "exit_code": null,
+      "failure_reason": "invalid_json_contract"
+    },
+    {
+      "case_id": "query:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+      "line_number": 10,
+      "sql": "SELECT * FROM t WHERE cast(vendor_id_utf8 as varchar) = 124",
+      "expected_category": "error",
+      "actual_category": null,
+      "matched": false,
+      "status": null,
+      "planner": null,
+      "message": "{\"message\":\"failed to plan SQL 'SELECT * FROM t WHERE cast(vendor_id_utf8 as varchar) = 124': Error during planning: table 'datafusion.public.t' not found\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+      "exit_code": null,
+      "failure_reason": "invalid_json_contract"
+    },
+    {
+      "case_id": "query:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+      "line_number": 13,
+      "sql": "WITH empty AS (SELECT 10 WHERE false)\nSELECT\n    NULL IN (SELECT * FROM empty), -- should be false, as the right side is empty relation\n    NULL NOT IN (SELECT * FROM empty) -- should be true, as the right side is empty relation\nFROM (SELECT 1) t;",
+      "expected_category": "error",
+      "actual_category": "runtime_error",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "Exception: BoltRuntimeError\nError Source: RUNTIME\nError Code: NOT_IMPLEMENTED\nReason: Substrait conversion not supported for Expression '12'\nRetriable: False\nFunction: toBoltExpr\nFile: /home/zhangxffff/Workspace/bolt/bolt/substrait/SubstraitToBoltExpr.cpp\nLine: 403\nStack trace:\n# 0  _ZN9bytedance4bolt7process10StackTraceC2Ei\n# 1  _ZN9bytedance4bolt13BoltExceptionC2EPKcmS3_St17basic_string_viewIcSt11char_traitsIcEES7_S7_S7_bNS1_4TypeES7_\n# 2  _ZN9bytedance4bolt6detail13boltCheckFailINS0_16BoltRuntimeErrorERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvRKNS1_17BoltCheckFailArgsET0_\n# 3  _ZN9bytedance4bolt9substrait26SubstraitBoltExprConverter10toBoltExprERKN9substrait10ExpressionERKSt10shared_ptrIKNS0_7RowTypeEE\n# 4  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait10ProjectRelE\n# 5  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait3RelE\n# 6  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait7RelRootE\n# 7  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait4PlanE\n# 8  _ZNK9bytedance4bolt4tool3cli7runtime11BoltRuntime7executeERKN9substrait4PlanERKSt6vectorINS2_12TableBindingESaISA_EE\n# 9  _ZNK9bytedance4bolt4tool3cli9CliRunner3runERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISA_EE\n# 10 main\n# 11 0x0000000000000000\n# 12 __libc_start_main\n# 13 _start\n",
+      "exit_code": 1
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+      "summary": {
+        "total_cases": 5,
+        "passed_cases": 1,
+        "failed_cases": 4,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 4,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 0,
+          "compatibility_gap": 0,
+          "runtime_error": 1,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+          "line_number": 1,
+          "sql": "SELECT * FROM test WHERE 12 ~ 'z'",
+          "expected_category": "error",
+          "actual_category": null,
+          "matched": false,
+          "status": null,
+          "planner": null,
+          "message": "{\"message\":\"failed to plan SQL 'SELECT * FROM test WHERE 12 ~ 'z'': Error during planning: table 'datafusion.public.test' not found\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+          "exit_code": null,
+          "failure_reason": "invalid_json_contract"
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+          "line_number": 4,
+          "sql": "SELECT * FROM t WHERE vendor_id_utf8 = 124;",
+          "expected_category": "error",
+          "actual_category": null,
+          "matched": false,
+          "status": null,
+          "planner": null,
+          "message": "{\"message\":\"failed to plan SQL 'SELECT * FROM t WHERE vendor_id_utf8 = 124;': Error during planning: table 'datafusion.public.t' not found\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+          "exit_code": null,
+          "failure_reason": "invalid_json_contract"
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+          "line_number": 7,
+          "sql": "SELECT * FROM t WHERE vendor_id_dict = 124",
+          "expected_category": "error",
+          "actual_category": null,
+          "matched": false,
+          "status": null,
+          "planner": null,
+          "message": "{\"message\":\"failed to plan SQL 'SELECT * FROM t WHERE vendor_id_dict = 124': Error during planning: table 'datafusion.public.t' not found\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+          "exit_code": null,
+          "failure_reason": "invalid_json_contract"
+        },
+        {
+          "case_id": "query:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+          "line_number": 10,
+          "sql": "SELECT * FROM t WHERE cast(vendor_id_utf8 as varchar) = 124",
+          "expected_category": "error",
+          "actual_category": null,
+          "matched": false,
+          "status": null,
+          "planner": null,
+          "message": "{\"message\":\"failed to plan SQL 'SELECT * FROM t WHERE cast(vendor_id_utf8 as varchar) = 124': Error during planning: table 'datafusion.public.t' not found\",\"planner\":\"datafusion-substrait\",\"status\":\"error\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n  what():  Exception: BoltUserError\nError Source: USER\nError Code: INVALID_ARGUMENT\nReason: (1 vs. 0) Helper process exited with status 1: /home/zhangxffff/Workspace/bolt-cli/rust/target/debug/bolt_datafusion_frontend\nRetriable: False\nExpression: (((status) & 0xff00) >> 8) == 0\nFunction: invoke\nFile: /home/zhangxffff/Workspace/bolt-cli/cpp/cli/HelperClient.cpp\nLine: 183\nStack trace:\nStack trace has been disabled. Use --bolt_exception_user_stacktrace_enabled=true to enable it.",
+          "exit_code": null,
+          "failure_reason": "invalid_json_contract"
+        },
+        {
+          "case_id": "query:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_62/query_error_error_predicates_full.slt",
+          "line_number": 13,
+          "sql": "WITH empty AS (SELECT 10 WHERE false)\nSELECT\n    NULL IN (SELECT * FROM empty), -- should be false, as the right side is empty relation\n    NULL NOT IN (SELECT * FROM empty) -- should be true, as the right side is empty relation\nFROM (SELECT 1) t;",
+          "expected_category": "error",
+          "actual_category": "runtime_error",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "Exception: BoltRuntimeError\nError Source: RUNTIME\nError Code: NOT_IMPLEMENTED\nReason: Substrait conversion not supported for Expression '12'\nRetriable: False\nFunction: toBoltExpr\nFile: /home/zhangxffff/Workspace/bolt/bolt/substrait/SubstraitToBoltExpr.cpp\nLine: 403\nStack trace:\n# 0  _ZN9bytedance4bolt7process10StackTraceC2Ei\n# 1  _ZN9bytedance4bolt13BoltExceptionC2EPKcmS3_St17basic_string_viewIcSt11char_traitsIcEES7_S7_S7_bNS1_4TypeES7_\n# 2  _ZN9bytedance4bolt6detail13boltCheckFailINS0_16BoltRuntimeErrorERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEEEvRKNS1_17BoltCheckFailArgsET0_\n# 3  _ZN9bytedance4bolt9substrait26SubstraitBoltExprConverter10toBoltExprERKN9substrait10ExpressionERKSt10shared_ptrIKNS0_7RowTypeEE\n# 4  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait10ProjectRelE\n# 5  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait3RelE\n# 6  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait7RelRootE\n# 7  _ZN9bytedance4bolt9substrait26SubstraitBoltPlanConverter10toBoltPlanERKN9substrait4PlanE\n# 8  _ZNK9bytedance4bolt4tool3cli7runtime11BoltRuntime7executeERKN9substrait4PlanERKSt6vectorINS2_12TableBindingESaISA_EE\n# 9  _ZNK9bytedance4bolt4tool3cli9CliRunner3runERKSt6vectorINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEESaISA_EE\n# 10 main\n# 11 0x0000000000000000\n# 12 __libc_start_main\n# 13 _start\n",
+          "exit_code": 1
+        }
+      ]
+    }
+  ]
+}

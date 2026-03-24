@@ -1,0 +1,41 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:predicates",
+  "total_cases": 5,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_62",
+    "eligible_cases": 5,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "predicates.slt:198",
+    "predicates.slt:593",
+    "predicates.slt:596",
+    "predicates.slt:599",
+    "predicates.slt:846"
+  ],
+  "broad_cases": [
+    "predicates.slt:198",
+    "predicates.slt:593",
+    "predicates.slt:596",
+    "predicates.slt:599",
+    "predicates.slt:846"
+  ],
+  "representative_files": [
+    {
+      "file": "predicates.slt",
+      "query_error_cases": 5,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
