@@ -28,11 +28,11 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 | Started At | 2026-03-24 UTC |
 | Last Updated At | 2026-03-24 UTC |
 | Completed At | TBD |
-| Changed Files | `rust/bolt_sqllogictest/Cargo.toml`; `rust/bolt_sqllogictest/fixtures/smoke.slt`; `rust/bolt_sqllogictest/src/lib.rs`; `rust/bolt_sqllogictest/src/main.rs`; `rust/bolt_sqllogictest/tests/runner_cli.rs`; `docs/roadmap/04-sqllogictest-and-ci.md` |
-| Commands Run | `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/.../fake-bolt-cli --fixture rust/bolt_sqllogictest/fixtures/smoke.slt` |
-| Verification Result | passed for the minimal smoke-runner slice using a stubbed `bolt-cli` subprocess and the file-backed smoke fixture; real `bolt-cli` smoke invocation path documented separately for later environment-level checks |
+| Changed Files | `.github/workflows/pr-smoke.yml`; `rust/bolt_sqllogictest/Cargo.toml`; `rust/bolt_sqllogictest/fixtures/smoke.slt`; `rust/bolt_sqllogictest/fixtures/smoke.known_failures.json`; `rust/bolt_sqllogictest/fixtures/real_smoke.slt`; `rust/bolt_sqllogictest/src/lib.rs`; `rust/bolt_sqllogictest/src/main.rs`; `rust/bolt_sqllogictest/tests/runner_cli.rs`; `docs/roadmap/04-sqllogictest-and-ci.md` |
+| Commands Run | `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/.../fake-bolt-cli --fixture rust/bolt_sqllogictest/fixtures/smoke.slt`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --fixture rust/bolt_sqllogictest/fixtures/real_smoke.slt`; `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/fake-bolt-cli.sh --fixture rust/bolt_sqllogictest/fixtures/smoke.slt > .ci-artifacts/sqllogictest-smoke-report.json` |
+| Verification Result | passed for the expanded smoke-runner slice and the first repo-local PR-smoke gate: the smoke fixture now covers `statement ok`, `statement error`, `compatibility_gap`, `runtime_error`, and `protocol_error`; the runner consumes a minimal known-failure sidecar; stub-driven unit and integration tests are green; the CI workflow commands produce a deterministic JSON smoke report artifact without requiring a `bolt/main@local/dev` package in the runner |
 | Review Result | self-reviewed |
-| Next Action | expand fixture coverage beyond the first `statement ok` smoke case, then layer in known-failure metadata and CI entrypoints |
+| Next Action | expand the report schema and corpus layering beyond the local smoke fixtures, then add optional medium and nightly CI entrypoints once the repo has a stable `bolt` provisioning path for hosted runners |
 
 ## Evidence And Verification
 - Local DataFusion references:
@@ -48,21 +48,43 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
   - `ProtocolError`
   - `UnknownError`
 - Stage `04A` now wraps that classifier in a minimal subprocess runner:
-  - reads a tiny file-backed smoke fixture from `rust/bolt_sqllogictest/fixtures/smoke.slt`
-  - supports a narrow `statement <expectation>` subset for now
+  - reads a repo-local smoke fixture from `rust/bolt_sqllogictest/fixtures/smoke.slt`
+  - supports a narrow but useful `statement <expectation>` subset
   - invokes `bolt-cli --format json <sql>`
   - reuses `classify_cli_output` as the only JSON interpretation layer
   - prints a machine-readable JSON report with summary counts and per-case records
+- The current smoke corpus covers:
+  - `SELECT 1`
+  - a bad SQL case via `statement error`
+  - one `compatibility_gap`
+  - one `runtime_error`
+  - one `protocol_error`
+- Known-failure metadata now exists as a minimal sidecar file:
+  - `rust/bolt_sqllogictest/fixtures/smoke.known_failures.json`
 - The current report keeps known-failure structure intentionally simple:
   - `expected_category`
   - `actual_category`
   - `matched`
   - `failure_reason` for runner-side issues such as spawn failure or invalid JSON contract
 - Default tests do not require a real `bolt-cli` binary:
-  - unit tests cover fixture parsing and invalid JSON reporting
-  - an integration test drives the new binary against a stub subprocess that emits Stage `02` JSON
-- A focused real smoke invocation path is now defined for later environment-level checks:
-  - `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --fixture rust/bolt_sqllogictest/fixtures/smoke.slt`
+  - unit tests cover fixture parsing, sidecar loading, and invalid JSON reporting
+  - an integration test drives the binary against a stub subprocess that exercises all current smoke cases
+- The first landed CI workflow is intentionally repo-local:
+  - workflow: `.github/workflows/pr-smoke.yml`
+  - workflow name: `pr-smoke`
+  - job name: `repo-local-smoke`
+  - it runs only repo-local Python and Rust tests plus a stub-driven smoke-report generation step
+  - it does not attempt to build the real `bolt-cli` binary, because hosted runners do not yet have a stable way to provision `bolt/main@local/dev`
+- The current PR-smoke artifact layout is:
+  - artifact name: `pr-smoke-sqllogictest-report`
+  - uploaded file: `.ci-artifacts/sqllogictest-smoke-report.json`
+  - source fixture: `rust/bolt_sqllogictest/fixtures/smoke.slt`
+- A focused real smoke invocation path is now verified against the local `bolt-cli` binary using:
+  - `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --fixture rust/bolt_sqllogictest/fixtures/real_smoke.slt`
+- The current real-binary smoke fixture is intentionally narrower than the stub fixture:
+  - `SELECT 1`
+  - one stable `compatibility_gap`
+- Planner-side parse failures are not yet included in the real smoke fixture because the current `bolt-cli` path still escalates helper planning failures into an aborting process, which is a separate follow-up issue.
 
 ## Decision Log
 - Keep sqllogictest outside the core C++ binary.
@@ -71,9 +93,70 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 
 ## Blockers
 - The exact runner shape depends on the deterministic `02` output contract.
-- CI job naming and artifact layout still need to be aligned with the new repo.
+- Hosted CI still lacks a stable way to provision `bolt/main@local/dev`, so the first landed PR-smoke job is limited to repo-local checks and a stub-driven smoke report.
 
 ## Exit Criteria
 - sqllogictest can be run repeatably through the CLI path.
 - Known failures and skips use stable machine-readable reasons.
 - CI reports failures clearly enough for regression triage.
+
+## Remaining Work
+### 04.1 Expand fixture syntax beyond the first smoke case
+- Extend the runner from the current narrow `statement ok` subset to the minimum useful sqllogictest surface.
+- Support at least:
+  - `statement ok`
+  - `statement error`
+- Keep the runner as a thin wrapper over the Stage `02` JSON/error contract.
+Status:
+- done for the minimum target
+
+### 04.2 Build a repo-local smoke corpus
+- Grow `rust/bolt_sqllogictest/fixtures/` from a single-file demo into a minimal reusable smoke corpus.
+- Cover at least:
+  - `SELECT 1`
+  - a bad SQL case
+  - one `compatibility_gap`
+  - one `runtime_error`
+  - one `protocol_error`
+Status:
+- done for the initial smoke corpus
+
+### 04.3 Add known-failure metadata
+- Introduce a minimal metadata format for expected failures and skips.
+- Keep the first version machine-readable and deterministic.
+- Reuse stable diagnostics instead of raw string matching.
+Status:
+- done for the first sidecar-based metadata slice
+
+### 04.4 Verify against a real `bolt-cli`
+- Keep the existing stub-driven tests.
+- Add a focused environment-level path that runs the runner against a real local `bolt-cli` binary.
+- Record the exact smoke command and expected report shape in docs.
+Status:
+- done for the focused real-smoke path
+
+### 04.5 Expand report schema
+- Keep the JSON report machine-readable and stable.
+- Ensure it includes:
+  - summary counts
+  - per-case records
+  - known-failure expectation versus actual result
+  - runner-side failure reasons such as spawn failure or invalid contract
+
+### 04.6 Add CI entrypoints
+- Stage the CI path in three layers:
+  - PR smoke
+  - optional medium
+  - nightly
+- Define job names and artifact layout in docs before wiring the first smoke job.
+- The first required landing is the PR smoke entrypoint.
+Status:
+- in_progress
+- first landing complete:
+  - workflow: `.github/workflows/pr-smoke.yml`
+  - job: `repo-local-smoke`
+  - artifact: `pr-smoke-sqllogictest-report`
+- still pending:
+  - real-binary hosted CI once `bolt` provisioning is stable
+  - optional medium coverage
+  - nightly coverage

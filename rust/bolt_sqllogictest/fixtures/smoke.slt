@@ -1,4 +1,16 @@
-# Minimal Stage 04A smoke fixture.
+# Minimal Stage 04 smoke fixture.
 
 statement ok
 SELECT 1;
+
+statement error
+SELEKT 1;
+
+statement compatibility_gap
+SELECT compatibility_gap();
+
+statement runtime_error
+SELECT runtime_error();
+
+statement protocol_error
+SELECT protocol_error();

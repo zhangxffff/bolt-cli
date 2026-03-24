@@ -8,6 +8,7 @@ Captured at: 2026-03-24 UTC
 - Stage `02` is closed as a Parquet-only MVP.
 - Stage `03A` is implemented locally: the ClickBench harness now supports both seed and full-corpus baseline generation.
 - Stage `04A` is implemented locally: `bolt_sqllogictest` now has a tiny runner binary, a file-backed smoke fixture, and a machine-readable JSON report.
+- Stage `04.6` is implemented locally for the first repo-local PR smoke gate: `.github/workflows/pr-smoke.yml` runs the Python and Rust smoke tests and uploads a stub-driven sqllogictest report artifact.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -29,9 +30,11 @@ Captured at: 2026-03-24 UTC
   - local full-corpus baseline generator is now implemented and verified
 - `04`: in progress
   - local smoke runner binary is now implemented and verified
+  - first repo-local PR-smoke workflow is now implemented locally
 
 ## Recent Commits
 ### `bolt-cli`
+- `6c48be3` `feat: add full clickbench baseline and sqllogictest smoke runner`
 - `1df1bd6` `feat: add runnable clickbench harness slice`
 - `1fad4e9` `feat: close stage 02 and start stage 03/04 scaffolding`
 - `7082673` `feat: implement stage 02 parquet mvp path`
@@ -48,10 +51,12 @@ These commands passed against `~/Workspace/bolt-cli` after the latest local chan
 ```bash
 cd /home/zhangxffff/Workspace/bolt-cli && python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'
 cd /home/zhangxffff/Workspace/bolt-cli && cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest
+cd /home/zhangxffff/Workspace/bolt-cli && python3 -m unittest benchmarks.clickbench.tests.test_clickbench
 cd /home/zhangxffff/Workspace/bolt-cli && python3 benchmarks/clickbench/clickbench.py run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json
 cd /home/zhangxffff/Workspace/bolt-cli && python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json
 cd /home/zhangxffff/Workspace/bolt-cli && cmake --build _build/Release/_build/Release --target bolt_cli -- -j2
 cd /home/zhangxffff/Workspace/bolt-cli && python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger-post-filter.json
+cd /home/zhangxffff/Workspace/bolt-cli && cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/fake-bolt-cli.sh --fixture rust/bolt_sqllogictest/fixtures/smoke.slt > .ci-artifacts/sqllogictest-smoke-report.json
 git -C /home/zhangxffff/Workspace/bolt-cli diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md docs/roadmap/04-sqllogictest-and-ci.md rust/bolt_sqllogictest/src/lib.rs rust/bolt_sqllogictest/src/main.rs rust/bolt_sqllogictest/tests/runner_cli.rs rust/bolt_sqllogictest/fixtures/smoke.slt docs/roadmap/current-context.md
 git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitToBoltPlan.cpp bolt/substrait/tests/CMakeLists.txt bolt/substrait/tests/ReadRelFilterConversionTest.cpp
 ```
@@ -87,11 +92,13 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
   - new `src/main.rs` provides a tiny runner binary
   - new `fixtures/smoke.slt` provides one file-backed smoke case
   - new `tests/runner_cli.rs` validates the binary with a stub `bolt-cli`
+  - new `.github/workflows/pr-smoke.yml` provides the first repo-local PR smoke gate
 - Current runner behavior:
   - accepts `--bolt-cli <path> --fixture <path>`
   - supports a tiny `statement <expectation>` fixture subset
   - runs `bolt-cli --format json <sql>`
   - prints a machine-readable JSON report with summary + per-case records
+  - uploads the stub-driven smoke report as `pr-smoke-sqllogictest-report` in the first PR workflow
 
 ### `bolt` INV-B
 - Local changes exist in:
@@ -109,19 +116,22 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
 At capture time:
 
 ```text
+?? .github/workflows/pr-smoke.yml
  M benchmarks/clickbench/clickbench.py
  M benchmarks/clickbench/tests/test_clickbench.py
  M docs/roadmap/03-clickbench-and-compatibility.md
  M docs/roadmap/04-sqllogictest-and-ci.md
+ M docs/roadmap/current-context.md
+ M rust/bolt_sqllogictest/fixtures/smoke.slt
  M rust/bolt_sqllogictest/src/lib.rs
-?? rust/bolt_sqllogictest/fixtures/
-?? rust/bolt_sqllogictest/src/main.rs
-?? rust/bolt_sqllogictest/tests/
+ M rust/bolt_sqllogictest/tests/runner_cli.rs
+?? rust/bolt_sqllogictest/fixtures/real_smoke.slt
+?? rust/bolt_sqllogictest/fixtures/smoke.known_failures.json
 ```
 
 Meaning:
-- `03A` and `04A` are implemented locally and verified.
-- They are not committed yet.
+- the Stage `03` summary follow-up, the Stage `04` smoke-runner expansion, and the first repo-local PR-smoke workflow are implemented locally and verified.
+- they are not committed yet.
 
 ## Uncommitted Changes In `bolt`
 These local changes are present in `~/Workspace/bolt`:
@@ -156,6 +166,6 @@ These unrelated pre-existing local changes are also still present and were not t
 - Full ClickBench fidelity may still require helper-side table options such as `binary_as_string=true`.
 
 ## Recommended Next Steps
-1. Commit the local `bolt-cli` Stage `03A` and `04A` changes as the next checkpoint.
-2. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.
-3. If `INV-B` is parked, continue from the full ClickBench ledger and the new sqllogictest runner, not from manual one-off experiments.
+1. Commit the local `bolt-cli` Stage `03/04` follow-up changes, including the first repo-local PR smoke workflow.
+2. Expand the sqllogictest report schema and corpus layering beyond the local smoke fixtures.
+3. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.

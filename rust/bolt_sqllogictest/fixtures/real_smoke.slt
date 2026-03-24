@@ -1,0 +1,7 @@
+# Focused real bolt-cli smoke fixture.
+
+statement ok
+SELECT 1;
+
+statement compatibility_gap
+SELECT COUNT(*) FROM (VALUES (1)) AS t(x);

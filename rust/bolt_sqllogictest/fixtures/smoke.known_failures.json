@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "sql": "SELECT compatibility_gap();",
+      "expected_outcome": "compatibility_gap",
+      "reason": "smoke_compatibility_gap"
+    },
+    {
+      "sql": "SELECT protocol_error();",
+      "expected_outcome": "protocol_error",
+      "reason": "smoke_protocol_error"
+    }
+  ]
+}

@@ -295,6 +295,55 @@ def run_query(cli_path: Path, dataset_path: Path, query: QueryDefinition) -> Ben
     )
 
 
+def build_summary(results: list[BenchmarkResult]) -> dict[str, Any]:
+    """Build stable aggregate indexes for ClickBench burn-down tracking."""
+
+    bucket_query_ids: dict[str, list[int]] = {}
+    diagnostic_code_query_ids: dict[str, set[int]] = {}
+    query_buckets: dict[str, str] = {}
+
+    for result in results:
+        bucket = result.bucket.value
+        bucket_query_ids.setdefault(bucket, []).append(result.query_id)
+        query_buckets[str(result.query_id)] = bucket
+
+        seen_codes: set[str] = set()
+        for diagnostic in result.diagnostics:
+            code = diagnostic.get("code")
+            if not isinstance(code, str) or not code:
+                continue
+            seen_codes.add(code)
+
+        for code in seen_codes:
+            diagnostic_code_query_ids.setdefault(code, set()).add(result.query_id)
+
+    sorted_bucket_query_ids = {
+        bucket: sorted(query_ids)
+        for bucket, query_ids in sorted(bucket_query_ids.items())
+    }
+    sorted_diagnostic_code_query_ids = {
+        code: sorted(query_ids)
+        for code, query_ids in sorted(diagnostic_code_query_ids.items())
+    }
+
+    return {
+        "bucket_counts": {
+            bucket: len(query_ids)
+            for bucket, query_ids in sorted_bucket_query_ids.items()
+        },
+        "bucket_query_ids": sorted_bucket_query_ids,
+        "diagnostic_code_counts": {
+            code: len(query_ids)
+            for code, query_ids in sorted_diagnostic_code_query_ids.items()
+        },
+        "diagnostic_code_query_ids": sorted_diagnostic_code_query_ids,
+        "query_buckets": {
+            query_id: query_buckets[query_id]
+            for query_id in sorted(query_buckets, key=int)
+        },
+    }
+
+
 def build_ledger_payload(
     results: list[BenchmarkResult],
     *,
@@ -319,6 +368,7 @@ def build_ledger_payload(
         ),
         "query_count": len(results),
         "reference_commit": reference_commit,
+        "summary": build_summary(results),
         "results": [
             {
                 **asdict(result),

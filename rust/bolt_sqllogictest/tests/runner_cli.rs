@@ -32,7 +32,27 @@ fn write_stub_cli(test_dir: &TestDir) -> PathBuf {
     fs::write(
         &script_path,
         r#"#!/bin/sh
-printf '%s\n' '{"status":"ok","planner":"datafusion-substrait","message":"planned"}'
+sql="$3"
+case "$sql" in
+  "SELECT 1;")
+    printf '%s\n' '{"status":"ok","planner":"datafusion-substrait","message":"planned"}'
+    ;;
+  "SELEKT 1;")
+    printf '%s\n' '{"status":"error","category":"unknown_error","planner":"bolt-cli","message":"parse error"}'
+    ;;
+  "SELECT compatibility_gap();")
+    printf '%s\n' '{"status":"error","category":"compatibility_gap","planner":"datafusion-substrait","message":"unsupported aggregate","diagnostics":[{"code":"unsupported_rel.aggregate"}]}'
+    ;;
+  "SELECT runtime_error();")
+    printf '%s\n' '{"status":"error","category":"runtime_error","planner":"bolt-cli","message":"runtime failure"}'
+    ;;
+  "SELECT protocol_error();")
+    printf '%s\n' '{"status":"error","category":"protocol_error","planner":"bolt-cli","message":"helper contract failure"}'
+    ;;
+  *)
+    printf '%s\n' '{"status":"error","category":"unknown_error","planner":"bolt-cli","message":"unexpected sql"}'
+    ;;
+esac
 "#,
     )
     .expect("stub cli should be written");
@@ -80,10 +100,25 @@ fn binary_runs_fixture_and_prints_machine_readable_report() {
     let report: Value =
         serde_json::from_slice(&output.stdout).expect("runner should print valid json");
 
-    assert_eq!(report["summary"]["total_cases"], 1);
-    assert_eq!(report["summary"]["passed_cases"], 1);
+    assert_eq!(report["summary"]["total_cases"], 5);
+    assert_eq!(report["summary"]["passed_cases"], 5);
     assert_eq!(report["summary"]["failed_cases"], 0);
+
     assert_eq!(report["results"][0]["expected_category"], "pass");
     assert_eq!(report["results"][0]["actual_category"], "pass");
     assert_eq!(report["results"][0]["matched"], true);
+
+    assert_eq!(report["results"][1]["expected_category"], "error");
+    assert_eq!(report["results"][1]["actual_category"], "unknown_error");
+    assert_eq!(report["results"][1]["matched"], true);
+
+    assert_eq!(report["results"][2]["expected_category"], "compatibility_gap");
+    assert_eq!(report["results"][2]["actual_category"], "compatibility_gap");
+    assert_eq!(report["results"][2]["known_failure"]["reason"], "smoke_compatibility_gap");
+    assert_eq!(report["results"][2]["known_failure"]["matched"], true);
+
+    assert_eq!(report["results"][4]["expected_category"], "protocol_error");
+    assert_eq!(report["results"][4]["actual_category"], "protocol_error");
+    assert_eq!(report["results"][4]["known_failure"]["reason"], "smoke_protocol_error");
+    assert_eq!(report["results"][4]["known_failure"]["matched"], true);
 }

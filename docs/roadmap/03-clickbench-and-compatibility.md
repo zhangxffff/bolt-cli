@@ -75,3 +75,42 @@ This stage starts only after `02` and runs in parallel with `04`.
 - ClickBench runs are repeatable through a local harness in this repo.
 - Each tracked query has a stable status row and failure category.
 - Compatibility deltas are captured in a reviewable form and a machine-readable artifact.
+
+## Remaining Work
+### 03.1 Freeze the ledger contract
+- Write down the stable top-level and per-row JSON fields produced by the full-corpus harness.
+- Treat bucket names and diagnostic-code semantics as a compatibility surface for later stages.
+- Keep this scope in `benchmarks/clickbench/clickbench.py` and this roadmap doc.
+
+### 03.2 Add burn-down summaries
+- Extend the harness to emit stable aggregate summaries in addition to raw results.
+- At minimum, summarize by bucket, by diagnostic code, and by query id.
+- Make the summary sufficient to answer how many queries fall into each failure family without post-processing the raw ledger manually.
+
+### 03.3 Record the current baseline in docs
+- Capture the current `43`-query baseline in the roadmap and context docs.
+- Lock the current known counts:
+  - `38 compatibility_gap`
+  - `5 runtime_gap`
+  - `0 pass`
+- Keep the baseline wording reviewable so future improvements can diff against it.
+
+### 03.4 Decide whether helper table options are required
+- Use the full ledger to decide whether ClickBench-specific Parquet options such as `binary_as_string=true` need to become helper request data.
+- This is a decision task first, not an automatic implementation task.
+- Record either `not needed yet` or `needed for broader fidelity`, plus the evidence.
+Current decision:
+- `needed for broader fidelity`, but not an immediate blocker
+- the current `43`-query baseline still fails earlier on aggregate support and the known filter runtime gaps
+- if implemented later, this should be a helper request-shape extension for per-table Parquet options, not a mechanism to pass ClickBench SQL comment directives through unchanged
+
+### 03.5 Tighten `frontend_gap`
+- Replace the current heuristic-only `frontend_gap` handling with a more explicit rule.
+- At minimum, document the rule in code and docs so the bucket remains stable even before Stage `02` emits it explicitly.
+
+### 03.6 Produce the repair-priority list
+- Convert the current ledger into a concrete burn-down queue.
+- Keep the first two repair fronts explicit:
+  - aggregate-driven `compatibility_gap`
+  - `equal` / `not_equal` / `like` driven `runtime_gap`
+- Feed this queue into the post-Stage `03` implementation plan instead of relying on ad hoc query sampling.

@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::fmt;
 use std::fs;
 use std::io;
@@ -10,6 +11,18 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "snake_case")]
 pub enum OutcomeCategory {
     Pass,
+    FrontendGap,
+    CompatibilityGap,
+    RuntimeError,
+    ProtocolError,
+    UnknownError,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum OutcomeExpectation {
+    Pass,
+    Error,
     FrontendGap,
     CompatibilityGap,
     RuntimeError,
@@ -34,7 +47,20 @@ pub struct Fixture {
 pub struct StatementCase {
     pub line_number: usize,
     pub sql: String,
-    pub expected_category: OutcomeCategory,
+    pub expected_outcome: OutcomeExpectation,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct KnownFailureCatalog {
+    #[serde(default)]
+    pub cases: Vec<KnownFailureCase>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct KnownFailureCase {
+    pub sql: String,
+    pub expected_outcome: OutcomeExpectation,
+    pub reason: String,
 }
 
 #[derive(Debug, Serialize)]
@@ -57,7 +83,8 @@ pub struct CaseReport {
     pub case_id: String,
     pub line_number: usize,
     pub sql: String,
-    pub expected_category: OutcomeCategory,
+    #[serde(rename = "expected_category")]
+    pub expected_outcome: OutcomeExpectation,
     pub actual_category: Option<OutcomeCategory>,
     pub matched: bool,
     pub status: Option<String>,
@@ -65,13 +92,24 @@ pub struct CaseReport {
     pub message: Option<String>,
     pub exit_code: Option<i32>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    pub known_failure: Option<KnownFailureReport>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     pub failure_reason: Option<String>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct KnownFailureReport {
+    pub reason: String,
+    #[serde(rename = "expected_category")]
+    pub expected_outcome: OutcomeExpectation,
+    pub matched: bool,
 }
 
 #[derive(Debug)]
 pub enum FixtureError {
     Io(io::Error),
     Parse { line_number: usize, message: String },
+    KnownFailureMetadata { message: String },
 }
 
 impl fmt::Display for FixtureError {
@@ -82,6 +120,9 @@ impl fmt::Display for FixtureError {
                 line_number,
                 message,
             } => write!(formatter, "fixture parse error at line {line_number}: {message}"),
+            Self::KnownFailureMetadata { message } => {
+                write!(formatter, "known-failure metadata error: {message}")
+            }
         }
     }
 }
@@ -130,12 +171,36 @@ pub fn load_fixture(path: &Path) -> Result<Fixture, FixtureError> {
     parse_fixture(&contents)
 }
 
+pub fn load_known_failures_for_fixture(path: &Path) -> Result<KnownFailureCatalog, FixtureError> {
+    let metadata_path = known_failure_path(path);
+    if !metadata_path.exists() {
+        return Ok(KnownFailureCatalog { cases: Vec::new() });
+    }
+
+    let contents = fs::read_to_string(&metadata_path)?;
+    serde_json::from_str(&contents).map_err(|error| FixtureError::KnownFailureMetadata {
+        message: format!("failed to parse {}: {error}", metadata_path.display()),
+    })
+}
+
 pub fn run_fixture(cli_path: &Path, fixture_path: &Path) -> Result<SmokeRunReport, FixtureError> {
     let fixture = load_fixture(fixture_path)?;
+    let known_failures = load_known_failures_for_fixture(fixture_path)?;
+    let known_failures_by_sql = known_failures
+        .cases
+        .iter()
+        .map(|case| (case.sql.as_str(), case))
+        .collect::<HashMap<_, _>>();
     let results = fixture
         .cases
         .iter()
-        .map(|case| run_case(cli_path, case))
+        .map(|case| {
+            run_case(
+                cli_path,
+                case,
+                known_failures_by_sql.get(case.sql.as_str()).copied(),
+            )
+        })
         .collect::<Vec<_>>();
     let passed_cases = results.iter().filter(|report| report.matched).count();
     let total_cases = results.len();
@@ -187,8 +252,8 @@ fn parse_fixture(contents: &str) -> Result<Fixture, FixtureError> {
             });
         }
 
-        let expected_category =
-            parse_expected_category(expectation).ok_or_else(|| FixtureError::Parse {
+        let expected_outcome =
+            parse_expected_outcome(expectation).ok_or_else(|| FixtureError::Parse {
                 line_number,
                 message: format!("unsupported expectation `{expectation}`"),
             })?;
@@ -214,7 +279,7 @@ fn parse_fixture(contents: &str) -> Result<Fixture, FixtureError> {
         cases.push(StatementCase {
             line_number,
             sql: sql_lines.join("\n"),
-            expected_category,
+            expected_outcome,
         });
 
         while index < lines.len() && lines[index].trim().is_empty() {
@@ -232,19 +297,24 @@ fn parse_fixture(contents: &str) -> Result<Fixture, FixtureError> {
     Ok(Fixture { cases })
 }
 
-fn parse_expected_category(token: &str) -> Option<OutcomeCategory> {
+fn parse_expected_outcome(token: &str) -> Option<OutcomeExpectation> {
     match token {
-        "ok" | "pass" => Some(OutcomeCategory::Pass),
-        "frontend_gap" => Some(OutcomeCategory::FrontendGap),
-        "compatibility_gap" => Some(OutcomeCategory::CompatibilityGap),
-        "runtime_error" => Some(OutcomeCategory::RuntimeError),
-        "protocol_error" => Some(OutcomeCategory::ProtocolError),
-        "unknown_error" => Some(OutcomeCategory::UnknownError),
+        "ok" | "pass" => Some(OutcomeExpectation::Pass),
+        "error" => Some(OutcomeExpectation::Error),
+        "frontend_gap" => Some(OutcomeExpectation::FrontendGap),
+        "compatibility_gap" => Some(OutcomeExpectation::CompatibilityGap),
+        "runtime_error" => Some(OutcomeExpectation::RuntimeError),
+        "protocol_error" => Some(OutcomeExpectation::ProtocolError),
+        "unknown_error" => Some(OutcomeExpectation::UnknownError),
         _ => None,
     }
 }
 
-fn run_case(cli_path: &Path, case: &StatementCase) -> CaseReport {
+fn run_case(
+    cli_path: &Path,
+    case: &StatementCase,
+    known_failure: Option<&KnownFailureCase>,
+) -> CaseReport {
     match Command::new(cli_path)
         .arg("--format")
         .arg("json")
@@ -256,18 +326,20 @@ fn run_case(cli_path: &Path, case: &StatementCase) -> CaseReport {
             output.status.code(),
             &String::from_utf8_lossy(&output.stdout),
             &String::from_utf8_lossy(&output.stderr),
+            known_failure,
         ),
         Err(error) => CaseReport {
             case_id: format!("statement:{}", case.line_number),
             line_number: case.line_number,
             sql: case.sql.clone(),
-            expected_category: case.expected_category,
+            expected_outcome: case.expected_outcome,
             actual_category: None,
             matched: false,
             status: None,
             planner: None,
             message: Some(error.to_string()),
             exit_code: None,
+            known_failure: build_known_failure_report(known_failure, None),
             failure_reason: Some("spawn_error".to_string()),
         },
     }
@@ -278,21 +350,24 @@ fn build_case_report(
     exit_code: Option<i32>,
     stdout: &str,
     stderr: &str,
+    known_failure: Option<&KnownFailureCase>,
 ) -> CaseReport {
     match classify_cli_output(stdout) {
         Ok(outcome) => {
-            let matched = outcome.category == case.expected_category;
+            let actual_category = Some(outcome.category);
+            let matched = case.expected_outcome.matches(actual_category);
             CaseReport {
                 case_id: format!("statement:{}", case.line_number),
                 line_number: case.line_number,
                 sql: case.sql.clone(),
-                expected_category: case.expected_category,
-                actual_category: Some(outcome.category),
+                expected_outcome: case.expected_outcome,
+                actual_category,
                 matched,
                 status: Some(outcome.status),
                 planner: outcome.planner,
                 message: outcome.message,
                 exit_code,
+                known_failure: build_known_failure_report(known_failure, actual_category),
                 failure_reason: if matched {
                     None
                 } else {
@@ -304,16 +379,28 @@ fn build_case_report(
             case_id: format!("statement:{}", case.line_number),
             line_number: case.line_number,
             sql: case.sql.clone(),
-            expected_category: case.expected_category,
+            expected_outcome: case.expected_outcome,
             actual_category: None,
             matched: false,
             status: None,
             planner: None,
             message: Some(non_empty_message(stderr, stdout, &error.to_string())),
             exit_code,
+            known_failure: build_known_failure_report(known_failure, None),
             failure_reason: Some("invalid_json_contract".to_string()),
         },
     }
+}
+
+fn build_known_failure_report(
+    known_failure: Option<&KnownFailureCase>,
+    actual_category: Option<OutcomeCategory>,
+) -> Option<KnownFailureReport> {
+    known_failure.map(|known_failure| KnownFailureReport {
+        reason: known_failure.reason.clone(),
+        expected_outcome: known_failure.expected_outcome,
+        matched: known_failure.expected_outcome.matches(actual_category),
+    })
 }
 
 fn non_empty_message(stderr: &str, stdout: &str, fallback: &str) -> String {
@@ -356,12 +443,34 @@ fn classify_error_category(
     }
 }
 
+fn known_failure_path(fixture_path: &Path) -> std::path::PathBuf {
+    fixture_path.with_extension("known_failures.json")
+}
+
+impl OutcomeExpectation {
+    fn matches(self, actual_category: Option<OutcomeCategory>) -> bool {
+        match self {
+            Self::Pass => actual_category == Some(OutcomeCategory::Pass),
+            Self::Error => matches!(
+                actual_category,
+                Some(category) if category != OutcomeCategory::Pass
+            ),
+            Self::FrontendGap => actual_category == Some(OutcomeCategory::FrontendGap),
+            Self::CompatibilityGap => actual_category == Some(OutcomeCategory::CompatibilityGap),
+            Self::RuntimeError => actual_category == Some(OutcomeCategory::RuntimeError),
+            Self::ProtocolError => actual_category == Some(OutcomeCategory::ProtocolError),
+            Self::UnknownError => actual_category == Some(OutcomeCategory::UnknownError),
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use std::path::Path;
 
     use super::{
-        build_case_report, classify_cli_output, load_fixture, OutcomeCategory, StatementCase,
+        build_case_report, classify_cli_output, load_fixture, load_known_failures_for_fixture,
+        OutcomeCategory, OutcomeExpectation, StatementCase,
     };
 
     #[test]
@@ -409,10 +518,51 @@ mod tests {
         )))
         .expect("fixture should load");
 
-        assert_eq!(fixture.cases.len(), 1);
+        assert_eq!(fixture.cases.len(), 5);
         assert_eq!(fixture.cases[0].line_number, 3);
         assert_eq!(fixture.cases[0].sql, "SELECT 1;");
-        assert_eq!(fixture.cases[0].expected_category, OutcomeCategory::Pass);
+        assert_eq!(fixture.cases[0].expected_outcome, OutcomeExpectation::Pass);
+        assert_eq!(fixture.cases[1].expected_outcome, OutcomeExpectation::Error);
+        assert_eq!(
+            fixture.cases[2].expected_outcome,
+            OutcomeExpectation::CompatibilityGap
+        );
+        assert_eq!(
+            fixture.cases[3].expected_outcome,
+            OutcomeExpectation::RuntimeError
+        );
+        assert_eq!(
+            fixture.cases[4].expected_outcome,
+            OutcomeExpectation::ProtocolError
+        );
+    }
+
+    #[test]
+    fn loads_known_failures_from_fixture_sidecar() {
+        let known_failures = load_known_failures_for_fixture(Path::new(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/fixtures/smoke.slt"
+        )))
+        .expect("known failures should load");
+
+        assert_eq!(known_failures.cases.len(), 2);
+        assert_eq!(
+            known_failures.cases[0].sql,
+            "SELECT compatibility_gap();"
+        );
+        assert_eq!(
+            known_failures.cases[0].expected_outcome,
+            OutcomeExpectation::CompatibilityGap
+        );
+        assert_eq!(
+            known_failures.cases[0].reason,
+            "smoke_compatibility_gap"
+        );
+        assert_eq!(known_failures.cases[1].sql, "SELECT protocol_error();");
+        assert_eq!(
+            known_failures.cases[1].expected_outcome,
+            OutcomeExpectation::ProtocolError
+        );
     }
 
     #[test]
@@ -420,10 +570,10 @@ mod tests {
         let case = StatementCase {
             line_number: 9,
             sql: "SELECT 1;".to_string(),
-            expected_category: OutcomeCategory::Pass,
+            expected_outcome: OutcomeExpectation::Pass,
         };
 
-        let report = build_case_report(&case, Some(7), "not-json", "cli exploded");
+        let report = build_case_report(&case, Some(7), "not-json", "cli exploded", None);
 
         assert_eq!(report.actual_category, None);
         assert_eq!(report.exit_code, Some(7));
@@ -433,5 +583,26 @@ mod tests {
         );
         assert!(!report.matched);
         assert_eq!(report.message.as_deref(), Some("cli exploded"));
+    }
+
+    #[test]
+    fn statement_error_matches_any_cli_error_category() {
+        let case = StatementCase {
+            line_number: 11,
+            sql: "SELEKT 1;".to_string(),
+            expected_outcome: OutcomeExpectation::Error,
+        };
+
+        let report = build_case_report(
+            &case,
+            Some(1),
+            r#"{"status":"error","category":"unknown_error","planner":"bolt-cli","message":"parse error"}"#,
+            "",
+            None,
+        );
+
+        assert!(report.matched);
+        assert_eq!(report.actual_category, Some(OutcomeCategory::UnknownError));
+        assert_eq!(report.expected_outcome, OutcomeExpectation::Error);
     }
 }

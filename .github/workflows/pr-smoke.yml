@@ -1,0 +1,78 @@
+name: pr-smoke
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  repo-local-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+
+      - name: Run ClickBench harness unit tests
+        run: python3 -m unittest benchmarks.clickbench.tests.test_clickbench
+
+      - name: Run sqllogictest tests
+        run: cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest
+
+      - name: Generate sqllogictest smoke report artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .ci-artifacts
+          cat > /tmp/fake-bolt-cli.sh <<'EOF'
+          #!/usr/bin/env bash
+          set -euo pipefail
+
+          sql="${3:-}"
+          case "$sql" in
+            "SELECT 1;")
+              printf '%s\n' '{"status":"ok","planner":"datafusion-substrait","message":"planned"}'
+              ;;
+            "SELEKT 1;")
+              printf '%s\n' '{"status":"error","category":"unknown_error","planner":"bolt-cli","message":"parse error"}'
+              ;;
+            "SELECT compatibility_gap();")
+              printf '%s\n' '{"status":"error","category":"compatibility_gap","planner":"datafusion-substrait","message":"unsupported aggregate","diagnostics":[{"code":"unsupported_rel.aggregate"}]}'
+              ;;
+            "SELECT runtime_error();")
+              printf '%s\n' '{"status":"error","category":"runtime_error","planner":"bolt-cli","message":"runtime failure"}'
+              ;;
+            "SELECT protocol_error();")
+              printf '%s\n' '{"status":"error","category":"protocol_error","planner":"bolt-cli","message":"helper contract failure"}'
+              ;;
+            *)
+              printf '%s\n' '{"status":"error","category":"unknown_error","planner":"bolt-cli","message":"unexpected sql"}'
+              ;;
+          esac
+          EOF
+          chmod +x /tmp/fake-bolt-cli.sh
+          cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- \
+            --bolt-cli /tmp/fake-bolt-cli.sh \
+            --fixture rust/bolt_sqllogictest/fixtures/smoke.slt \
+            > .ci-artifacts/sqllogictest-smoke-report.json
+
+      - name: Upload sqllogictest smoke report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-smoke-sqllogictest-report
+          path: .ci-artifacts/sqllogictest-smoke-report.json
+          if-no-files-found: warn

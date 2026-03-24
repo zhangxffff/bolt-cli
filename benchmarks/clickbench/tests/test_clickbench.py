@@ -157,7 +157,41 @@ class ClickBenchHarnessTest(unittest.TestCase):
                 rewritten_sql="WITH hits AS (...) SELECT COUNT(*) FROM hits;",
                 diagnostics=[{"code": "unsupported_rel.aggregate"}],
                 message="aggregate not supported",
-            )
+            ),
+            BenchmarkResult(
+                query_id=2,
+                name="aggregate_hits",
+                sql_file="q2.sql",
+                bucket=BenchmarkBucket.COMPATIBILITY_GAP,
+                status="error",
+                category="compatibility_gap",
+                planner="datafusion-substrait",
+                exit_code=1,
+                duration_ms=11.0,
+                dataset=str(self.dataset_path),
+                rewritten_sql="WITH hits AS (...) SELECT COUNT(*) FROM hits GROUP BY 1;",
+                diagnostics=[
+                    {"code": "unsupported_rel.aggregate"},
+                    {"code": "unsupported_rel.aggregate"},
+                    {"code": "unsupported_expr.scalar_function"},
+                ],
+                message="aggregate grouped plan not supported",
+            ),
+            BenchmarkResult(
+                query_id=19,
+                name="point_lookup_user",
+                sql_file="q19.sql",
+                bucket=BenchmarkBucket.RUNTIME_GAP,
+                status="error",
+                category="runtime_error",
+                planner="datafusion-substrait",
+                exit_code=1,
+                duration_ms=9.25,
+                dataset=str(self.dataset_path),
+                rewritten_sql='WITH hits AS (...) SELECT "UserID" FROM hits WHERE "UserID" = 1;',
+                diagnostics=[],
+                message="filter runtime failure",
+            ),
         ]
 
         payload = build_ledger_payload(
@@ -173,13 +207,47 @@ class ClickBenchHarnessTest(unittest.TestCase):
             generated_at="2026-03-24T00:00:00Z",
         )
 
-        self.assertEqual(1, payload["query_count"])
+        self.assertEqual(
+            {
+                "bucket_counts": {
+                    "compatibility_gap": 2,
+                    "runtime_gap": 1,
+                },
+                "bucket_query_ids": {
+                    "compatibility_gap": [0, 2],
+                    "runtime_gap": [19],
+                },
+                "diagnostic_code_counts": {
+                    "unsupported_expr.scalar_function": 1,
+                    "unsupported_rel.aggregate": 2,
+                },
+                "diagnostic_code_query_ids": {
+                    "unsupported_expr.scalar_function": [2],
+                    "unsupported_rel.aggregate": [0, 2],
+                },
+                "query_buckets": {
+                    "0": "compatibility_gap",
+                    "2": "compatibility_gap",
+                    "19": "runtime_gap",
+                },
+            },
+            payload["summary"],
+        )
+        self.assertEqual(3, payload["query_count"])
         self.assertEqual("full", payload["corpus_mode"])
         self.assertEqual("52.2.0", payload["reference_commit"])
         self.assertEqual(str(self.dataset_path), payload["dataset"])
         self.assertEqual(str(self.cli_path), payload["bolt_cli"])
         self.assertEqual("2026-03-24T00:00:00Z", payload["generated_at"])
         self.assertEqual("compatibility_gap", payload["results"][0]["bucket"])
+        self.assertEqual(
+            [
+                {"code": "unsupported_rel.aggregate"},
+                {"code": "unsupported_rel.aggregate"},
+                {"code": "unsupported_expr.scalar_function"},
+            ],
+            payload["results"][1]["diagnostics"],
+        )
         self.assertEqual("unsupported_rel.aggregate", payload["results"][0]["diagnostics"][0]["code"])
 
     def test_write_ledger_persists_top_level_run_metadata(self) -> None:
@@ -220,6 +288,22 @@ class ClickBenchHarnessTest(unittest.TestCase):
         self.assertEqual(str(self.dataset_path), payload["dataset"])
         self.assertEqual(str(self.cli_path), payload["bolt_cli"])
         self.assertEqual("2026-03-24T00:00:00Z", payload["generated_at"])
+        self.assertEqual(
+            {
+                "bucket_counts": {
+                    "compatibility_gap": 1,
+                },
+                "bucket_query_ids": {
+                    "compatibility_gap": [2],
+                },
+                "diagnostic_code_counts": {},
+                "diagnostic_code_query_ids": {},
+                "query_buckets": {
+                    "2": "compatibility_gap",
+                },
+            },
+            payload["summary"],
+        )
 
     def test_classifies_current_json_contract_buckets(self) -> None:
         self.assertEqual(
