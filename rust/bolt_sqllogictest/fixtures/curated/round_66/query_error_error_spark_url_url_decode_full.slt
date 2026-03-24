@@ -1,0 +1,2 @@
+query error DataFusion error: Execution error: Invalid percent\-encoding: invalid hex sequence '%3%' at position 5
+SELECT url_decode('https%3%2F%2Fspark.apache.org'::string);
