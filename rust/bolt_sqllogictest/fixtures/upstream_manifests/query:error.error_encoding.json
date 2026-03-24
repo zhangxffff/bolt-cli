@@ -1,0 +1,53 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:encoding",
+  "total_cases": 11,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_50",
+    "eligible_cases": 11,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "encoding.slt:78",
+    "encoding.slt:81",
+    "encoding.slt:84",
+    "encoding.slt:87",
+    "encoding.slt:90",
+    "encoding.slt:93",
+    "encoding.slt:96",
+    "encoding.slt:99",
+    "encoding.slt:251",
+    "encoding.slt:254",
+    "encoding.slt:257"
+  ],
+  "broad_cases": [
+    "encoding.slt:78",
+    "encoding.slt:81",
+    "encoding.slt:84",
+    "encoding.slt:87",
+    "encoding.slt:90",
+    "encoding.slt:93",
+    "encoding.slt:96",
+    "encoding.slt:99",
+    "encoding.slt:251",
+    "encoding.slt:254",
+    "encoding.slt:257"
+  ],
+  "representative_files": [
+    {
+      "file": "encoding.slt",
+      "query_error_cases": 11,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
