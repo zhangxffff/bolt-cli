@@ -1,0 +1,34 @@
+{
+  "broad_cases": [
+    "spark/string/ascii.slt:18",
+    "spark/string/ascii.slt:23",
+    "spark/string/ascii.slt:28",
+    "spark/string/ascii.slt:33",
+    "spark/string/ascii.slt:38",
+    "spark/string/ascii.slt:43"
+  ],
+  "estimated_risk": "medium",
+  "excluded_patterns": [
+    "none"
+  ],
+  "pattern_id": "query:basic",
+  "representative_files": [
+    {
+      "basic_cases": 6,
+      "file": "spark/string/ascii.slt",
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "sample_cases": [
+    "spark/string/ascii.slt:18",
+    "spark/string/ascii.slt:23",
+    "spark/string/ascii.slt:28",
+    "spark/string/ascii.slt:33",
+    "spark/string/ascii.slt:38",
+    "spark/string/ascii.slt:43"
+  ],
+  "setup_flags": [],
+  "subpattern_id": "spark:string:ascii",
+  "total_cases": 6
+}
