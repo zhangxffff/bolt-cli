@@ -1,0 +1,55 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:array:array",
+  "total_cases": 13,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_partial_pass_array",
+    "eligible_cases": 13,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/array/array.slt:16",
+    "spark/array/array.slt:22",
+    "spark/array/array.slt:28",
+    "spark/array/array.slt:34",
+    "spark/array/array.slt:40",
+    "spark/array/array.slt:46",
+    "spark/array/array.slt:52",
+    "spark/array/array.slt:58",
+    "spark/array/array.slt:64",
+    "spark/array/array.slt:70"
+  ],
+  "broad_cases": [
+    "spark/array/array.slt:16",
+    "spark/array/array.slt:22",
+    "spark/array/array.slt:28",
+    "spark/array/array.slt:34",
+    "spark/array/array.slt:40",
+    "spark/array/array.slt:46",
+    "spark/array/array.slt:52",
+    "spark/array/array.slt:58",
+    "spark/array/array.slt:64",
+    "spark/array/array.slt:70",
+    "spark/array/array.slt:76",
+    "spark/array/array.slt:82",
+    "spark/array/array.slt:88"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/array/array.slt",
+      "basic_cases": 13,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "High-yield partial-pass slice with stable array literal and rendering residual failures."
+  }
+}

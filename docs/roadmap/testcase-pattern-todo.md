@@ -191,3 +191,37 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - Round `019` already captures the majority of scalar and nested-array cases.
 - What would unblock it:
   - Align `array_contains` null semantics or result normalization with the upstream Spark/DataFusion expectations.
+
+### Pattern: `spark:array:array.unknown_type_extension_literals`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `3` cases in the Round `020` array slice
+- Representative files:
+  - `spark/array/array.slt`
+- Representative cases:
+  - `SELECT array();`
+  - `SELECT array(), array(array());`
+  - `SELECT array(null);`
+- Stable failure category: `runtime_error`
+- Stable diagnostic or reason: `The type extension only have unknown type.`
+- Why deferred:
+  - Round `020` already captures the majority of array literal construction cases with no runner changes.
+  - The residual failures collapse to canonical type-extension handling for empty or null-only array literals.
+- What would unblock it:
+  - Extend canonical Substrait array-literal handling for unknown/empty element types in `bolt`, or lower those literals in the rewrite layer before execution.
+
+### Pattern: `spark:array:array.rendering_semantics`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `2` cases in the Round `020` array slice
+- Representative files:
+  - `spark/array/array.slt`
+- Representative cases:
+  - `SELECT array['hello', '', null, 'nULl', 'nULlx', 'aa\"bb', 'mm\\nn', 'uu,vv', 'yy zz'];`
+  - `SELECT array(arrow_cast(array(1), 'LargeList(Int64)'), arrow_cast(array(), 'LargeList(Int64)'));`
+- Stable failure category: `pass`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - The planner and runtime execute these queries, but the remaining failures are stable textual rendering mismatches for nested/escaped array output.
+- What would unblock it:
+  - Tighten result normalization for nested arrays and escaped string rendering in the sqllogictest comparison layer.
