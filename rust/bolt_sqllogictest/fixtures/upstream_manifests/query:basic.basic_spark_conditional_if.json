@@ -1,0 +1,75 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:conditional:if",
+  "total_cases": 22,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_104",
+    "eligible_cases": 22,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/conditional/if.slt:27",
+    "spark/conditional/if.slt:33",
+    "spark/conditional/if.slt:39",
+    "spark/conditional/if.slt:44",
+    "spark/conditional/if.slt:53",
+    "spark/conditional/if.slt:58",
+    "spark/conditional/if.slt:64",
+    "spark/conditional/if.slt:72",
+    "spark/conditional/if.slt:77",
+    "spark/conditional/if.slt:85",
+    "spark/conditional/if.slt:90",
+    "spark/conditional/if.slt:98",
+    "spark/conditional/if.slt:103",
+    "spark/conditional/if.slt:109",
+    "spark/conditional/if.slt:115",
+    "spark/conditional/if.slt:121",
+    "spark/conditional/if.slt:129",
+    "spark/conditional/if.slt:134",
+    "spark/conditional/if.slt:140",
+    "spark/conditional/if.slt:145",
+    "spark/conditional/if.slt:157",
+    "spark/conditional/if.slt:163"
+  ],
+  "broad_cases": [
+    "spark/conditional/if.slt:27",
+    "spark/conditional/if.slt:33",
+    "spark/conditional/if.slt:39",
+    "spark/conditional/if.slt:44",
+    "spark/conditional/if.slt:53",
+    "spark/conditional/if.slt:58",
+    "spark/conditional/if.slt:64",
+    "spark/conditional/if.slt:72",
+    "spark/conditional/if.slt:77",
+    "spark/conditional/if.slt:85",
+    "spark/conditional/if.slt:90",
+    "spark/conditional/if.slt:98",
+    "spark/conditional/if.slt:103",
+    "spark/conditional/if.slt:109",
+    "spark/conditional/if.slt:115",
+    "spark/conditional/if.slt:121",
+    "spark/conditional/if.slt:129",
+    "spark/conditional/if.slt:134",
+    "spark/conditional/if.slt:140",
+    "spark/conditional/if.slt:145",
+    "spark/conditional/if.slt:157",
+    "spark/conditional/if.slt:163"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/conditional/if.slt",
+      "query_basic_cases": 22,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
