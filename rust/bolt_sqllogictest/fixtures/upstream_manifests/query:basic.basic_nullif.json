@@ -1,0 +1,63 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:nullif",
+  "total_cases": 16,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_111",
+    "eligible_cases": 16,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "nullif.slt:90",
+    "nullif.slt:95",
+    "nullif.slt:100",
+    "nullif.slt:105",
+    "nullif.slt:110",
+    "nullif.slt:118",
+    "nullif.slt:123",
+    "nullif.slt:128",
+    "nullif.slt:133",
+    "nullif.slt:141",
+    "nullif.slt:148",
+    "nullif.slt:153",
+    "nullif.slt:158",
+    "nullif.slt:163",
+    "nullif.slt:168",
+    "nullif.slt:173"
+  ],
+  "broad_cases": [
+    "nullif.slt:90",
+    "nullif.slt:95",
+    "nullif.slt:100",
+    "nullif.slt:105",
+    "nullif.slt:110",
+    "nullif.slt:118",
+    "nullif.slt:123",
+    "nullif.slt:128",
+    "nullif.slt:133",
+    "nullif.slt:141",
+    "nullif.slt:148",
+    "nullif.slt:153",
+    "nullif.slt:158",
+    "nullif.slt:163",
+    "nullif.slt:168",
+    "nullif.slt:173"
+  ],
+  "representative_files": [
+    {
+      "file": "nullif.slt",
+      "query_basic_cases": 16,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
