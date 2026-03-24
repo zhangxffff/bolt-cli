@@ -1,0 +1,31 @@
+{
+  "scope": "sample",
+  "cases": 42,
+  "runnable_cases": 42,
+  "passed_cases": 15,
+  "failed_cases": 27,
+  "skipped_cases": 0,
+  "classified_failures": [
+    {
+      "reason": "invalid_json_contract",
+      "count": 19
+    },
+    {
+      "reason": "result_mismatch",
+      "count": 8
+    }
+  ],
+  "top_failure_reasons": [
+    {
+      "reason": "invalid_json_contract",
+      "count": 19
+    },
+    {
+      "reason": "result_mismatch",
+      "count": 8
+    }
+  ],
+  "artifacts": [
+    ".artifacts/coverage/109/sample-report.json"
+  ]
+}
