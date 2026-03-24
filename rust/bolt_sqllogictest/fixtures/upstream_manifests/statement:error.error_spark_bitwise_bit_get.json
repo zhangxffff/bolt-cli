@@ -1,0 +1,35 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:spark:bitwise:bit_get",
+  "total_cases": 2,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_075",
+    "eligible_cases": 2,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/bitwise/bit_get.slt:60",
+    "spark/bitwise/bit_get.slt:63"
+  ],
+  "broad_cases": [
+    "spark/bitwise/bit_get.slt:60",
+    "spark/bitwise/bit_get.slt:63"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/bitwise/bit_get.slt",
+      "statement_error_cases": 2,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}
