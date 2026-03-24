@@ -1,0 +1,20 @@
+statement error Parser error: Invalid timezone "Foo": failed to parse timezone
+SELECT arrow_cast('2021-01-02T03:04:00', 'Timestamp(Nanosecond, Some("Foo"))')
+
+statement error DataFusion error: Execution error: invalid Unicode scalar value: 9223372036854775807
+SELECT chr(CAST(9223372036854775807 AS bigint))
+
+statement error DataFusion error: Execution error: invalid Unicode scalar value: 1114112
+SELECT chr(CAST(1114112 AS bigint))
+
+statement error DataFusion error: Execution error: invalid Unicode scalar value: -1
+SELECT chr(CAST(-1 AS bigint))
+
+statement error DataFusion error: Execution error: invalid Unicode scalar value: 55297
+SELECT chr(CAST(55297 AS bigint))
+
+statement error DataFusion error: Execution error: field position must not be zero
+SELECT split_part('abc~@~def~@~ghi', '~@~', 0)
+
+statement error
+SELECT trim(BOTH 'tom' FROM 'tommy', 'my')

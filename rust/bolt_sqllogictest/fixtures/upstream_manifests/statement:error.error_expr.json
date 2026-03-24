@@ -1,0 +1,45 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:expr",
+  "total_cases": 7,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_071",
+    "eligible_cases": 7,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "expr.slt:66",
+    "expr.slt:432",
+    "expr.slt:435",
+    "expr.slt:438",
+    "expr.slt:442",
+    "expr.slt:724",
+    "expr.slt:823"
+  ],
+  "broad_cases": [
+    "expr.slt:66",
+    "expr.slt:432",
+    "expr.slt:435",
+    "expr.slt:438",
+    "expr.slt:442",
+    "expr.slt:724",
+    "expr.slt:823"
+  ],
+  "representative_files": [
+    {
+      "file": "expr.slt",
+      "statement_error_cases": 7,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}
