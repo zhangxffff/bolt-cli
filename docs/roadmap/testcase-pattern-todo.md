@@ -300,3 +300,19 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - The residual failures collapse to one stable output/semantic mismatch family rather than parser, planner, or canonical runtime coverage blockers.
 - What would unblock it:
   - Align `date_add` / `date_sub` / `dateadd` result semantics or sqllogictest date normalization with the upstream DataFusion expectations.
+
+### Pattern: `spark:string:char.column_argument_type_parsing`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `1` case in the Round `025` small string scalar slice
+- Representative files:
+  - `spark/string/char.slt`
+- Representative cases:
+  - `SELECT char(a) FROM (VALUES (-1::INT), (0::INT), (65::INT), (321::INT)) AS t(a);`
+- Stable failure category: `runtime_error`
+- Stable diagnostic or reason: `Parsing for Substrait type not supported`
+- Why deferred:
+  - Round `025` already unlocks the rest of the small string scalar family with no runner changes.
+  - The only remaining failure collapses to a canonical typed-column parsing gap, not to additional coverage work in the loop harness.
+- What would unblock it:
+  - Extend canonical `bolt` Substrait type parsing for the column-driven `char(...)` argument shape, or normalize that shape in the rewrite layer before execution.

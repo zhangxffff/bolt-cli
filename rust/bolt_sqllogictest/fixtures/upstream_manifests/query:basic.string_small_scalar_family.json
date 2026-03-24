@@ -1,0 +1,56 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:string:small_scalar_family",
+  "total_cases": 6,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "multi_file_setup_free_small_string_scalars",
+    "eligible_cases": 6,
+    "eligible_files": 3
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/string/len.slt:17",
+    "spark/string/len.slt:22",
+    "spark/string/char.slt:17",
+    "spark/string/char.slt:22",
+    "spark/string/char.slt:27",
+    "spark/string/printf.slt:24"
+  ],
+  "broad_cases": [
+    "spark/string/len.slt:17",
+    "spark/string/len.slt:22",
+    "spark/string/char.slt:17",
+    "spark/string/char.slt:22",
+    "spark/string/char.slt:27",
+    "spark/string/printf.slt:24"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/string/len.slt",
+      "basic_cases": 2,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/string/char.slt",
+      "basic_cases": 3,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/string/printf.slt",
+      "basic_cases": 1,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This family is setup-free and already probes green except for one stable typed-column char() residual."
+  }
+}
