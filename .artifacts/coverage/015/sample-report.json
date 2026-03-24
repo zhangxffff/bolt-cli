@@ -1,0 +1,303 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+  "summary": {
+    "total_cases": 10,
+    "passed_cases": 10,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 10,
+      "frontend_gap": 0,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:26",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 26,
+      "sql": "SELECT ilike('Spark'::string, '_Park'::string);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:31",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 31,
+      "sql": "SELECT ilike('Spark',  arrow_cast('_Park', 'LargeUtf8'));",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:36",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 36,
+      "sql": "SELECT ilike(arrow_cast('Spark', 'Utf8View'),  arrow_cast('_Park', 'LargeUtf8'));",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:41",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 41,
+      "sql": "SELECT ilike('Spark'::string, '_park'::string);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:46",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 46,
+      "sql": "SELECT ilike('SPARK'::string, '_park'::string);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:51",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 51,
+      "sql": "SELECT ilike('Spark'::string, 'SP%'::string);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:56",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 56,
+      "sql": "SELECT ilike('Spark'::string, '%ARK'::string);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:61",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 61,
+      "sql": "SELECT ilike('Spark'::string, 'xyz'::string);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:66",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 66,
+      "sql": "SELECT ilike(NULL::string, '_park'::string);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:71",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "line_number": 71,
+      "sql": "SELECT ilike('Spark'::string, NULL::string);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+      "summary": {
+        "total_cases": 10,
+        "passed_cases": 10,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 10,
+          "frontend_gap": 0,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:26",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 26,
+          "sql": "SELECT ilike('Spark'::string, '_Park'::string);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:31",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 31,
+          "sql": "SELECT ilike('Spark',  arrow_cast('_Park', 'LargeUtf8'));",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:36",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 36,
+          "sql": "SELECT ilike(arrow_cast('Spark', 'Utf8View'),  arrow_cast('_Park', 'LargeUtf8'));",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:41",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 41,
+          "sql": "SELECT ilike('Spark'::string, '_park'::string);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:46",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 46,
+          "sql": "SELECT ilike('SPARK'::string, '_park'::string);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:51",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 51,
+          "sql": "SELECT ilike('Spark'::string, 'SP%'::string);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:56",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 56,
+          "sql": "SELECT ilike('Spark'::string, '%ARK'::string);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:61",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 61,
+          "sql": "SELECT ilike('Spark'::string, 'xyz'::string);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:66",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 66,
+          "sql": "SELECT ilike(NULL::string, '_park'::string);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:71",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_015/query_basic_ilike_sample.slt",
+          "line_number": 71,
+          "sql": "SELECT ilike('Spark'::string, NULL::string);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        }
+      ]
+    }
+  ]
+}
