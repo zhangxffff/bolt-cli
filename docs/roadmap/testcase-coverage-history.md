@@ -894,6 +894,27 @@ Use this template for every new round:
   - `.artifacts/coverage/041/summary.json`
   - `.artifacts/coverage/041/sample-report.json`
   - `.artifacts/coverage/041/broad-report.json`
+### Round `042`
+- Date: `2026-03-24`
+- Target patterns: `query:rowsort`, `query:rowsort:strings`
+- Corpus scope: upstream-derived rowsort slice from [query:rowsort.rowsort_strings.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:rowsort.rowsort_strings.json)
+- Sample cases: `22`
+- Broad cases: `22`
+- Runnable cases: `22`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `19`
+- Classified failures: `19`
+- Skipped cases: `0`
+- New supported patterns: `query:rowsort:strings within `query:rowsort``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (17), result_mismatch (2)`
+- Related commit: `feat: coverage round 042 support query:rowsort (+3 pass, +22 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/042/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/042/summary.json`
+  - `.artifacts/coverage/042/sample-report.json`
+  - `.artifacts/coverage/042/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

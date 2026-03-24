@@ -1,0 +1,75 @@
+{
+  "pattern_id": "query:rowsort",
+  "subpattern_id": "query:rowsort:strings",
+  "total_cases": 22,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_full_round_042",
+    "eligible_cases": 22,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "strings.slt:18",
+    "strings.slt:35",
+    "strings.slt:42",
+    "strings.slt:50",
+    "strings.slt:61",
+    "strings.slt:75",
+    "strings.slt:86",
+    "strings.slt:95",
+    "strings.slt:108",
+    "strings.slt:118",
+    "strings.slt:125",
+    "strings.slt:136",
+    "strings.slt:143",
+    "strings.slt:146",
+    "strings.slt:149",
+    "strings.slt:152",
+    "strings.slt:155",
+    "strings.slt:160",
+    "strings.slt:163",
+    "strings.slt:168",
+    "strings.slt:173",
+    "strings.slt:179"
+  ],
+  "broad_cases": [
+    "strings.slt:18",
+    "strings.slt:35",
+    "strings.slt:42",
+    "strings.slt:50",
+    "strings.slt:61",
+    "strings.slt:75",
+    "strings.slt:86",
+    "strings.slt:95",
+    "strings.slt:108",
+    "strings.slt:118",
+    "strings.slt:125",
+    "strings.slt:136",
+    "strings.slt:143",
+    "strings.slt:146",
+    "strings.slt:149",
+    "strings.slt:152",
+    "strings.slt:155",
+    "strings.slt:160",
+    "strings.slt:163",
+    "strings.slt:168",
+    "strings.slt:173",
+    "strings.slt:179"
+  ],
+  "representative_files": [
+    {
+      "file": "strings.slt",
+      "rowsort_cases": 22,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first rowsort round using full-file sample/broad parity for rapid looping."
+  }
+}
