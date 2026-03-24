@@ -19,6 +19,9 @@ This loop optimizes for testcase coverage growth, not for perfect per-feature co
 - If a round adds newly passing testcases, it must end with its own git commit.
 - If a pattern repeatedly fails for one stable out-of-scope reason, move it to TODO immediately.
 - Bulk sqllogictest execution must be file-parallel only, with a hard cap of `12` jobs.
+- The campaign must run for at least `10` rounds before stopping for lack of growth.
+- After round `10`, the loop may stop only when a completed round adds `0` new passing cases.
+- Every `3` rounds, run one broader global coverage snapshot in addition to the active-pattern sweep.
 
 ## Active Pattern Queue
 Current queue, highest value first:
@@ -111,6 +114,9 @@ Decision rule:
 - `supported` if the pattern meaningfully increases stable runnable/pass coverage
 - `todo_optional_gap` if failures collapse to one stable unsupported reason
 - `pending` only if the next step is obvious and narrowly scoped
+- campaign rule:
+  - rounds `001-010` continue regardless of local stagnation unless the repo becomes blocked
+  - after round `010`, stop only when `new passes this round == 0`
 
 ### Phase 7: Record
 Always update:
@@ -125,6 +131,7 @@ History entry must include:
 - new TODO entries
 - top failure reasons
 - related commit
+- whether this round also triggered a global snapshot
 
 ### Phase 8: Commit
 If the round adds any newly passing testcase:
@@ -141,6 +148,13 @@ Commit body:
 - `Delta:`
 - `Top failures:`
 - `Artifacts:`
+
+### Phase 9: Global Snapshot Gate
+After every third completed round (`003`, `006`, `009`, ...):
+- run a broader cross-pattern coverage snapshot
+- record the snapshot artifact path in the round history
+- compare total runnable/passing counts against the previous snapshot
+- use the delta to re-rank the next three-round batch
 
 ## Parallel Subagent Orchestration
 ### Subagent A: Corpus Miner

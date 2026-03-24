@@ -4,6 +4,9 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::Command;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::{mpsc, Arc};
+use std::thread;
 
 use serde::{Deserialize, Serialize};
 
@@ -187,6 +190,8 @@ struct RawCliOutcome {
     rows: Option<Vec<String>>,
 }
 
+const MAX_PARALLEL_FIXTURE_JOBS: usize = 12;
+
 pub fn classify_cli_output(payload: &str) -> Result<CliOutcome, serde_json::Error> {
     let raw: RawCliOutcome = serde_json::from_str(payload)?;
     let category = if raw.status == "ok" {
@@ -225,39 +230,24 @@ pub fn load_known_failures_for_fixture(path: &Path) -> Result<KnownFailureCatalo
 }
 
 pub fn run_fixture(cli_path: &Path, fixture_path: &Path) -> Result<SmokeRunReport, FixtureError> {
-    let fixture_paths = resolve_fixture_paths(fixture_path)?;
-    let mut fixtures = Vec::with_capacity(fixture_paths.len());
-    let mut results = Vec::new();
+    run_fixture_with_jobs(cli_path, fixture_path, 1)
+}
 
-    for fixture_path in fixture_paths {
-        let fixture = load_fixture(&fixture_path)?;
-        let known_failures = load_known_failures_for_fixture(&fixture_path)?;
-        let known_failures_by_sql = known_failures
-            .cases
-            .iter()
-            .map(|case| (case.sql.as_str(), case))
-            .collect::<HashMap<_, _>>();
-        let fixture_name = fixture_path.display().to_string();
-        let fixture_results = fixture
-            .cases
-            .iter()
-            .map(|case| {
-                run_case(
-                    cli_path,
-                    &fixture_name,
-                    case,
-                    known_failures_by_sql.get(case.sql()).copied(),
-                )
-            })
-            .collect::<Vec<_>>();
-        let fixture_summary = summarize_results(&fixture_results);
-        results.extend(fixture_results.iter().cloned());
-        fixtures.push(FixtureRunReport {
-            fixture: fixture_name,
-            summary: fixture_summary,
-            results: fixture_results,
-        });
-    }
+pub fn run_fixture_with_jobs(
+    cli_path: &Path,
+    fixture_path: &Path,
+    jobs: usize,
+) -> Result<SmokeRunReport, FixtureError> {
+    let fixture_paths = resolve_fixture_paths(fixture_path)?;
+    let fixtures = if fixture_path.is_dir() {
+        run_directory_fixtures(cli_path, fixture_paths, jobs)?
+    } else {
+        run_fixture_paths_serially(cli_path, fixture_paths)?
+    };
+    let results = fixtures
+        .iter()
+        .flat_map(|fixture| fixture.results.iter().cloned())
+        .collect::<Vec<_>>();
 
     Ok(SmokeRunReport {
         bolt_cli: cli_path.display().to_string(),
@@ -265,6 +255,123 @@ pub fn run_fixture(cli_path: &Path, fixture_path: &Path) -> Result<SmokeRunRepor
         summary: summarize_results(&results),
         results,
         fixtures,
+    })
+}
+
+fn run_directory_fixtures(
+    cli_path: &Path,
+    fixture_paths: Vec<PathBuf>,
+    jobs: usize,
+) -> Result<Vec<FixtureRunReport>, FixtureError> {
+    let effective_jobs = effective_jobs(jobs, fixture_paths.len());
+    if effective_jobs == 1 {
+        return run_fixture_paths_serially(cli_path, fixture_paths);
+    }
+
+    let cli_path = cli_path.to_path_buf();
+    let fixture_paths = Arc::new(fixture_paths);
+    let next_index = Arc::new(AtomicUsize::new(0));
+    let (sender, receiver) = mpsc::channel();
+    let mut workers = Vec::with_capacity(effective_jobs);
+
+    for _ in 0..effective_jobs {
+        let cli_path = cli_path.clone();
+        let fixture_paths = Arc::clone(&fixture_paths);
+        let next_index = Arc::clone(&next_index);
+        let sender = sender.clone();
+        workers.push(thread::spawn(move || loop {
+            let index = next_index.fetch_add(1, Ordering::Relaxed);
+            if index >= fixture_paths.len() {
+                break;
+            }
+
+            let result = run_single_fixture(&cli_path, &fixture_paths[index]);
+            if sender.send((index, result)).is_err() {
+                break;
+            }
+        }));
+    }
+    drop(sender);
+
+    let mut ordered_reports = std::iter::repeat_with(|| None)
+        .take(fixture_paths.len())
+        .collect::<Vec<_>>();
+    let mut first_error = None;
+
+    for _ in 0..fixture_paths.len() {
+        let (index, result) = receiver
+            .recv()
+            .expect("parallel fixture worker channel should remain open");
+        match result {
+            Ok(report) => ordered_reports[index] = Some(report),
+            Err(error) if first_error.is_none() => first_error = Some(error),
+            Err(_) => {}
+        }
+    }
+
+    for worker in workers {
+        worker
+            .join()
+            .expect("parallel fixture worker should not panic");
+    }
+
+    if let Some(error) = first_error {
+        return Err(error);
+    }
+
+    Ok(ordered_reports
+        .into_iter()
+        .map(|report| report.expect("every fixture should produce a report"))
+        .collect())
+}
+
+fn effective_jobs(requested_jobs: usize, fixture_count: usize) -> usize {
+    requested_jobs
+        .max(1)
+        .min(MAX_PARALLEL_FIXTURE_JOBS)
+        .min(fixture_count)
+}
+
+fn run_fixture_paths_serially(
+    cli_path: &Path,
+    fixture_paths: Vec<PathBuf>,
+) -> Result<Vec<FixtureRunReport>, FixtureError> {
+    fixture_paths
+        .into_iter()
+        .map(|fixture_path| run_single_fixture(cli_path, &fixture_path))
+        .collect()
+}
+
+fn run_single_fixture(
+    cli_path: &Path,
+    fixture_path: &Path,
+) -> Result<FixtureRunReport, FixtureError> {
+    let fixture = load_fixture(fixture_path)?;
+    let known_failures = load_known_failures_for_fixture(fixture_path)?;
+    let known_failures_by_sql = known_failures
+        .cases
+        .iter()
+        .map(|case| (case.sql.as_str(), case))
+        .collect::<HashMap<_, _>>();
+    let fixture_name = fixture_path.display().to_string();
+    let fixture_results = fixture
+        .cases
+        .iter()
+        .map(|case| {
+            run_case(
+                cli_path,
+                &fixture_name,
+                case,
+                known_failures_by_sql.get(case.sql()).copied(),
+            )
+        })
+        .collect::<Vec<_>>();
+    let fixture_summary = summarize_results(&fixture_results);
+
+    Ok(FixtureRunReport {
+        fixture: fixture_name,
+        summary: fixture_summary,
+        results: fixture_results,
     })
 }
 
@@ -294,8 +401,8 @@ fn parse_fixture(contents: &str) -> Result<Fixture, FixtureError> {
                 if parts.next().is_some() {
                     return Err(FixtureError::Parse {
                         line_number,
-                        message:
-                            "statement directive accepts exactly one expectation token".to_string(),
+                        message: "statement directive accepts exactly one expectation token"
+                            .to_string(),
                     });
                 }
 
@@ -477,7 +584,9 @@ fn build_case_report(
         Ok(outcome) => {
             let actual_category = Some(classify_raw_outcome(&outcome));
             let matched = match case {
-                FixtureCase::Statement(statement) => statement.expected_outcome.matches(actual_category),
+                FixtureCase::Statement(statement) => {
+                    statement.expected_outcome.matches(actual_category)
+                }
                 FixtureCase::Query(query) => {
                     actual_category == Some(OutcomeCategory::Pass)
                         && query_matches_expected_rows(query, outcome.rows.as_deref())
@@ -548,11 +657,9 @@ fn classify_raw_outcome(raw: &RawCliOutcome) -> OutcomeCategory {
 
 fn query_matches_expected_rows(query: &QueryCase, actual_rows: Option<&[String]>) -> bool {
     match actual_rows {
-        Some(rows) => rows
-            .iter()
-            .map(normalize_query_row)
-            .collect::<Vec<_>>()
-            == query.expected_rows,
+        Some(rows) => {
+            rows.iter().map(normalize_query_row).collect::<Vec<_>>() == query.expected_rows
+        }
         None => true,
     }
 }
@@ -563,11 +670,18 @@ fn normalize_query_row(row: impl AsRef<str>) -> String {
         .strip_prefix('{')
         .and_then(|value| value.strip_suffix('}'))
         .unwrap_or(row);
-    without_braces
+    let normalized = without_braces
         .split(',')
         .flat_map(|value| value.split_whitespace())
         .collect::<Vec<_>>()
-        .join(" ")
+        .join(" ");
+    if normalized.is_empty() {
+        return "(empty)".to_string();
+    }
+    if normalized == "null" {
+        return "NULL".to_string();
+    }
+    normalized
 }
 
 fn non_empty_message(stderr: &str, stdout: &str, fallback: &str) -> String {
@@ -935,6 +1049,8 @@ mod tests {
     fn normalizes_bolt_json_rows_to_sqllogictest_shape() {
         assert_eq!(normalize_query_row("{3, 0, 1}"), "3 0 1");
         assert_eq!(normalize_query_row("1"), "1");
+        assert_eq!(normalize_query_row("{}"), "(empty)");
+        assert_eq!(normalize_query_row("{null}"), "NULL");
     }
 
     #[test]
@@ -945,9 +1061,17 @@ mod tests {
         )))
         .expect("fixture directory should resolve");
 
-        assert_eq!(fixture_paths.len(), 3);
+        assert_eq!(fixture_paths.len(), 5);
         assert!(fixture_paths[0].ends_with(Path::new("fixtures/curated/baseline.slt")));
         assert!(fixture_paths[1].ends_with(Path::new("fixtures/curated/diagnostics.slt")));
         assert!(fixture_paths[2].ends_with(Path::new("fixtures/curated/query_basic.slt")));
+        assert!(
+            fixture_paths[3]
+                .ends_with(Path::new("fixtures/curated/query_basic_substring_full.slt"))
+        );
+        assert!(
+            fixture_paths[4]
+                .ends_with(Path::new("fixtures/curated/query_basic_substring_sample.slt"))
+        );
     }
 }

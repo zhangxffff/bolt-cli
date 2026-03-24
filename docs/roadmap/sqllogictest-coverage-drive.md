@@ -94,6 +94,11 @@ Each round follows the same sequence:
 - do not batch multiple successful rounds into one commit
 - if a round produces only docs/TODO updates and zero new passing testcases, a commit is optional
 
+Campaign-level rule:
+- run at least `10` rounds before considering a stop condition
+- after round `010`, stop only when a completed round adds `0` new passing cases
+- after every `3` rounds, run one broader global snapshot to measure total coverage growth outside the active pattern
+
 ## Fast Coverage Measurement
 To keep the loop short, coverage measurement should happen in three layers:
 
@@ -123,7 +128,7 @@ Cost:
 ### Layer 4: Global Snapshot
 Goal:
 - occasional whole-corpus rollup for management visibility
-- not required on every inner loop
+- required after rounds `003`, `006`, `009`, and every third round thereafter
 
 Cost:
 - highest
@@ -163,6 +168,7 @@ Required fields:
 
 ### Human Output
 - append one section to [Testcase Coverage History](./testcase-coverage-history.md)
+- every third round also note the global snapshot artifact and delta against the previous snapshot
 
 ### Version Control Output
 - when `passed_cases` increases or a previously failing testcase becomes passing, create one commit for that round
@@ -245,14 +251,14 @@ Responsibilities:
 - objective: first upstream query pass/fail baseline
 
 ### Round 2
-- active pattern: `query:rowsort`
-- sample size: `10-20`
-- objective: stable sorted-result comparison
+- active pattern: `re-rank after Round 001`
+- sample size: `10-25`
+- objective: choose the highest pass-yield pattern rather than following a fixed queue blindly
 
 ### Round 3
-- active pattern: richer error matching
-- objective: unlock `query error` and improve `statement:error`
+- active pattern: highest remaining pass-yield pattern
+- objective: finish the first three-round batch and record the first global snapshot
 
 ### Round 4
-- active pattern: `statement:count`
-- objective: close the current non-query statement gap
+- active pattern: re-rank from the first global snapshot
+- objective: continue the next three-round batch with the highest expected gain
