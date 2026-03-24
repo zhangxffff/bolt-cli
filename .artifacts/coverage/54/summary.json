@@ -1,0 +1,104 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/54/sample-report.json",
+    ".artifacts/coverage/54/broad-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/54/broad-report.json"
+    ],
+    "cases": 6,
+    "classified_failures": [
+      {
+        "count": 1,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 1,
+        "reason": "result_mismatch"
+      }
+    ],
+    "failed_cases": 2,
+    "passed_cases": 4,
+    "runnable_cases": 6,
+    "scope": "broad",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 1,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 1,
+        "reason": "result_mismatch"
+      }
+    ]
+  },
+  "broad_cases": 6,
+  "classified_failures": [
+    {
+      "count": 1,
+      "reason": "invalid_json_contract"
+    },
+    {
+      "count": 1,
+      "reason": "result_mismatch"
+    }
+  ],
+  "failed_cases": 2,
+  "new_supported_patterns": [
+    "query:error:decimal"
+  ],
+  "new_todo_patterns": [],
+  "passed_cases": 4,
+  "round_id": "54",
+  "runnable_cases": 6,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/54/sample-report.json"
+    ],
+    "cases": 6,
+    "classified_failures": [
+      {
+        "count": 1,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 1,
+        "reason": "result_mismatch"
+      }
+    ],
+    "failed_cases": 2,
+    "passed_cases": 4,
+    "runnable_cases": 6,
+    "scope": "sample",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 1,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 1,
+        "reason": "result_mismatch"
+      }
+    ]
+  },
+  "sample_cases": 6,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "query:error",
+    "query:error:decimal"
+  ],
+  "top_failure_reasons": [
+    {
+      "count": 1,
+      "reason": "invalid_json_contract"
+    },
+    {
+      "count": 1,
+      "reason": "result_mismatch"
+    }
+  ]
+}

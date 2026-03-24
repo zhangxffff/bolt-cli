@@ -1,0 +1,43 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:decimal",
+  "total_cases": 6,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_54",
+    "eligible_cases": 6,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "decimal.slt:862",
+    "decimal.slt:1132",
+    "decimal.slt:1135",
+    "decimal.slt:1139",
+    "decimal.slt:1143",
+    "decimal.slt:1236"
+  ],
+  "broad_cases": [
+    "decimal.slt:862",
+    "decimal.slt:1132",
+    "decimal.slt:1135",
+    "decimal.slt:1139",
+    "decimal.slt:1143",
+    "decimal.slt:1236"
+  ],
+  "representative_files": [
+    {
+      "file": "decimal.slt",
+      "query_error_cases": 6,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
