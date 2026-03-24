@@ -1,0 +1,53 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:bitmap:bitmap_count",
+  "total_cases": 11,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_bitmap_count",
+    "eligible_cases": 11,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/bitmap/bitmap_count.slt:17",
+    "spark/bitmap/bitmap_count.slt:22",
+    "spark/bitmap/bitmap_count.slt:27",
+    "spark/bitmap/bitmap_count.slt:32",
+    "spark/bitmap/bitmap_count.slt:39",
+    "spark/bitmap/bitmap_count.slt:44",
+    "spark/bitmap/bitmap_count.slt:49",
+    "spark/bitmap/bitmap_count.slt:55",
+    "spark/bitmap/bitmap_count.slt:61",
+    "spark/bitmap/bitmap_count.slt:67"
+  ],
+  "broad_cases": [
+    "spark/bitmap/bitmap_count.slt:17",
+    "spark/bitmap/bitmap_count.slt:22",
+    "spark/bitmap/bitmap_count.slt:27",
+    "spark/bitmap/bitmap_count.slt:32",
+    "spark/bitmap/bitmap_count.slt:39",
+    "spark/bitmap/bitmap_count.slt:44",
+    "spark/bitmap/bitmap_count.slt:49",
+    "spark/bitmap/bitmap_count.slt:55",
+    "spark/bitmap/bitmap_count.slt:61",
+    "spark/bitmap/bitmap_count.slt:67",
+    "spark/bitmap/bitmap_count.slt:73"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/bitmap/bitmap_count.slt",
+      "basic_cases": 11,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "This slice is setup-free and yields a few direct passes, but residual failures collapse into a canonical binary-literal conversion gap."
+  }
+}

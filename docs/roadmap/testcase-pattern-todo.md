@@ -332,3 +332,22 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - The only remaining failure collapses to a canonical typed-column parsing gap, not to more loop-side coverage work.
 - What would unblock it:
   - Extend canonical `bolt` Substrait type parsing for column-driven `expm1(...)` argument shapes, or normalize them in the rewrite layer before execution.
+
+### Pattern: `spark:bitmap:bitmap_count.binary_literal_type_shapes`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `8` cases in the Round `028` bitmap_count slice
+- Representative files:
+  - `spark/bitmap/bitmap_count.slt`
+- Representative cases:
+  - `SELECT bitmap_count(a) FROM (VALUES (X'0AB0'), (X'0AB0CD'), (NULL)) AS t(a);`
+  - `SELECT bitmap_count(arrow_cast(a, 'LargeBinary')) FROM (VALUES (X'0AB0'), (X'0AB0CD'), (NULL)) AS t(a);`
+  - `SELECT bitmap_count(arrow_cast(a, 'FixedSizeBinary(2)')) FROM (VALUES (X'1010'), (X'0AB0'), (X'FFFF'), (NULL)) AS t(a);`
+  - `SELECT bitmap_count(arrow_cast(a, 'Dictionary(Int64, Binary)')) FROM (VALUES (X'1010'), (X'0AB0'), (X'FFFF'), (NULL)) AS t(a);`
+- Stable failure category: `runtime_error`
+- Stable diagnostic or reason: `Substrait conversion not supported for type case '13'`
+- Why deferred:
+  - Round `028` already unlocks the direct scalar `bitmap_count` cases without widening the runner or rewrite contract.
+  - The residual failures collapse to one canonical binary-literal/type-shape family, not to more loop-side parsing work.
+- What would unblock it:
+  - Extend canonical `bolt` support for the affected binary literal/type shapes, or normalize them in the rewrite layer before execution.

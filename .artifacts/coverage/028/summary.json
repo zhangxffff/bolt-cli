@@ -1,0 +1,80 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/028/broad-report.json",
+    ".artifacts/coverage/028/sample-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/028/broad-report.json"
+    ],
+    "cases": 11,
+    "classified_failures": [
+      {
+        "count": 8,
+        "reason": "result_mismatch"
+      }
+    ],
+    "failed_cases": 8,
+    "passed_cases": 3,
+    "runnable_cases": 11,
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 8,
+        "reason": "result_mismatch"
+      }
+    ]
+  },
+  "broad_cases": 11,
+  "classified_failures": [
+    {
+      "count": 8,
+      "reason": "result_mismatch"
+    }
+  ],
+  "failed_cases": 8,
+  "new_supported_patterns": [
+    "spark:bitmap:bitmap_count"
+  ],
+  "new_todo_patterns": [
+    "spark:bitmap:bitmap_count.binary_literal_type_shapes"
+  ],
+  "passed_cases": 3,
+  "round_id": "028",
+  "runnable_cases": 11,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/028/sample-report.json"
+    ],
+    "cases": 10,
+    "classified_failures": [
+      {
+        "count": 7,
+        "reason": "result_mismatch"
+      }
+    ],
+    "failed_cases": 7,
+    "passed_cases": 3,
+    "runnable_cases": 10,
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 7,
+        "reason": "result_mismatch"
+      }
+    ]
+  },
+  "sample_cases": 10,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "query:basic",
+    "spark:bitmap:bitmap_count"
+  ],
+  "top_failure_reasons": [
+    {
+      "count": 8,
+      "reason": "result_mismatch"
+    }
+  ]
+}
