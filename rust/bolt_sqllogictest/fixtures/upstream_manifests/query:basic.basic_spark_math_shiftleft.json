@@ -1,0 +1,93 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:math:shiftleft",
+  "total_cases": 31,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_102",
+    "eligible_cases": 31,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/math/shiftleft.slt:28",
+    "spark/math/shiftleft.slt:33",
+    "spark/math/shiftleft.slt:38",
+    "spark/math/shiftleft.slt:44",
+    "spark/math/shiftleft.slt:49",
+    "spark/math/shiftleft.slt:54",
+    "spark/math/shiftleft.slt:60",
+    "spark/math/shiftleft.slt:65",
+    "spark/math/shiftleft.slt:70",
+    "spark/math/shiftleft.slt:76",
+    "spark/math/shiftleft.slt:81",
+    "spark/math/shiftleft.slt:86",
+    "spark/math/shiftleft.slt:92",
+    "spark/math/shiftleft.slt:97",
+    "spark/math/shiftleft.slt:103",
+    "spark/math/shiftleft.slt:108",
+    "spark/math/shiftleft.slt:114",
+    "spark/math/shiftleft.slt:123",
+    "spark/math/shiftleft.slt:128",
+    "spark/math/shiftleft.slt:133",
+    "spark/math/shiftleft.slt:138",
+    "spark/math/shiftleft.slt:143",
+    "spark/math/shiftleft.slt:149",
+    "spark/math/shiftleft.slt:170",
+    "spark/math/shiftleft.slt:185",
+    "spark/math/shiftleft.slt:200",
+    "spark/math/shiftleft.slt:211",
+    "spark/math/shiftleft.slt:222",
+    "spark/math/shiftleft.slt:233",
+    "spark/math/shiftleft.slt:238",
+    "spark/math/shiftleft.slt:243"
+  ],
+  "broad_cases": [
+    "spark/math/shiftleft.slt:28",
+    "spark/math/shiftleft.slt:33",
+    "spark/math/shiftleft.slt:38",
+    "spark/math/shiftleft.slt:44",
+    "spark/math/shiftleft.slt:49",
+    "spark/math/shiftleft.slt:54",
+    "spark/math/shiftleft.slt:60",
+    "spark/math/shiftleft.slt:65",
+    "spark/math/shiftleft.slt:70",
+    "spark/math/shiftleft.slt:76",
+    "spark/math/shiftleft.slt:81",
+    "spark/math/shiftleft.slt:86",
+    "spark/math/shiftleft.slt:92",
+    "spark/math/shiftleft.slt:97",
+    "spark/math/shiftleft.slt:103",
+    "spark/math/shiftleft.slt:108",
+    "spark/math/shiftleft.slt:114",
+    "spark/math/shiftleft.slt:123",
+    "spark/math/shiftleft.slt:128",
+    "spark/math/shiftleft.slt:133",
+    "spark/math/shiftleft.slt:138",
+    "spark/math/shiftleft.slt:143",
+    "spark/math/shiftleft.slt:149",
+    "spark/math/shiftleft.slt:170",
+    "spark/math/shiftleft.slt:185",
+    "spark/math/shiftleft.slt:200",
+    "spark/math/shiftleft.slt:211",
+    "spark/math/shiftleft.slt:222",
+    "spark/math/shiftleft.slt:233",
+    "spark/math/shiftleft.slt:238",
+    "spark/math/shiftleft.slt:243"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/math/shiftleft.slt",
+      "query_basic_cases": 31,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
