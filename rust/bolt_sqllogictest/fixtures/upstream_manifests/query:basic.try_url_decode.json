@@ -1,0 +1,50 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:url:try_url_decode",
+  "total_cases": 9,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_try_url_decode",
+    "eligible_cases": 9,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/url/try_url_decode.slt:18",
+    "spark/url/try_url_decode.slt:24",
+    "spark/url/try_url_decode.slt:30",
+    "spark/url/try_url_decode.slt:36",
+    "spark/url/try_url_decode.slt:42",
+    "spark/url/try_url_decode.slt:48",
+    "spark/url/try_url_decode.slt:54",
+    "spark/url/try_url_decode.slt:60",
+    "spark/url/try_url_decode.slt:66"
+  ],
+  "broad_cases": [
+    "spark/url/try_url_decode.slt:18",
+    "spark/url/try_url_decode.slt:24",
+    "spark/url/try_url_decode.slt:30",
+    "spark/url/try_url_decode.slt:36",
+    "spark/url/try_url_decode.slt:42",
+    "spark/url/try_url_decode.slt:48",
+    "spark/url/try_url_decode.slt:54",
+    "spark/url/try_url_decode.slt:60",
+    "spark/url/try_url_decode.slt:66"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/url/try_url_decode.slt",
+      "basic_cases": 9,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and currently pilots green end-to-end."
+  }
+}
