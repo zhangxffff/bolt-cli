@@ -1,0 +1,13 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/011/broad-report.json"
+  ],
+  "cases": 17,
+  "classified_failures": [],
+  "failed_cases": 0,
+  "passed_cases": 17,
+  "runnable_cases": 17,
+  "scope": "broad",
+  "skipped_cases": 0,
+  "top_failure_reasons": []
+}

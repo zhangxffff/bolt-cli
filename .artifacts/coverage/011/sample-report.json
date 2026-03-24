@@ -1,0 +1,303 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+  "summary": {
+    "total_cases": 10,
+    "passed_cases": 10,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 10,
+      "frontend_gap": 0,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:24",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 24,
+      "sql": "SELECT width_bucket(-0.9, 5.2, 0.5, 2)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:29",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 29,
+      "sql": "SELECT width_bucket(-2.1, 1.3, 3.4, 3)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:34",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 34,
+      "sql": "SELECT width_bucket(5.3, 0.2, 10.6, 5)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:39",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 39,
+      "sql": "SELECT width_bucket(8.1, 0.0, 5.7, 4)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:44",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 44,
+      "sql": "SELECT width_bucket(INTERVAL '0' DAY, INTERVAL '0' DAY, INTERVAL '10' DAY, 10)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:49",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 49,
+      "sql": "SELECT width_bucket(INTERVAL '0' YEAR, INTERVAL '0' YEAR, INTERVAL '10' YEAR, 10)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:54",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 54,
+      "sql": "SELECT width_bucket(INTERVAL '1' DAY, INTERVAL '0' DAY, INTERVAL '10' DAY, 10)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:59",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 59,
+      "sql": "SELECT width_bucket(INTERVAL '1' YEAR, INTERVAL '0' YEAR, INTERVAL '10' YEAR, 10)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:65",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 65,
+      "sql": "SELECT width_bucket(0.0, 10.0, 0.0, 5)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:70",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "line_number": 70,
+      "sql": "SELECT width_bucket(10.0, 0.0, 10.0, 5)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+      "summary": {
+        "total_cases": 10,
+        "passed_cases": 10,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 10,
+          "frontend_gap": 0,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:24",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 24,
+          "sql": "SELECT width_bucket(-0.9, 5.2, 0.5, 2)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:29",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 29,
+          "sql": "SELECT width_bucket(-2.1, 1.3, 3.4, 3)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:34",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 34,
+          "sql": "SELECT width_bucket(5.3, 0.2, 10.6, 5)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:39",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 39,
+          "sql": "SELECT width_bucket(8.1, 0.0, 5.7, 4)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:44",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 44,
+          "sql": "SELECT width_bucket(INTERVAL '0' DAY, INTERVAL '0' DAY, INTERVAL '10' DAY, 10)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:49",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 49,
+          "sql": "SELECT width_bucket(INTERVAL '0' YEAR, INTERVAL '0' YEAR, INTERVAL '10' YEAR, 10)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:54",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 54,
+          "sql": "SELECT width_bucket(INTERVAL '1' DAY, INTERVAL '0' DAY, INTERVAL '10' DAY, 10)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:59",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 59,
+          "sql": "SELECT width_bucket(INTERVAL '1' YEAR, INTERVAL '0' YEAR, INTERVAL '10' YEAR, 10)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:65",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 65,
+          "sql": "SELECT width_bucket(0.0, 10.0, 0.0, 5)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:70",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_011/query_basic_width_bucket_sample.slt",
+          "line_number": 70,
+          "sql": "SELECT width_bucket(10.0, 0.0, 10.0, 5)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        }
+      ]
+    }
+  ]
+}
