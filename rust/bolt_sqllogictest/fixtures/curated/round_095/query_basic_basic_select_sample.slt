@@ -1,0 +1,1159 @@
+query TI
+SELECT d1, row_number() OVER (partition by d1) as rn1 FROM window_null_string_table order by d1 asc;
+----
+one 1
+three 1
+NULL 1
+
+query TI
+SELECT d2, row_number() OVER (partition by d2) as rn1 FROM window_null_string_table ORDER BY d2 asc;
+----
+ONE 1
+THREE 1
+NULL 1
+
+query TI
+SELECT d2, row_number() OVER (partition by d2 order by d2 desc) as rn1 FROM window_null_string_table ORDER BY d2 desc
+----
+NULL 1
+THREE 1
+ONE 1
+
+query II
+SELECT c1, c2 FROM test WHERE c1 > 0 AND c1 < 3;
+----
+1 1
+1 10
+1 2
+1 3
+1 4
+1 5
+1 6
+1 7
+1 8
+1 9
+2 1
+2 10
+2 2
+2 3
+2 4
+2 5
+2 6
+2 7
+2 8
+2 9
+
+query IB
+SELECT c1, c3 FROM test WHERE c1 > 2 AND c3 = true;
+----
+3 true
+3 true
+3 true
+3 true
+3 true
+
+query ?
+SELECT some_struct['c0'] FROM nested_get_indexed_field_on_struct_table LIMIT 3;
+----
+[0, 1, 2, 3]
+[4, 5, 6, 7]
+[8, 9, 10, 11]
+
+query ?
+SELECT some_struct.c0 as l0 FROM nested_get_indexed_field_on_struct_table LIMIT 3;
+----
+[0, 1, 2, 3]
+[4, 5, 6, 7]
+[8, 9, 10, 11]
+
+query I
+SELECT some_struct['c0'][1] as i0 FROM nested_get_indexed_field_on_struct_table LIMIT 3;
+----
+0
+4
+8
+
+query T
+SELECT d1 FROM string_dictionary_table;
+----
+one
+NULL
+three
+
+query T
+SELECT d1 FROM string_dictionary_table WHERE d1 IS NOT NULL;
+----
+one
+three
+
+query T
+SELECT d1 FROM string_dictionary_table WHERE d1 = 'three';
+----
+three
+
+query T
+SELECT d1 FROM string_dictionary_table WHERE d1 = d2;
+----
+three
+
+query T
+SELECT d1 FROM string_dictionary_table WHERE d1 <= d2;
+----
+three
+
+query T
+SELECT d1 FROM string_dictionary_table WHERE d1 = d3;
+----
+three
+
+query T
+SELECT d1 FROM string_dictionary_table WHERE d1 = 'three';
+----
+three
+
+query T
+SELECT concat(d1, '-foo') FROM string_dictionary_table;
+----
+one-foo
+-foo
+three-foo
+
+query T
+SELECT concat(d1, d2) FROM string_dictionary_table;
+----
+oneblarg
+(empty)
+threethree
+
+query I
+SELECT COUNT(d1) FROM string_dictionary_table;
+----
+2
+
+query T
+SELECT MIN(d1) FROM string_dictionary_table;
+----
+one
+
+query T
+SELECT MAX(d1) FROM string_dictionary_table;
+----
+three
+
+query TI
+SELECT d1, COUNT(*) FROM string_dictionary_table group by d1 order by d1;
+----
+one 1
+three 1
+NULL 1
+
+query TI
+SELECT d1, row_number() OVER (partition by d1) as rn1 FROM string_dictionary_table order by d1;
+----
+one 1
+three 1
+NULL 1
+
+query I
+VALUES (1),('2')
+----
+1
+2
+
+query R
+VALUES (1),(2.0)
+----
+1
+2
+
+query II
+VALUES (1,2), (1,'2')
+----
+1 2
+1 2
+
+query IT
+VALUES (1,'a'),(NULL,'b'),(3,'c')
+----
+1 a
+NULL b
+3 c
+
+query IT
+VALUES (NULL,'a'),(NULL,'b'),(3,'c')
+----
+NULL a
+NULL b
+3 c
+
+query ?T
+VALUES (NULL,'a'),(NULL,'b'),(NULL,'c')
+----
+NULL a
+NULL b
+NULL c
+
+query IT
+VALUES (1,'a'),(2,NULL),(3,'c')
+----
+1 a
+2 NULL
+3 c
+
+query IT
+VALUES (1,NULL),(2,NULL),(3,'c')
+----
+1 NULL
+2 NULL
+3 c
+
+query IIIIIIIIIIIII?TR
+VALUES (1,2,3,4,5,6,7,8,9,10,11,12,13,NULL,'F',3.5)
+----
+1 2 3 4 5 6 7 8 9 10 11 12 13 NULL F 3.5
+
+query II
+VALUES (1, CASE WHEN RANDOM() > 0.5 THEN 1 ELSE 1 END),
+       (2, CASE WHEN RANDOM() > 0.5 THEN 2 ELSE 2 END);
+----
+1 1
+2 2
+
+query IT
+SELECT * FROM (VALUES (1,'a'),(2,NULL)) AS t(c1, c2)
+----
+1 a
+2 NULL
+
+query TT
+EXPLAIN VALUES (1, 'a', -1, 1.1),(NULL, 'b', -3, 0.5)
+----
+logical_plan Values: (Int64(1), Utf8("a"), Int64(-1), Float64(1.1)), (Int64(NULL), Utf8("b"), Int64(-3), Float64(0.5))
+physical_plan DataSourceExec: partitions=1, partition_sizes=[1]
+
+query TT
+EXPLAIN VALUES ('1'::float)
+----
+logical_plan Values: (Float32(1) AS Utf8("1"))
+physical_plan DataSourceExec: partitions=1, partition_sizes=[1]
+
+query TT
+EXPLAIN VALUES (('1'||'2')::int unsigned)
+----
+logical_plan Values: (UInt32(12) AS Utf8("1") || Utf8("2"))
+physical_plan DataSourceExec: partitions=1, partition_sizes=[1]
+
+query I
+VALUES (1)
+----
+1
+
+query I
+VALUES (-1)
+----
+-1
+
+query IIB
+VALUES (2+1,2-1,2>1)
+----
+3 1 true
+
+query T
+SELECT arrow_typeof(COALESCE(column1, column2)) FROM VALUES (null, 1.2);
+----
+Float64
+
+query TTT
+select arrow_typeof(column1), arrow_typeof(column2), arrow_typeof(column3) from (SELECT column1, column2, column3 FROM VALUES
+(null, 2, 'a'),
+(1.1, null, 'b'),
+(2, 5, null)) LIMIT 1;
+----
+Float64 Int64 Utf8
+
+query T
+select distinct '1' from foo;
+----
+1
+
+query T
+select '1' from foo order by column1;
+----
+1
+1
+1
+
+query BBBBBBBBBBBBBBBBB
+select
+    'nan'::double is distinct from 'nan'::double v1,
+    'nan'::double is not distinct from 'nan'::double v2,
+    'nan'::double is not distinct from null v3,
+    'nan'::double is distinct from null v4,
+    null is distinct from 'nan'::double v5,
+    null is not distinct from 'nan'::double v6,
+    'nan'::float is distinct from 'nan'::float v7,
+    'nan'::float is not distinct from 'nan'::float v8,
+    'nan'::float is not distinct from null v9,
+    'nan'::float is distinct from null v10,
+    null is distinct from 'nan'::float v11,
+    null is not distinct from 'nan'::float v12,
+    1::float is distinct from 2::float v13,
+    'nan'::float is distinct from 1::float v14,
+    'nan'::float is not distinct from 1::float v15,
+    1::float is not distinct from null v16,
+    1::float is distinct from null v17
+;
+----
+false true false true true false false true false true true false true true false false true
+
+query I
+SELECT "T".* from (SELECT 1 a) AS "T"
+----
+1
+
+query TT
+EXPLAIN SELECT * FROM ((SELECT column1 FROM foo) "T1" CROSS JOIN (SELECT column2 FROM foo) "T2") AS "F"
+----
+logical_plan
+01)SubqueryAlias: F
+02)--Cross Join:
+03)----SubqueryAlias: T1
+04)------TableScan: foo projection=[column1]
+05)----SubqueryAlias: T2
+06)------TableScan: foo projection=[column2]
+physical_plan
+01)CrossJoinExec
+02)--DataSourceExec: partitions=1, partition_sizes=[1]
+03)--DataSourceExec: partitions=1, partition_sizes=[1]
+
+query BBBB
+select (isnan('NaN'::double) AND 'NaN'::double > 0) a, (isnan('-NaN'::double) AND '-NaN'::double < 0) b, (isnan('NaN'::float) AND 'NaN'::float > 0) c, (isnan('-NaN'::float) AND '-NaN'::float < 0) d
+----
+true true true true
+
+query I
+select * from (select 1 a union all select 2) b order by a limit 1;
+----
+1
+
+query I
+select * from (values (1), (2), (3), (4)) limit 2::int OFFSET 1::tinyint
+----
+2
+3
+
+query I
+select * from (select 1 a union all select 2) b order by a limit 1+1;
+----
+1
+2
+
+query I
+select * from (values (1)) LIMIT 10*100;
+----
+1
+
+query I
+select * from (values (1)) LIMIT 100/10;
+----
+1
+
+query I
+select * from (values (1), (2), (3), (4)) LIMIT abs(-4) + 4 / -2; -- LIMIT 2
+----
+1
+2
+
+query I
+select * from (values (1), (2), (3), (4)) OFFSET abs(-4) + 4 / -2; -- OFFSET 2
+----
+3
+4
+
+query I
+select * from (values (1), (2), (3), (4))
+  -- LIMIT 2
+  LIMIT abs(-4) + -1 * 2
+  -- OFFSET 1
+  OFFSET case when 1 < 2 then 1 else 0 end;
+----
+2
+3
+
+query I
+select * from (select 1 a union all select 2) b order by a limit null;
+----
+1
+2
+
+query I
+select * from (select 1 a union all select 2) b order by a offset null;
+----
+1
+2
+
+query I
+select * from (select 1 a union all select 2) b order by a limit 0;
+----
+
+query I
+select CASE 10.5 WHEN 0 THEN 1 ELSE 2 END;
+----
+2
+
+query I
+select CASE
+  WHEN 10 = 5 THEN 1
+  WHEN 'true' THEN 2
+  ELSE 3
+END;
+----
+2
+
+query I
+select CASE
+  WHEN NULL THEN 1
+  ELSE 2
+END;
+----
+2
+
+query I
+select CASE
+  WHEN 10 > 5 THEN NULL
+  ELSE 2
+END;
+----
+NULL
+
+query I
+select CASE
+  WHEN 10 = 5 THEN 1
+  ELSE NULL
+END;
+----
+NULL
+
+query B
+select column1 like column2 from t;
+----
+true
+
+query B
+select column1 ilike column2 from t;
+----
+true
+
+query B
+select column1 not like column2 from t;
+----
+false
+
+query B
+select column1 not ilike column2 from t;
+----
+false
+
+query B
+select column1 is distinct from column2 from t;
+----
+true
+
+query B
+select column1 is not distinct from column2 from t;
+----
+false
+
+query B
+select column1 is distinct from column2 from binary_t;
+----
+true
+
+query B
+select column1 is not distinct from column2 from binary_t;
+----
+false
+
+query B
+select column1 is distinct from column2 from large_binary_t;
+----
+true
+
+query B
+select column1 is not distinct from column2 from large_binary_t;
+----
+false
+
+query R
+SELECT c1 FROM aggregate_simple order by c1
+----
+0.00001
+0.00002
+0.00002
+0.00003
+0.00003
+0.00003
+0.00004
+0.00004
+0.00004
+0.00004
+0.00005
+0.00005
+0.00005
+0.00005
+0.00005
+
+query R
+SELECT ALL c1 FROM aggregate_simple order by c1
+----
+0.00001
+0.00002
+0.00002
+0.00003
+0.00003
+0.00003
+0.00004
+0.00004
+0.00004
+0.00004
+0.00005
+0.00005
+0.00005
+0.00005
+0.00005
+
+query R
+SELECT DISTINCT c1 FROM aggregate_simple order by c1
+----
+0.00001
+0.00002
+0.00003
+0.00004
+0.00005
+
+query RR
+SELECT DISTINCT c1, c2 FROM aggregate_simple order by c1
+----
+0.00001 0.000000000001
+0.00002 0.000000000002
+0.00003 0.000000000003
+0.00004 0.000000000004
+0.00005 0.000000000005
+
+query B
+SELECT DISTINCT c3 FROM aggregate_simple order by c3
+----
+false
+true
+
+query BBBBBBBB
+select
+1 IS DISTINCT FROM CAST(NULL as INT) as a,
+1 IS DISTINCT FROM 1 as b,
+1 IS NOT DISTINCT FROM CAST(NULL as INT) as c,
+1 IS NOT DISTINCT FROM 1 as d,
+NULL IS DISTINCT FROM NULL as e,
+NULL IS NOT DISTINCT FROM NULL as f,
+NULL is DISTINCT FROM 1 as g,
+NULL is NOT DISTINCT FROM 1 as h
+----
+true false false true false true true false
+
+query BBBBBBBB
+select
+NULL IS DISTINCT FROM NULL as a,
+NULL IS NOT DISTINCT FROM NULL as b,
+NULL is DISTINCT FROM 1 as c,
+NULL is NOT DISTINCT FROM 1 as d,
+1 IS DISTINCT FROM CAST(NULL as INT) as e,
+1 IS DISTINCT FROM 1 as f,
+1 IS NOT DISTINCT FROM CAST(NULL as INT) as g,
+1 IS NOT DISTINCT FROM 1 as h
+----
+false true true false true false false true
+
+query BBBB
+select
+'x' IS DISTINCT FROM NULL as a,
+'x' IS DISTINCT FROM 'x' as b,
+'x' IS NOT DISTINCT FROM NULL as c,
+'x' IS NOT DISTINCT FROM 'x' as d
+----
+true false false true
+
+query B
+SELECT 1 NOT BETWEEN 3 AND 5
+----
+true
+
+query B
+SELECT abs(c1) BETWEEN 0 AND LoG(c1 * 100 ) FROM select_between_data ORDER BY c1
+----
+true
+true
+false
+false
+
+query TT
+EXPLAIN SELECT c1 BETWEEN 2 AND 3 FROM select_between_data
+----
+logical_plan
+01)Projection: select_between_data.c1 >= Int64(2) AND select_between_data.c1 <= Int64(3) AS select_between_data.c1 BETWEEN Int64(2) AND Int64(3)
+02)--TableScan: select_between_data projection=[c1]
+physical_plan
+01)ProjectionExec: expr=[c1@0 >= 2 AND c1@0 <= 3 as select_between_data.c1 BETWEEN Int64(2) AND Int64(3)]
+02)--DataSourceExec: partitions=1, partition_sizes=[1]
+
+query III
+WITH
+    v1 AS (SELECT * FROM t1),
+    v2 AS (SELECT v1.id AS id, v1a.id AS id_a, v1b.id AS id_b
+FROM v1, v1 v1a, v1 v1b
+WHERE v1a.id = v1.id - 1
+  AND v1b.id = v1.id + 1)
+SELECT * FROM v2
+----
+
+query I
+WITH t AS (SELECT 1) SELECT * FROM t
+----
+1
+
+query I
+WITH t AS (SELECT 1 AS id1), u AS (SELECT 1 AS id2, 5 as x)
+SELECT x
+FROM t
+JOIN u ON (id1 = id2)
+----
+5
+
+query I
+WITH t AS (SELECT 1 AS id1), u AS (SELECT * FROM t) SELECT * from u
+----
+1
+
+query TII
+SELECT o1, o2, c3
+FROM (
+    SELECT c1 AS o1, c2 + 1 AS o2, c3
+    FROM (
+        SELECT c1, c2, c3, c4
+        FROM aggregate_test_100
+        WHERE c1 = 'a' AND c2 >= 4
+        ORDER BY c2 ASC, c3 ASC
+    ) AS a
+) AS b
+----
+a 5 -38
+a 5 -54
+a 6 36
+a 6 -31
+a 5 65
+a 5 -101
+a 6 -101
+
+query TII
+SELECT o1, o2, c3
+FROM (
+    SELECT c1 AS o1, c2 + 1 AS o2, c3
+    FROM (
+        SELECT c1, c2, c3, c4
+        FROM aggregate_test_100
+        WHERE c1 = 'a' AND c2 >= 4
+        ORDER BY c2 ASC, c3 ASC
+    )
+)
+----
+a 5 -38
+a 5 -54
+a 6 36
+a 6 -31
+a 5 65
+a 5 -101
+a 6 -101
+
+query TIITII
+SELECT o1, o2, c3, p1, p2, p3
+FROM
+    (SELECT c1 AS o1, c2 + 1 AS o2, c3 FROM aggregate_test_100),
+    (SELECT c1 AS p1, c2 - 1 AS p2, c3 AS p3 FROM aggregate_test_100)
+LIMIT 5
+----
+c 3 1 c 1 1
+c 3 1 d 4 -40
+c 3 1 b 0 29
+c 3 1 a 0 -85
+c 3 1 b 4 -82
+
+query T
+select * from largeutf8_data where large_str = '1'
+----
+1
+
+query T
+select * from largeutf8_data where large_str != '1'
+----
+2
+3
+4
+5
+
+query I
+select "INT32" from case_sensitive_table;
+----
+1
+2
+3
+4
+5
+
+query TT
+EXPLAIN SELECT a FROM annotated_data_finite2
+        ORDER BY a
+        LIMIT 5
+----
+logical_plan
+01)Sort: annotated_data_finite2.a ASC NULLS LAST, fetch=5
+02)--TableScan: annotated_data_finite2 projection=[a]
+physical_plan DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/datafusion/core/tests/data/window_2.csv]]}, projection=[a], limit=5, output_ordering=[a@0 ASC NULLS LAST], file_type=csv, has_header=true
+
+query I
+SELECT a FROM annotated_data_finite2
+        ORDER BY a
+        LIMIT 5
+----
+0
+0
+0
+0
+0
+
+query II
+SELECT * EXCLUDE(b) FROM (
+  SELECT * EXCLUDE a
+    FROM table1
+    ORDER BY c
+    LIMIT 5
+  )
+----
+100 1000
+200 2000
+
+query II
+SELECT * EXCEPT(a, b)
+FROM table1
+ORDER BY c
+LIMIT 5
+----
+100 1000
+200 2000
+
+query II
+SELECT * EXCLUDE(a, b)
+FROM table1
+ORDER BY c
+LIMIT 5
+----
+100 1000
+200 2000
+
+query II
+SELECT table1.* EXCLUDE(a, b)
+FROM table1
+ORDER BY c
+LIMIT 5
+----
+100 1000
+200 2000
+
+query IIIII
+SELECT a as a1, b as b1, * EXCEPT(a)
+FROM table1
+----
+1 10 10 100 1000
+2 20 20 200 2000
+
+query II
+SELECT * EXCLUDE(b, a)
+FROM table1
+ORDER BY c
+LIMIT 5
+----
+100 1000
+200 2000
+
+query TT
+EXPLAIN select a as a FROM table1 order by a
+----
+logical_plan
+01)Sort: table1.a ASC NULLS LAST
+02)--TableScan: table1 projection=[a]
+physical_plan
+01)SortExec: expr=[a@0 ASC NULLS LAST], preserve_partitioning=[false]
+02)--DataSourceExec: partitions=1, partition_sizes=[1]
+
+query TT
+EXPLAIN SELECT a, a+b
+FROM annotated_data_finite2
+ORDER BY a ASC;
+----
+logical_plan
+01)Sort: annotated_data_finite2.a ASC NULLS LAST
+02)--Projection: annotated_data_finite2.a, annotated_data_finite2.a + annotated_data_finite2.b
+03)----TableScan: annotated_data_finite2 projection=[a, b]
+physical_plan
+01)SortPreservingMergeExec: [a@0 ASC NULLS LAST]
+02)--ProjectionExec: expr=[a@0 as a, a@0 + b@1 as annotated_data_finite2.a + annotated_data_finite2.b]
+03)----RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1, maintains_sort_order=true
+04)------DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/datafusion/core/tests/data/window_2.csv]]}, projection=[a, b], output_ordering=[a@0 ASC NULLS LAST, b@1 ASC NULLS LAST], file_type=csv, has_header=true
+
+query TT
+EXPLAIN SELECT a, b, 2
+FROM annotated_data_finite2
+ORDER BY a ASC;
+----
+logical_plan
+01)Sort: annotated_data_finite2.a ASC NULLS LAST
+02)--Projection: annotated_data_finite2.a, annotated_data_finite2.b, Int64(2)
+03)----TableScan: annotated_data_finite2 projection=[a, b]
+physical_plan DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/datafusion/core/tests/data/window_2.csv]]}, projection=[a, b, 2 as Int64(2)], output_ordering=[a@0 ASC NULLS LAST, b@1 ASC NULLS LAST], file_type=csv, has_header=true
+
+query TT
+EXPLAIN SELECT *
+FROM annotated_data_finite2
+WHERE a=0
+ORDER BY b, c;
+----
+logical_plan
+01)Sort: annotated_data_finite2.b ASC NULLS LAST, annotated_data_finite2.c ASC NULLS LAST
+02)--Filter: annotated_data_finite2.a = Int32(0)
+03)----TableScan: annotated_data_finite2 projection=[a0, a, b, c, d], partial_filters=[annotated_data_finite2.a = Int32(0)]
+physical_plan
+01)SortPreservingMergeExec: [b@2 ASC NULLS LAST, c@3 ASC NULLS LAST]
+02)--FilterExec: a@1 = 0
+03)----RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1, maintains_sort_order=true
+04)------DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/datafusion/core/tests/data/window_2.csv]]}, projection=[a0, a, b, c, d], output_ordering=[a@1 ASC NULLS LAST, b@2 ASC NULLS LAST, c@3 ASC NULLS LAST], file_type=csv, has_header=true
+
+query TT
+EXPLAIN SELECT *
+FROM annotated_data_finite2
+WHERE a=0 and b=0
+ORDER BY c;
+----
+logical_plan
+01)Sort: annotated_data_finite2.c ASC NULLS LAST
+02)--Filter: annotated_data_finite2.a = Int32(0) AND annotated_data_finite2.b = Int32(0)
+03)----TableScan: annotated_data_finite2 projection=[a0, a, b, c, d], partial_filters=[annotated_data_finite2.a = Int32(0), annotated_data_finite2.b = Int32(0)]
+physical_plan
+01)SortPreservingMergeExec: [c@3 ASC NULLS LAST]
+02)--FilterExec: a@1 = 0 AND b@2 = 0
+03)----RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1, maintains_sort_order=true
+04)------DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/datafusion/core/tests/data/window_2.csv]]}, projection=[a0, a, b, c, d], output_ordering=[a@1 ASC NULLS LAST, b@2 ASC NULLS LAST, c@3 ASC NULLS LAST], file_type=csv, has_header=true
+
+query TT
+EXPLAIN SELECT *
+FROM annotated_data_finite2
+WHERE a=0 and b=0
+ORDER BY b, c;
+----
+logical_plan
+01)Sort: annotated_data_finite2.b ASC NULLS LAST, annotated_data_finite2.c ASC NULLS LAST
+02)--Filter: annotated_data_finite2.a = Int32(0) AND annotated_data_finite2.b = Int32(0)
+03)----TableScan: annotated_data_finite2 projection=[a0, a, b, c, d], partial_filters=[annotated_data_finite2.a = Int32(0), annotated_data_finite2.b = Int32(0)]
+physical_plan
+01)SortPreservingMergeExec: [b@2 ASC NULLS LAST, c@3 ASC NULLS LAST]
+02)--FilterExec: a@1 = 0 AND b@2 = 0
+03)----RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1, maintains_sort_order=true
+04)------DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/datafusion/core/tests/data/window_2.csv]]}, projection=[a0, a, b, c, d], output_ordering=[a@1 ASC NULLS LAST, b@2 ASC NULLS LAST, c@3 ASC NULLS LAST], file_type=csv, has_header=true
+
+query TT
+EXPLAIN SELECT *
+FROM annotated_data_finite2
+WHERE a=0 and b=0
+ORDER BY a, b, c;
+----
+logical_plan
+01)Sort: annotated_data_finite2.a ASC NULLS LAST, annotated_data_finite2.b ASC NULLS LAST, annotated_data_finite2.c ASC NULLS LAST
+02)--Filter: annotated_data_finite2.a = Int32(0) AND annotated_data_finite2.b = Int32(0)
+03)----TableScan: annotated_data_finite2 projection=[a0, a, b, c, d], partial_filters=[annotated_data_finite2.a = Int32(0), annotated_data_finite2.b = Int32(0)]
+physical_plan
+01)SortPreservingMergeExec: [a@1 ASC NULLS LAST, b@2 ASC NULLS LAST, c@3 ASC NULLS LAST]
+02)--FilterExec: a@1 = 0 AND b@2 = 0
+03)----RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1, maintains_sort_order=true
+04)------DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/datafusion/core/tests/data/window_2.csv]]}, projection=[a0, a, b, c, d], output_ordering=[a@1 ASC NULLS LAST, b@2 ASC NULLS LAST, c@3 ASC NULLS LAST], file_type=csv, has_header=true
+
+query TT
+EXPLAIN SELECT *
+FROM annotated_data_finite2
+WHERE a=0 or b=0
+ORDER BY c;
+----
+logical_plan
+01)Sort: annotated_data_finite2.c ASC NULLS LAST
+02)--Filter: annotated_data_finite2.a = Int32(0) OR annotated_data_finite2.b = Int32(0)
+03)----TableScan: annotated_data_finite2 projection=[a0, a, b, c, d], partial_filters=[annotated_data_finite2.a = Int32(0) OR annotated_data_finite2.b = Int32(0)]
+physical_plan
+01)SortPreservingMergeExec: [c@3 ASC NULLS LAST]
+02)--SortExec: expr=[c@3 ASC NULLS LAST], preserve_partitioning=[true]
+03)----FilterExec: a@1 = 0 OR b@2 = 0
+04)------RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1, maintains_sort_order=true
+05)--------DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/datafusion/core/tests/data/window_2.csv]]}, projection=[a0, a, b, c, d], output_ordering=[a@1 ASC NULLS LAST, b@2 ASC NULLS LAST, c@3 ASC NULLS LAST], file_type=csv, has_header=true
+
+query TT
+EXPLAIN SELECT c2, COUNT(*)
+FROM (SELECT c2
+FROM aggregate_test_100
+ORDER BY c1, c2
+LIMIT 4)
+GROUP BY c2;
+----
+logical_plan
+01)Projection: aggregate_test_100.c2, count(Int64(1)) AS count(*)
+02)--Aggregate: groupBy=[[aggregate_test_100.c2]], aggr=[[count(Int64(1))]]
+03)----Projection: aggregate_test_100.c2
+04)------Sort: aggregate_test_100.c1 ASC NULLS LAST, aggregate_test_100.c2 ASC NULLS LAST, fetch=4
+05)--------Projection: aggregate_test_100.c2, aggregate_test_100.c1
+06)----------TableScan: aggregate_test_100 projection=[c1, c2]
+physical_plan
+01)ProjectionExec: expr=[c2@0 as c2, count(Int64(1))@1 as count(*)]
+02)--AggregateExec: mode=FinalPartitioned, gby=[c2@0 as c2], aggr=[count(Int64(1))]
+03)----RepartitionExec: partitioning=Hash([c2@0], 2), input_partitions=2
+04)------AggregateExec: mode=Partial, gby=[c2@0 as c2], aggr=[count(Int64(1))]
+05)--------RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1
+06)----------ProjectionExec: expr=[c2@0 as c2]
+07)------------SortExec: TopK(fetch=4), expr=[c1@1 ASC NULLS LAST, c2@0 ASC NULLS LAST], preserve_partitioning=[false]
+08)--------------DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/testing/data/csv/aggregate_test_100.csv]]}, projection=[c2, c1], file_type=csv, has_header=true
+
+query TT
+EXPLAIN SELECT *
+FROM annotated_data_finite2
+WHERE CAST(ROUND(b) as INT) = a
+ORDER BY CAST(ROUND(b) as INT);
+----
+logical_plan
+01)Sort: CAST(round(CAST(annotated_data_finite2.b AS Float64)) AS Int32) ASC NULLS LAST
+02)--Filter: CAST(round(CAST(annotated_data_finite2.b AS Float64)) AS Int32) = annotated_data_finite2.a
+03)----TableScan: annotated_data_finite2 projection=[a0, a, b, c, d], partial_filters=[CAST(round(CAST(annotated_data_finite2.b AS Float64)) AS Int32) = annotated_data_finite2.a]
+physical_plan
+01)SortPreservingMergeExec: [CAST(round(CAST(b@2 AS Float64)) AS Int32) ASC NULLS LAST]
+02)--FilterExec: CAST(round(CAST(b@2 AS Float64)) AS Int32) = a@1
+03)----RepartitionExec: partitioning=RoundRobinBatch(2), input_partitions=1, maintains_sort_order=true
+04)------DataSourceExec: file_groups={1 group: [[WORKSPACE_ROOT/datafusion/core/tests/data/window_2.csv]]}, projection=[a0, a, b, c, d], output_ordering=[a@1 ASC NULLS LAST, b@2 ASC NULLS LAST, c@3 ASC NULLS LAST], file_type=csv, has_header=true
+
+query II
+select z+1, y from (select x+1 as z, y from t) where y > 1;
+----
+3 2
+3 3
+
+query TT
+EXPLAIN SELECT x/2, x/2+1 FROM t;
+----
+logical_plan
+01)Projection: __common_expr_1 AS t.x / Int64(2), __common_expr_1 AS t.x / Int64(2) + Int64(1)
+02)--Projection: t.x / Int64(2) AS __common_expr_1
+03)----TableScan: t projection=[x]
+physical_plan
+01)ProjectionExec: expr=[__common_expr_1@0 as t.x / Int64(2), __common_expr_1@0 + 1 as t.x / Int64(2) + Int64(1)]
+02)--ProjectionExec: expr=[x@0 / 2 as __common_expr_1]
+03)----DataSourceExec: partitions=1, partition_sizes=[1]
+
+query II
+SELECT x/2, x/2+1 FROM t;
+----
+0 1
+0 1
+
+query TT
+EXPLAIN SELECT abs(x), abs(x) + abs(y) FROM t;
+----
+logical_plan
+01)Projection: __common_expr_1 AS abs(t.x), __common_expr_1 AS abs(t.x) + abs(t.y)
+02)--Projection: abs(t.x) AS __common_expr_1, t.y
+03)----TableScan: t projection=[x, y]
+physical_plan
+01)ProjectionExec: expr=[__common_expr_1@0 as abs(t.x), __common_expr_1@0 + abs(y@1) as abs(t.x) + abs(t.y)]
+02)--ProjectionExec: expr=[abs(x@0) as __common_expr_1, y@1 as y]
+03)----DataSourceExec: partitions=1, partition_sizes=[1]
+
+query II
+SELECT abs(x), abs(x) + abs(y) FROM t;
+----
+1 3
+1 4
+
+query II
+SELECT
+CASE WHEN B.x > 0 THEN A.x / B.x ELSE 0 END AS value1,
+CASE WHEN B.x > 0 AND B.y > 0 THEN A.x / B.x ELSE 0 END AS value3
+FROM t AS A, (SELECT * FROM t WHERE x = 0) AS B;
+----
+0 0
+0 0
+0 0
+0 0
+0 0
+
+query TT
+explain select coalesce(1, y/x), coalesce(2, y/x) from t;
+----
+logical_plan
+01)Projection: Int64(1) AS coalesce(Int64(1),t.y / t.x), Int64(2) AS coalesce(Int64(2),t.y / t.x)
+02)--TableScan: t projection=[]
+physical_plan
+01)ProjectionExec: expr=[1 as coalesce(Int64(1),t.y / t.x), 2 as coalesce(Int64(2),t.y / t.x)]
+02)--DataSourceExec: partitions=1, partition_sizes=[1]
+
+query TT
+EXPLAIN SELECT y > 0 and 1 / y < 1, x > 0 and y > 0 and 1 / y < 1 / x from t;
+----
+logical_plan
+01)Projection: __common_expr_1 AND Int64(1) / CAST(t.y AS Int64) < Int64(1) AS t.y > Int64(0) AND Int64(1) / t.y < Int64(1), t.x > Int32(0) AND __common_expr_1 AND Int64(1) / CAST(t.y AS Int64) < Int64(1) / CAST(t.x AS Int64) AS t.x > Int64(0) AND t.y > Int64(0) AND Int64(1) / t.y < Int64(1) / t.x
+02)--Projection: t.y > Int32(0) AS __common_expr_1, t.x, t.y
+03)----TableScan: t projection=[x, y]
+physical_plan
+01)ProjectionExec: expr=[__common_expr_1@0 AND 1 / CAST(y@2 AS Int64) < 1 as t.y > Int64(0) AND Int64(1) / t.y < Int64(1), x@1 > 0 AND __common_expr_1@0 AND 1 / CAST(y@2 AS Int64) < 1 / CAST(x@1 AS Int64) as t.x > Int64(0) AND t.y > Int64(0) AND Int64(1) / t.y < Int64(1) / t.x]
+02)--ProjectionExec: expr=[y@1 > 0 as __common_expr_1, x@0 as x, y@1 as y]
+03)----DataSourceExec: partitions=1, partition_sizes=[1]
+
+query TT
+EXPLAIN SELECT y = 0 or 1 / y < 1, x = 0 or y = 0 or 1 / y < 1 / x from t;
+----
+logical_plan
+01)Projection: __common_expr_1 OR Int64(1) / CAST(t.y AS Int64) < Int64(1) AS t.y = Int64(0) OR Int64(1) / t.y < Int64(1), t.x = Int32(0) OR __common_expr_1 OR Int64(1) / CAST(t.y AS Int64) < Int64(1) / CAST(t.x AS Int64) AS t.x = Int64(0) OR t.y = Int64(0) OR Int64(1) / t.y < Int64(1) / t.x
+02)--Projection: t.y = Int32(0) AS __common_expr_1, t.x, t.y
+03)----TableScan: t projection=[x, y]
+physical_plan
+01)ProjectionExec: expr=[__common_expr_1@0 OR 1 / CAST(y@2 AS Int64) < 1 as t.y = Int64(0) OR Int64(1) / t.y < Int64(1), x@1 = 0 OR __common_expr_1@0 OR 1 / CAST(y@2 AS Int64) < 1 / CAST(x@1 AS Int64) as t.x = Int64(0) OR t.y = Int64(0) OR Int64(1) / t.y < Int64(1) / t.x]
+02)--ProjectionExec: expr=[y@1 = 0 as __common_expr_1, x@0 as x, y@1 as y]
+03)----DataSourceExec: partitions=1, partition_sizes=[1]
+
+query II
+select coalesce(1, y/x), coalesce(2, y/x) from t;
+----
+1 2
+1 2
+1 2
+1 2
+1 2
+
+query I
+SELECT column1[1] AS i0
+FROM indexed_field LIMIT 3;
+----
+0
+4
+7
+
+query ?
+SELECT column1[1] AS i0
+FROM nested_indexed_field LIMIT 3;
+----
+[0, 1]
+[5, 6]
+[11, 12]
+
+query I
+SELECT column1[1][1] AS i0
+FROM nested_indexed_field LIMIT 3;
+----
+0
+5
+11
+
+query I
+SELECT CASE 1 WHEN 2 THEN 4 / 0 END;
+----
+NULL
+
+query I
+SELECT i + i FROM test WHERE i > 2;
+----
+6
+
+query I
+select * from v;
+----
+1
+
+query I
+select count(1) from v;
+----
+1
+
+query I
+select a + b from (select 1 as a, 2 as b, 1 as "a + b");
+----
+3
+
+query I
+select "a + Int64(1)" + 10 from (select a+1 from (select 1 as a));
+----
+12
+
+query I
+select a from t;
+----
+
+query I
+SELECT "test.a" FROM (SELECT a AS "test.a" FROM test)
+----
+1
+
+query II
+select *, count(*) over() as ta from t;
+----
+1 4
+2 4
+3 4
+1 4
+
+query T
+select t_with_user.user from t_with_user;
+----
+test
+NULL
+foo
+
+query IT
+select * from t_with_user where t_with_user.user = 'foo';
+----
+3 foo
+
+query T
+select user from t_with_user;
+----
+test
+NULL
+foo
+
+query IT
+select * from t_with_user where user = 'foo';
+----
+3 foo
+
+query B
+select t_with_current_time.current_time is not null from t_with_current_time;
+----
+true
+false
+true
+
+query B
+select current_time is not null from t_with_current_time;
+----
+true
+true
+true
+
+query B
+select "current_time" is not null from t_with_current_time;
+----
+true
+false
+true
+
+query I
+SELECT COUNT(*) FROM t0 AS tt0 WHERE (4==(3/0));
+----
+0
