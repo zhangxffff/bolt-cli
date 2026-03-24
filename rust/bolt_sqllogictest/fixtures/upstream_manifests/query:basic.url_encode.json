@@ -1,0 +1,38 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:url:url_encode",
+  "total_cases": 3,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_url_encode",
+    "eligible_cases": 3,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/url/url_encode.slt:18",
+    "spark/url/url_encode.slt:24",
+    "spark/url/url_encode.slt:30"
+  ],
+  "broad_cases": [
+    "spark/url/url_encode.slt:18",
+    "spark/url/url_encode.slt:24",
+    "spark/url/url_encode.slt:30"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/url/url_encode.slt",
+      "basic_cases": 3,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This fixture is single-file and setup-free, and all cases are deterministic literal encodings."
+  }
+}
