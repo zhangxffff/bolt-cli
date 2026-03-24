@@ -1,0 +1,69 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:expr",
+  "total_cases": 19,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_56",
+    "eligible_cases": 19,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "expr.slt:621",
+    "expr.slt:1689",
+    "expr.slt:1692",
+    "expr.slt:1695",
+    "expr.slt:1698",
+    "expr.slt:1701",
+    "expr.slt:1943",
+    "expr.slt:1947",
+    "expr.slt:1951",
+    "expr.slt:1955",
+    "expr.slt:1959",
+    "expr.slt:1963",
+    "expr.slt:1967",
+    "expr.slt:1971",
+    "expr.slt:1975",
+    "expr.slt:1979",
+    "expr.slt:1983",
+    "expr.slt:1987",
+    "expr.slt:2286"
+  ],
+  "broad_cases": [
+    "expr.slt:621",
+    "expr.slt:1689",
+    "expr.slt:1692",
+    "expr.slt:1695",
+    "expr.slt:1698",
+    "expr.slt:1701",
+    "expr.slt:1943",
+    "expr.slt:1947",
+    "expr.slt:1951",
+    "expr.slt:1955",
+    "expr.slt:1959",
+    "expr.slt:1963",
+    "expr.slt:1967",
+    "expr.slt:1971",
+    "expr.slt:1975",
+    "expr.slt:1979",
+    "expr.slt:1983",
+    "expr.slt:1987",
+    "expr.slt:2286"
+  ],
+  "representative_files": [
+    {
+      "file": "expr.slt",
+      "query_error_cases": 19,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
