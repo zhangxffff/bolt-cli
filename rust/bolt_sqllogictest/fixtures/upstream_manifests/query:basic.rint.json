@@ -1,0 +1,60 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:math:rint",
+  "total_cases": 18,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_rint",
+    "eligible_cases": 18,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/math/rint.slt:22",
+    "spark/math/rint.slt:27",
+    "spark/math/rint.slt:32",
+    "spark/math/rint.slt:37",
+    "spark/math/rint.slt:42",
+    "spark/math/rint.slt:47",
+    "spark/math/rint.slt:52",
+    "spark/math/rint.slt:57",
+    "spark/math/rint.slt:62",
+    "spark/math/rint.slt:67"
+  ],
+  "broad_cases": [
+    "spark/math/rint.slt:22",
+    "spark/math/rint.slt:27",
+    "spark/math/rint.slt:32",
+    "spark/math/rint.slt:37",
+    "spark/math/rint.slt:42",
+    "spark/math/rint.slt:47",
+    "spark/math/rint.slt:52",
+    "spark/math/rint.slt:57",
+    "spark/math/rint.slt:62",
+    "spark/math/rint.slt:67",
+    "spark/math/rint.slt:72",
+    "spark/math/rint.slt:77",
+    "spark/math/rint.slt:82",
+    "spark/math/rint.slt:87",
+    "spark/math/rint.slt:92",
+    "spark/math/rint.slt:97",
+    "spark/math/rint.slt:102",
+    "spark/math/rint.slt:108"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/math/rint.slt",
+      "basic_cases": 18,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and fully unlocked by helper-side Spark UDF registration via register_all."
+  }
+}

@@ -3,7 +3,6 @@ use std::path::Path;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use datafusion::prelude::{ParquetReadOptions, SessionContext};
-use datafusion_spark::function::bitwise as spark_bitwise;
 use datafusion_substrait::logical_plan::producer::to_substrait_plan;
 use prost::Message;
 use serde::{Deserialize, Serialize};
@@ -78,10 +77,9 @@ async fn register_tables(ctx: &SessionContext, request: &HelperRequest) -> Resul
 }
 
 fn make_session_context() -> Result<SessionContext, String> {
-    let ctx = SessionContext::new();
-    for udf in spark_bitwise::functions() {
-        ctx.register_udf(udf.as_ref().clone());
-    }
+    let mut ctx = SessionContext::new();
+    datafusion_spark::register_all(&mut ctx)
+        .map_err(|error| format!("failed to register spark functions: {error}"))?;
     Ok(ctx)
 }
 
@@ -274,4 +272,49 @@ mod tests {
             .expect("logical_plan should be a string")
             .contains("shiftright"));
     }
+
+    #[tokio::test]
+    async fn plans_spark_sha2_queries() {
+        let response = handle_request_json(
+            r#"{
+                "version": 1,
+                "sql": "SELECT sha2('Spark', 256::INT)",
+                "dump_substrait": false,
+                "tables": []
+            }"#,
+        )
+        .await
+        .expect("sha2 should be available in the helper planner");
+
+        let json: Value =
+            serde_json::from_str(&response).expect("response should be valid json");
+        assert_eq!("ok", json["status"]);
+        assert!(json["logical_plan"]
+            .as_str()
+            .expect("logical_plan should be a string")
+            .contains("sha2"));
+    }
+
+    #[tokio::test]
+    async fn plans_spark_rint_queries() {
+        let response = handle_request_json(
+            r#"{
+                "version": 1,
+                "sql": "SELECT rint(12.3456)",
+                "dump_substrait": false,
+                "tables": []
+            }"#,
+        )
+        .await
+        .expect("rint should be available in the helper planner");
+
+        let json: Value =
+            serde_json::from_str(&response).expect("response should be valid json");
+        assert_eq!("ok", json["status"]);
+        assert!(json["logical_plan"]
+            .as_str()
+            .expect("logical_plan should be a string")
+            .contains("rint"));
+    }
+
 }

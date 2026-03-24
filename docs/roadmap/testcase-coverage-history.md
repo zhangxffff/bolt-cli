@@ -223,6 +223,27 @@ Use this template for every new round:
   - `.artifacts/coverage/009/sample-report.json`
   - `.artifacts/coverage/009/broad-report.json`
 
+### Round `010`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `spark:math:rint`
+- Corpus scope: upstream-derived rint slice from [query:basic.rint.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.rint.json)
+- Sample cases: `10`
+- Broad cases: `18`
+- Runnable cases: `18`
+- Passed cases: `18`
+- New passes this round: `18`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `spark:math:rint` within `query:basic`
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage round 010 support query:basic (+18 pass, +18 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/010/summary.json`
+  - `.artifacts/coverage/010/sample-report.json`
+  - `.artifacts/coverage/010/broad-report.json`
+
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.
