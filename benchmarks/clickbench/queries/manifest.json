@@ -6,25 +6,38 @@
     "license": "Apache-2.0",
     "note": "Repo-local seed snapshot for bolt-cli Stage 03; copied from the DataFusion ClickBench corpus that tracks ClickBench queries."
   },
+  "dataset_format": "parquet",
+  "dataset_path_hint": "~/Workspace/ClickBench/spark-gluten/hits.parquet",
   "queries": [
     {
       "id": 0,
       "name": "count_all_hits",
       "sql_file": "q0.sql",
-      "provenance": "Copied from apache/datafusion benchmarks/queries/clickbench/queries/q0.sql"
+      "provenance": "Copied from apache/datafusion benchmarks/queries/clickbench/queries/q0.sql",
+      "requires_hits_view": true,
+      "dataset_alias": "hits_raw",
+      "expected_bucket": "compatibility_gap",
+      "notes": "Aggregate query. Expected to stay behind the Stage 02 aggregate validator gate."
     },
     {
-      "id": 1,
-      "name": "count_filtered_hits",
-      "sql_file": "q1.sql",
-      "provenance": "Copied from apache/datafusion benchmarks/queries/clickbench/queries/q1.sql"
+      "id": 19,
+      "name": "point_lookup_user",
+      "sql_file": "q19.sql",
+      "provenance": "Copied from apache/datafusion benchmarks/queries/clickbench/queries/q19.sql",
+      "requires_hits_view": true,
+      "dataset_alias": "hits_raw",
+      "expected_bucket": "runtime_gap",
+      "notes": "Point lookup query. Current Bolt converter still rejects the DataFusion-generated equality filter path for this workload."
     },
     {
       "id": 2,
       "name": "aggregate_hits",
       "sql_file": "q2.sql",
-      "provenance": "Copied from apache/datafusion benchmarks/queries/clickbench/queries/q2.sql"
+      "provenance": "Copied from apache/datafusion benchmarks/queries/clickbench/queries/q2.sql",
+      "requires_hits_view": true,
+      "dataset_alias": "hits_raw",
+      "expected_bucket": "compatibility_gap",
+      "notes": "Aggregate query. Expected to stay behind the Stage 02 aggregate validator gate."
     }
   ]
 }
-
