@@ -1,0 +1,13 @@
+{
+  "scope": "broad",
+  "cases": 8,
+  "runnable_cases": 8,
+  "passed_cases": 8,
+  "failed_cases": 0,
+  "skipped_cases": 0,
+  "classified_failures": [],
+  "top_failure_reasons": [],
+  "artifacts": [
+    ".artifacts/coverage/017/broad-report.json"
+  ]
+}
