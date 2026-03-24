@@ -1,0 +1,211 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+  "summary": {
+    "total_cases": 6,
+    "passed_cases": 0,
+    "failed_cases": 6,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 6,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 0,
+      "compatibility_gap": 6,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:18",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+      "line_number": 18,
+      "sql": "SELECT avg(a) FROM (VALUES (10::INT), (20::INT), (30::INT), (40::INT), (50::INT)) AS t(a);",
+      "expected_category": "pass",
+      "actual_category": "compatibility_gap",
+      "matched": false,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+      "exit_code": 1,
+      "failure_reason": "result_mismatch"
+    },
+    {
+      "case_id": "query:23",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+      "line_number": 23,
+      "sql": "SELECT avg(a) FROM (VALUES (40::INT), (23::INT), (17::INT), (40::INT), (NULL)) AS t(a);",
+      "expected_category": "pass",
+      "actual_category": "compatibility_gap",
+      "matched": false,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+      "exit_code": 1,
+      "failure_reason": "result_mismatch"
+    },
+    {
+      "case_id": "query:28",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+      "line_number": 28,
+      "sql": "SELECT avg(a) FROM (VALUES (0::INT), (0::INT)) AS t(a);",
+      "expected_category": "pass",
+      "actual_category": "compatibility_gap",
+      "matched": false,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+      "exit_code": 1,
+      "failure_reason": "result_mismatch"
+    },
+    {
+      "case_id": "query:33",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+      "line_number": 33,
+      "sql": "SELECT a % 2 AS g, avg(a)\nFROM (VALUES (40), (23), (17), (40), (30)) AS t(a)\nGROUP BY g\nORDER BY g;",
+      "expected_category": "pass",
+      "actual_category": "compatibility_gap",
+      "matched": false,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+      "exit_code": 1,
+      "failure_reason": "result_mismatch"
+    },
+    {
+      "case_id": "query:42",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+      "line_number": 42,
+      "sql": "SELECT a % 2 AS g, avg(a)\nFROM (VALUES (10::INT), (20::INT), (30::INT), (40::INT), (50::INT)) AS t(a)\nGROUP BY g\nORDER BY g;",
+      "expected_category": "pass",
+      "actual_category": "compatibility_gap",
+      "matched": false,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+      "exit_code": 1,
+      "failure_reason": "result_mismatch"
+    },
+    {
+      "case_id": "query:50",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+      "line_number": 50,
+      "sql": "SELECT a, avg(a)\nFROM (VALUES (0::INT), (0::INT)) AS t(a)\nGROUP BY a\nORDER BY a;",
+      "expected_category": "pass",
+      "actual_category": "compatibility_gap",
+      "matched": false,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+      "exit_code": 1,
+      "failure_reason": "result_mismatch"
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+      "summary": {
+        "total_cases": 6,
+        "passed_cases": 0,
+        "failed_cases": 6,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 6,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 0,
+          "compatibility_gap": 6,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:18",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+          "line_number": 18,
+          "sql": "SELECT avg(a) FROM (VALUES (10::INT), (20::INT), (30::INT), (40::INT), (50::INT)) AS t(a);",
+          "expected_category": "pass",
+          "actual_category": "compatibility_gap",
+          "matched": false,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+          "exit_code": 1,
+          "failure_reason": "result_mismatch"
+        },
+        {
+          "case_id": "query:23",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+          "line_number": 23,
+          "sql": "SELECT avg(a) FROM (VALUES (40::INT), (23::INT), (17::INT), (40::INT), (NULL)) AS t(a);",
+          "expected_category": "pass",
+          "actual_category": "compatibility_gap",
+          "matched": false,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+          "exit_code": 1,
+          "failure_reason": "result_mismatch"
+        },
+        {
+          "case_id": "query:28",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+          "line_number": 28,
+          "sql": "SELECT avg(a) FROM (VALUES (0::INT), (0::INT)) AS t(a);",
+          "expected_category": "pass",
+          "actual_category": "compatibility_gap",
+          "matched": false,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+          "exit_code": 1,
+          "failure_reason": "result_mismatch"
+        },
+        {
+          "case_id": "query:33",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+          "line_number": 33,
+          "sql": "SELECT a % 2 AS g, avg(a)\nFROM (VALUES (40), (23), (17), (40), (30)) AS t(a)\nGROUP BY g\nORDER BY g;",
+          "expected_category": "pass",
+          "actual_category": "compatibility_gap",
+          "matched": false,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+          "exit_code": 1,
+          "failure_reason": "result_mismatch"
+        },
+        {
+          "case_id": "query:42",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+          "line_number": 42,
+          "sql": "SELECT a % 2 AS g, avg(a)\nFROM (VALUES (10::INT), (20::INT), (30::INT), (40::INT), (50::INT)) AS t(a)\nGROUP BY g\nORDER BY g;",
+          "expected_category": "pass",
+          "actual_category": "compatibility_gap",
+          "matched": false,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+          "exit_code": 1,
+          "failure_reason": "result_mismatch"
+        },
+        {
+          "case_id": "query:50",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_030/query_basic_aggregate_avg_sample.slt",
+          "line_number": 50,
+          "sql": "SELECT a, avg(a)\nFROM (VALUES (0::INT), (0::INT)) AS t(a)\nGROUP BY a\nORDER BY a;",
+          "expected_category": "pass",
+          "actual_category": "compatibility_gap",
+          "matched": false,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.",
+          "exit_code": 1,
+          "failure_reason": "result_mismatch"
+        }
+      ]
+    }
+  ]
+}

@@ -45,6 +45,8 @@ Captured at: 2026-03-24 UTC
 - Coverage-first Round `027` now pivots to the setup-free `spark:math:expm1` slice of `query:basic`, with a twenty-seventh baseline recorded under `.artifacts/coverage/027/summary.json` and a ninth three-round snapshot recorded under `.artifacts/coverage/snapshots/027/global-summary.json`.
 - Coverage-first Round `028` now pivots to the high-yield partial-pass `spark:bitmap:bitmap_count` slice of `query:basic`, with a twenty-eighth baseline recorded under `.artifacts/coverage/028/summary.json`.
 - Coverage-first Round `029` now pivots to the setup-free `spark:math:sec` slice of `query:basic`, with a twenty-ninth baseline recorded under `.artifacts/coverage/029/summary.json`.
+- Coverage-first Round `030` now pivots to the zero-gain `spark:aggregate:avg` slice of `query:basic`, with a thirtieth baseline recorded under `.artifacts/coverage/030/summary.json` and a tenth three-round snapshot recorded under `.artifacts/coverage/snapshots/030/global-summary.json`.
+- The active coverage-first loop now stops at Round `030` because that round added `0` new passing cases; the next work should start from the aggregate rewrite/TODO queue rather than continuing the same pass-growth loop.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -103,16 +105,19 @@ Captured at: 2026-03-24 UTC
   - current Round `027` broad baseline: `4` cases, `4` runnable, `3` passing, `1` failing
   - current Round `028` broad baseline: `11` cases, `11` runnable, `3` passing, `8` failing
   - current Round `029` broad baseline: `3` cases, `3` runnable, `1` passing, `2` failing
+  - current Round `030` broad baseline: `6` cases, `6` runnable, `0` passing, `6` failing
   - fourth three-round global snapshot: `156` cases, `156` runnable, `123` passing, `33` failing
   - fifth three-round global snapshot: `189` cases, `189` runnable, `156` passing, `33` failing
   - sixth three-round global snapshot: `213` cases, `213` runnable, `180` passing, `33` failing
   - seventh three-round global snapshot: `248` cases, `248` runnable, `204` passing, `44` failing
   - eighth three-round global snapshot: `478` cases, `478` runnable, `377` passing, `101` failing
   - ninth three-round global snapshot: `504` cases, `504` runnable, `399` passing, `105` failing
-  - next global snapshot gate: Round `030`
+  - tenth three-round global snapshot: `543` cases, `543` runnable, `407` passing, `136` failing
+  - full post-loop sweep now matches snapshot `030` coverage and leaves the active loop stopped on a zero-gain round
 
 ## Recent Commits
 ### `bolt-cli`
+- `c2569cd` `feat: coverage round 029 support query:basic (+1 pass, +3 runnable)`
 - `366c5ba` `feat: coverage round 028 support query:basic (+3 pass, +11 runnable)`
 - `43a31a8` `feat: coverage round 027 support query:basic (+3 pass, +4 runnable)`
 - `0d7671d` `feat: coverage round 026 support query:basic (+3 pass, +3 runnable)`

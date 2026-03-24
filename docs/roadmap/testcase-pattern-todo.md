@@ -368,3 +368,22 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - The residual failures collapse to a stable canonical typed-column parsing gap, not to more loop-side coverage work.
 - What would unblock it:
   - Extend canonical `bolt` Substrait type parsing for column-driven `sec(...)` argument shapes, or normalize those shapes in the rewrite layer before execution.
+
+### Pattern: `spark:aggregate:avg.unsupported_rel.aggregate`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `6` cases in the Round `030` avg slice
+- Representative files:
+  - `spark/aggregate/avg.slt`
+- Representative cases:
+  - `SELECT avg(a) FROM (VALUES (10::INT), (20::INT), (30::INT), (40::INT), (50::INT)) AS t(a);`
+  - `SELECT avg(a) FROM (VALUES (40::INT), (23::INT), (17::INT), (40::INT), (NULL)) AS t(a);`
+  - `SELECT a % 2 AS g, avg(a) FROM (VALUES (40), (23), (17), (40), (30)) AS t(a) GROUP BY g ORDER BY g;`
+  - `SELECT a, avg(a) FROM (VALUES (0::INT), (0::INT)) AS t(a) GROUP BY a ORDER BY a;`
+- Stable failure category: `compatibility_gap`
+- Stable diagnostic or reason: `Substrait plan is not yet supported by the Stage 02 bolt-cli runtime.`
+- Why deferred:
+  - Round `030` was intentionally used as the first zero-gain confirmation round after the positive `query:basic` fronts were exhausted.
+  - All cases collapse to the same aggregate compatibility gate, so keeping this family in the active loop would no longer grow pass coverage.
+- What would unblock it:
+  - Add aggregate rewrite/lowering support in `bolt-cli`, and only then evaluate whether any residual canonical aggregate gaps must be addressed in optional follow-up work.

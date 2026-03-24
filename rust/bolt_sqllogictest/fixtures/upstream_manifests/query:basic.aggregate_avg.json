@@ -1,0 +1,44 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:aggregate:avg",
+  "total_cases": 6,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_zero_gain_aggregate_avg",
+    "eligible_cases": 6,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/aggregate/avg.slt:18",
+    "spark/aggregate/avg.slt:23",
+    "spark/aggregate/avg.slt:28",
+    "spark/aggregate/avg.slt:33",
+    "spark/aggregate/avg.slt:42",
+    "spark/aggregate/avg.slt:50"
+  ],
+  "broad_cases": [
+    "spark/aggregate/avg.slt:18",
+    "spark/aggregate/avg.slt:23",
+    "spark/aggregate/avg.slt:28",
+    "spark/aggregate/avg.slt:33",
+    "spark/aggregate/avg.slt:42",
+    "spark/aggregate/avg.slt:50"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/aggregate/avg.slt",
+      "basic_cases": 6,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and currently collapses into a stable aggregate compatibility gap with zero passing cases."
+  }
+}
