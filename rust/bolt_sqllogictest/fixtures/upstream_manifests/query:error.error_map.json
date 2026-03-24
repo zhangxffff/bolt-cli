@@ -1,0 +1,85 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:map",
+  "total_cases": 27,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_46",
+    "eligible_cases": 27,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "map.slt:157",
+    "map.slt:161",
+    "map.slt:169",
+    "map.slt:197",
+    "map.slt:200",
+    "map.slt:203",
+    "map.slt:206",
+    "map.slt:209",
+    "map.slt:219",
+    "map.slt:222",
+    "map.slt:225",
+    "map.slt:237",
+    "map.slt:240",
+    "map.slt:244",
+    "map.slt:247",
+    "map.slt:314",
+    "map.slt:445",
+    "map.slt:456",
+    "map.slt:467",
+    "map.slt:478",
+    "map.slt:489",
+    "map.slt:531",
+    "map.slt:539",
+    "map.slt:662",
+    "map.slt:694",
+    "map.slt:745",
+    "map.slt:792"
+  ],
+  "broad_cases": [
+    "map.slt:157",
+    "map.slt:161",
+    "map.slt:169",
+    "map.slt:197",
+    "map.slt:200",
+    "map.slt:203",
+    "map.slt:206",
+    "map.slt:209",
+    "map.slt:219",
+    "map.slt:222",
+    "map.slt:225",
+    "map.slt:237",
+    "map.slt:240",
+    "map.slt:244",
+    "map.slt:247",
+    "map.slt:314",
+    "map.slt:445",
+    "map.slt:456",
+    "map.slt:467",
+    "map.slt:478",
+    "map.slt:489",
+    "map.slt:531",
+    "map.slt:539",
+    "map.slt:662",
+    "map.slt:694",
+    "map.slt:745",
+    "map.slt:792"
+  ],
+  "representative_files": [
+    {
+      "file": "map.slt",
+      "query_error_cases": 27,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
