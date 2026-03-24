@@ -440,3 +440,22 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - Round `079` was used as the first zero-gain confirmation round for the `statement:error` campaign, and all `38` cases collapse to the same invalid JSON contract family without adding any new passing coverage.
 - What would unblock it:
   - Stabilize the aggregate error-path JSON contract for statement execution through the `bolt-cli` runner/helper boundary, then reevaluate whether any residual aggregate statement-error cases need rewrite or canonical follow-up work.
+
+### Pattern: `query:basic:aggregate.zero_gain`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `701` cases in the Round `090` aggregate query:basic slice
+- Representative files:
+  - `aggregate.slt`
+- Representative cases:
+  - `SELECT avg(c1) FROM (VALUES (1), (2), (3)) AS t(c1);`
+  - `SELECT min(c1), max(c1) FROM (VALUES (1), (2), (3)) AS t(c1);`
+  - `SELECT count(*) FROM (VALUES (1), (2), (3)) AS t(c1);`
+  - `SELECT c1 % 2, avg(c1) FROM (VALUES (1), (2), (3), (4)) AS t(c1) GROUP BY c1 % 2 ORDER BY 1;`
+- Stable failure category: `mixed_optional_gap`
+- Stable diagnostic or reason: `invalid_json_contract` dominant with `result_mismatch` tail
+- Why deferred:
+  - Rounds `080-089` exhausted the highest-yield positive query:basic fronts exposed by the extracted-file rescan.
+  - Round `090` was used as the new zero-gain confirmation round, and all `701` aggregate cases remained failing without adding any new pass coverage.
+- What would unblock it:
+  - Stabilize aggregate result/error handling for the `bolt-cli` query contract, then split the remaining failures into rewrite-driven aggregate lowering versus canonical post-rewrite optional gaps.
