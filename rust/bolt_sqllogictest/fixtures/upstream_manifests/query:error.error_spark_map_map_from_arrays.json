@@ -1,0 +1,39 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:spark:map:map_from_arrays",
+  "total_cases": 4,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_55",
+    "eligible_cases": 4,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/map/map_from_arrays.slt:56",
+    "spark/map/map_from_arrays.slt:59",
+    "spark/map/map_from_arrays.slt:62",
+    "spark/map/map_from_arrays.slt:65"
+  ],
+  "broad_cases": [
+    "spark/map/map_from_arrays.slt:56",
+    "spark/map/map_from_arrays.slt:59",
+    "spark/map/map_from_arrays.slt:62",
+    "spark/map/map_from_arrays.slt:65"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/map/map_from_arrays.slt",
+      "query_error_cases": 4,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
