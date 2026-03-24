@@ -5,11 +5,16 @@ Stage `04` makes `sqllogictest` a first-class part of this repo and wires it int
 
 This stage is intentionally parallel to `03` after `02` lands, but it owns the test harness and CI path, not benchmark compatibility.
 
+The execution strategy for this stage is now coverage-first rather than feature-first. The primary goal is to maximize the number of upstream testcases that can be parsed, executed, and classified quickly by prioritizing the highest-coverage testcase patterns first and recording clearly unsupported patterns into dedicated TODO/history docs instead of letting them block the loop.
+
 ## Scope Locked
 - Build a sqllogictest runner around the stable Stage `02` CLI contract.
 - Layer the corpus into smoke, curated upstream imports, and larger nightly coverage.
 - Reuse stable diagnostic codes from [Substrait Compatibility Layer Plan](./substrait-compatibility-layer.md).
 - Keep the runner outside the core C++ CLI implementation.
+- Prefer testcase-pattern coverage growth over narrow feature completeness.
+- Treat unsupported testcase patterns as explicit backlog items in dedicated docs instead of keeping them in unresolved implementation limbo.
+- Allow file-level parallel execution for sqllogictest runs, capped at `12` workers.
 
 ## Step Breakdown
 1.1 Build a first-class sqllogictest runner around the Stage `02` JSON/error contract.
@@ -17,6 +22,7 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 1.3 Reuse shared diagnostics for unsupported plans, known failures, and skip reasons.
 1.4 Emit machine-readable failure reports plus human summaries.
 1.5 Wire PR, optional medium, and nightly CI entrypoints.
+1.6 Rank testcase patterns by coverage value, implement them in descending order, and log per-round coverage deltas plus unsupported-pattern TODOs.
 
 ## Execution Status
 | Field | Value |
@@ -32,7 +38,7 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 | Commands Run | `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest`; `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest binary_runs_fixture_directory_and_reports_per_fixture_summaries -- --exact --nocapture`; `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest binary_runs_fixture_and_prints_machine_readable_report -- --exact --nocapture`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/.../fake-bolt-cli --fixture rust/bolt_sqllogictest/fixtures/smoke.slt`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/.../fake-bolt-cli --fixture rust/bolt_sqllogictest/fixtures/curated`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --fixture rust/bolt_sqllogictest/fixtures/real_smoke.slt`; `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/fake-bolt-cli.sh --fixture rust/bolt_sqllogictest/fixtures/smoke.slt > .ci-artifacts/sqllogictest-smoke-report.json` |
 | Verification Result | passed for the expanded repo-local corpus slice: `--fixture` now accepts either a single `.slt` file or a directory of `.slt` fixtures; the runner preserves the existing top-level machine-readable summary/results schema while adding deterministic per-fixture subreports; the new curated repo-local layer lives under `rust/bolt_sqllogictest/fixtures/curated/`; stub-driven unit and integration tests are green; the smoke and real-smoke single-file flows still work |
 | Review Result | self-reviewed |
-| Next Action | grow the curated layer beyond the first repo-local baseline/diagnostics split, then add optional medium and nightly CI entrypoints once the repo has a stable `bolt` provisioning path for hosted runners |
+| Next Action | switch Stage `04` into the coverage-first loop described in [Sqllogictest Coverage Drive](./sqllogictest-coverage-drive.md), starting with `query:basic`, then `query:rowsort`, while recording every round in [Testcase Coverage History](./testcase-coverage-history.md) and unsupported patterns in [Testcase Pattern TODO](./testcase-pattern-todo.md) |
 
 ## Evidence And Verification
 - Local DataFusion references:
@@ -109,6 +115,19 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 ## Blockers
 - The exact runner shape depends on the deterministic `02` output contract.
 - Hosted CI still lacks a stable way to provision `bolt/main@local/dev`, so the first landed PR-smoke job is limited to repo-local checks and a stub-driven smoke report.
+- Current upstream DataFusion sqllogictest scan shows why the strategy must become coverage-first:
+  - `415` upstream `.slt` files
+  - `3471` `statement ok`
+  - `399` `statement error`
+  - `94` other `statement` forms, currently dominated by `statement count`
+  - `11230` `query` directives
+- A coarse testcase-pattern scan on the current upstream corpus yields:
+  - `query:basic` -> `10142` cases across `249` files
+  - `query:rowsort` -> `1088` cases across `64` files
+  - `statement:ok` -> `3471` cases across `165` files
+  - `statement:error` -> `399` cases across `58` files
+  - `statement:count` -> `94` cases across `18` files
+- This ranking now drives Stage `04` priority, because it unlocks more runnable testcases faster than continuing to polish small bespoke features.
 
 ## Exit Criteria
 - sqllogictest can be run repeatably through the CLI path.
@@ -116,6 +135,23 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 - CI reports failures clearly enough for regression triage.
 
 ## Remaining Work
+### 04.0 Shift to coverage-first execution
+- Adopt a fixed inner loop:
+  - scan and rank testcase patterns
+  - implement the next highest-value pattern
+  - run a sample sweep
+  - run a broader pattern-only sweep
+  - record pass/fail deltas in history
+  - move clearly unsupported patterns into TODO immediately
+- Keep pattern states limited to:
+  - `supported`
+  - `pending`
+  - `todo_optional_gap`
+- Use file-level sqllogictest parallelism when running directories or corpora:
+  - default worker count: `min(12, fixture_count, available_cpu)`
+  - hard cap: `12`
+  - preserve deterministic fixture ordering in merged reports
+
 ### 04.1 Expand fixture syntax beyond the first smoke case
 - Extend the runner from the current narrow `statement ok` subset to the minimum useful sqllogictest surface.
 - Support at least:
@@ -124,6 +160,7 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 - Keep the runner as a thin wrapper over the Stage `02` JSON/error contract.
 Status:
 - done for the minimum target
+- next high-value syntax target is no longer another bespoke statement form; it is upstream `query` support
 
 ### 04.2 Build a repo-local smoke corpus
 - Grow `rust/bolt_sqllogictest/fixtures/` from a single-file demo into a minimal reusable smoke corpus.
@@ -139,6 +176,8 @@ Status:
   - `--fixture` can now target a directory
   - repo-local curated fixtures live in `rust/bolt_sqllogictest/fixtures/curated/`
   - aggregate JSON output now includes explicit per-fixture summaries
+- next corpus objective:
+  - import upstream-derived pattern samples rather than only repo-local handcrafted fixtures
 
 ### 04.3 Add known-failure metadata
 - Introduce a minimal metadata format for expected failures and skips.
@@ -146,6 +185,8 @@ Status:
 - Reuse stable diagnostics instead of raw string matching.
 Status:
 - done for the first sidecar-based metadata slice
+- next use:
+  - attach stable reasons to `todo_optional_gap` testcase patterns that are deferred out of the active loop
 
 ### 04.4 Verify against a real `bolt-cli`
 - Keep the existing stub-driven tests.
@@ -196,3 +237,8 @@ Status:
   - real-binary hosted CI once `bolt` provisioning is stable
   - optional medium coverage
   - nightly coverage
+
+## Coverage-First References
+- Active strategy: [Sqllogictest Coverage Drive](./sqllogictest-coverage-drive.md)
+- Per-round results: [Testcase Coverage History](./testcase-coverage-history.md)
+- Deferred unsupported patterns: [Testcase Pattern TODO](./testcase-pattern-todo.md)

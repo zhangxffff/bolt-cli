@@ -15,6 +15,7 @@ Captured at: 2026-03-24 UTC
 - Stage `04.5` is implemented locally: the sqllogictest report schema now includes `known_failure_cases`, `unexpected_failure_cases`, and stable `category_counts`.
 - Stage `04` curated corpus foundation is implemented locally: `--fixture` can now target a directory and the repo-local curated layer lives under `rust/bolt_sqllogictest/fixtures/curated/`.
 - Stage `04.6` is implemented locally for the first repo-local PR smoke gate: `.github/workflows/pr-smoke.yml` runs the Python and Rust smoke tests and uploads a stub-driven sqllogictest report artifact.
+- Stage `04` is now explicitly switching from feature-first to coverage-first execution, with dedicated strategy, history, and TODO docs under `docs/roadmap/`.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -41,6 +42,7 @@ Captured at: 2026-03-24 UTC
   - report schema stabilization is now implemented locally
   - curated corpus foundation is now implemented locally
   - first repo-local PR-smoke workflow is now implemented locally
+  - next execution mode is coverage-first by testcase pattern, starting with upstream `query:basic`
 
 ## Recent Commits
 ### `bolt-cli`
