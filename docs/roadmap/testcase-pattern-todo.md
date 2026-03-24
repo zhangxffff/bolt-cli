@@ -225,3 +225,57 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - The planner and runtime execute these queries, but the remaining failures are stable textual rendering mismatches for nested/escaped array output.
 - What would unblock it:
   - Tighten result normalization for nested arrays and escaped string rendering in the sqllogictest comparison layer.
+
+### Pattern: `spark:hash:sha2.typed_argument_type_parsing`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `8` cases in the Round `022` sha2 slice
+- Representative files:
+  - `spark/hash/sha2.slt`
+- Representative cases:
+  - `SELECT sha2(expr, 256::INT) FROM VALUES ('foo'), ('bar') AS t(expr);`
+  - `SELECT sha2('foo', bit_length) FROM VALUES (0::INT), (256::INT), (224::INT), (384::INT), (512::INT), (128::INT) AS t(bit_length);`
+  - `SELECT sha2(expr, bit_length) FROM VALUES ('foo',0::INT), ('bar',224::INT), ('baz',384::INT), ('qux',512::INT), ('qux',128::INT) AS t(expr, bit_length);`
+  - `SELECT sha2(arrow_cast('foo', 'Utf8'), bit_length) FROM VALUES (224::INT), (256::INT) AS t(bit_length);`
+- Stable failure category: `runtime_error`
+- Stable diagnostic or reason: `Parsing for Substrait type not supported`
+- Why deferred:
+  - Round `022` already unlocks the scalar constant `sha2` cases without changing the mainline runner or helper contract.
+  - The remaining failures collapse to canonical `bolt` Substrait type parsing for column-driven and typed-string argument shapes.
+- What would unblock it:
+  - Extend canonical `bolt` Substrait type parsing support for the typed argument shapes emitted after rewrite, or add a rewrite-layer lowering that normalizes those argument types before execution.
+
+### Pattern: `spark:hash:sha2.binary_arrow_cast_literals`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `3` cases in the Round `022` sha2 slice
+- Representative files:
+  - `spark/hash/sha2.slt`
+- Representative cases:
+  - `SELECT sha2(arrow_cast('foo', 'Binary'), bit_length) FROM VALUES (224::INT), (256::INT) AS t(bit_length);`
+  - `SELECT sha2(arrow_cast('foo', 'LargeBinary'), bit_length) FROM VALUES (224::INT), (256::INT) AS t(bit_length);`
+  - `SELECT sha2(arrow_cast('foo', 'BinaryView'), bit_length) FROM VALUES (224::INT), (256::INT) AS t(bit_length);`
+- Stable failure category: `runtime_error`
+- Stable diagnostic or reason: `Substrait conversion not supported for type case '13'`
+- Why deferred:
+  - The planner and runner both execute the setup-free sha2 slice, but the binary `arrow_cast` cases collapse to one canonical literal/type conversion gap.
+  - Round `022` already captures the highest-yield constant-string `sha2` coverage without widening the core rewrite scope.
+- What would unblock it:
+  - Extend canonical `bolt` handling for the affected binary literal/type shape, or teach the rewrite layer to normalize those binary casts into a supported canonical representation.
+
+### Pattern: `spark:hash:sha2.null_unknown_type_extensions`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `2` cases in the Round `022` sha2 slice
+- Representative files:
+  - `spark/hash/sha2.slt`
+- Representative cases:
+  - `select sha2(null, 0);`
+  - `select sha2('a', null);`
+- Stable failure category: `runtime_error`
+- Stable diagnostic or reason: `The type extension only have unknown type.`
+- Why deferred:
+  - The residual failures collapse to null-only extension typing, not to runner parsing or fixture coverage issues.
+  - Round `022` already unlocks the scalar non-null sha2 cases with no mainline contract change.
+- What would unblock it:
+  - Add rewrite-layer lowering or canonical execution support for null-only `sha2` argument extensions.

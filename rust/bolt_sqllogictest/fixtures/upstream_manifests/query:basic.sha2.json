@@ -1,0 +1,61 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:hash:sha2",
+  "total_cases": 19,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_sha2",
+    "eligible_cases": 19,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/hash/sha2.slt:18",
+    "spark/hash/sha2.slt:23",
+    "spark/hash/sha2.slt:28",
+    "spark/hash/sha2.slt:33",
+    "spark/hash/sha2.slt:38",
+    "spark/hash/sha2.slt:43",
+    "spark/hash/sha2.slt:48",
+    "spark/hash/sha2.slt:54",
+    "spark/hash/sha2.slt:60",
+    "spark/hash/sha2.slt:70"
+  ],
+  "broad_cases": [
+    "spark/hash/sha2.slt:18",
+    "spark/hash/sha2.slt:23",
+    "spark/hash/sha2.slt:28",
+    "spark/hash/sha2.slt:33",
+    "spark/hash/sha2.slt:38",
+    "spark/hash/sha2.slt:43",
+    "spark/hash/sha2.slt:48",
+    "spark/hash/sha2.slt:54",
+    "spark/hash/sha2.slt:60",
+    "spark/hash/sha2.slt:70",
+    "spark/hash/sha2.slt:80",
+    "spark/hash/sha2.slt:86",
+    "spark/hash/sha2.slt:92",
+    "spark/hash/sha2.slt:99",
+    "spark/hash/sha2.slt:105",
+    "spark/hash/sha2.slt:111",
+    "spark/hash/sha2.slt:119",
+    "spark/hash/sha2.slt:124",
+    "spark/hash/sha2.slt:129"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/hash/sha2.slt",
+      "basic_cases": 19,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "This slice is setup-free and already produces partial passes, but stable residual failures collapse into canonical type-parsing and literal-shape gaps."
+  }
+}
