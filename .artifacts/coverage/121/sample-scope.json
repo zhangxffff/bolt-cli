@@ -1,0 +1,13 @@
+{
+  "scope": "sample",
+  "cases": 42,
+  "runnable_cases": 42,
+  "passed_cases": 42,
+  "failed_cases": 0,
+  "skipped_cases": 0,
+  "classified_failures": [],
+  "top_failure_reasons": [],
+  "artifacts": [
+    ".artifacts/coverage/121/sample-report.json"
+  ]
+}
