@@ -1,0 +1,17 @@
+{
+  "snapshot_id": "021",
+  "artifact": ".artifacts/coverage/snapshots/021/global-report.json",
+  "fixture_scope": "query_basic + query_basic_substring_full + query_basic_length_family + query_basic_concat + query_basic_ascii + query_basic_array_repeat + round_007_bitwise_sample + round_008_pg_compat_boolean_type_coercion_full + round_009_pg_compat_types_full + round_010_rint_full + round_011_width_bucket_full + round_012_crc32_full + round_013_like_full + round_014_sha1_full + round_015_ilike_full + round_016_try_url_decode_full + round_017_sha_full + round_018_elt_full + round_019_array_contains_full + round_020_array_full + round_021_space_full",
+  "total_cases": 248,
+  "runnable_cases": 248,
+  "passed_cases": 204,
+  "failed_cases": 44,
+  "category_counts": {
+    "pass": 220,
+    "frontend_gap": 0,
+    "compatibility_gap": 1,
+    "runtime_error": 24,
+    "protocol_error": 0,
+    "unknown_error": 0
+  }
+}

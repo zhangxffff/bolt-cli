@@ -1,0 +1,42 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:string:space",
+  "total_cases": 5,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_space",
+    "eligible_cases": 5,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/string/space.slt:18",
+    "spark/string/space.slt:23",
+    "spark/string/space.slt:28",
+    "spark/string/space.slt:33",
+    "spark/string/space.slt:38"
+  ],
+  "broad_cases": [
+    "spark/string/space.slt:18",
+    "spark/string/space.slt:23",
+    "spark/string/space.slt:28",
+    "spark/string/space.slt:33",
+    "spark/string/space.slt:38"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/string/space.slt",
+      "basic_cases": 5,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and currently pilots green end-to-end."
+  }
+}
