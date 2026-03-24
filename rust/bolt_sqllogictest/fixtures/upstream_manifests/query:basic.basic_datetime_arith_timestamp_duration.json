@@ -1,0 +1,81 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:datetime:arith_timestamp_duration",
+  "total_cases": 25,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_137",
+    "eligible_cases": 25,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/arith_timestamp_duration.slt:5",
+    "datetime/arith_timestamp_duration.slt:10",
+    "datetime/arith_timestamp_duration.slt:15",
+    "datetime/arith_timestamp_duration.slt:20",
+    "datetime/arith_timestamp_duration.slt:25",
+    "datetime/arith_timestamp_duration.slt:30",
+    "datetime/arith_timestamp_duration.slt:35",
+    "datetime/arith_timestamp_duration.slt:40",
+    "datetime/arith_timestamp_duration.slt:45",
+    "datetime/arith_timestamp_duration.slt:50",
+    "datetime/arith_timestamp_duration.slt:55",
+    "datetime/arith_timestamp_duration.slt:60",
+    "datetime/arith_timestamp_duration.slt:65",
+    "datetime/arith_timestamp_duration.slt:73",
+    "datetime/arith_timestamp_duration.slt:78",
+    "datetime/arith_timestamp_duration.slt:83",
+    "datetime/arith_timestamp_duration.slt:89",
+    "datetime/arith_timestamp_duration.slt:94",
+    "datetime/arith_timestamp_duration.slt:99",
+    "datetime/arith_timestamp_duration.slt:105",
+    "datetime/arith_timestamp_duration.slt:110",
+    "datetime/arith_timestamp_duration.slt:115",
+    "datetime/arith_timestamp_duration.slt:121",
+    "datetime/arith_timestamp_duration.slt:126",
+    "datetime/arith_timestamp_duration.slt:131"
+  ],
+  "broad_cases": [
+    "datetime/arith_timestamp_duration.slt:5",
+    "datetime/arith_timestamp_duration.slt:10",
+    "datetime/arith_timestamp_duration.slt:15",
+    "datetime/arith_timestamp_duration.slt:20",
+    "datetime/arith_timestamp_duration.slt:25",
+    "datetime/arith_timestamp_duration.slt:30",
+    "datetime/arith_timestamp_duration.slt:35",
+    "datetime/arith_timestamp_duration.slt:40",
+    "datetime/arith_timestamp_duration.slt:45",
+    "datetime/arith_timestamp_duration.slt:50",
+    "datetime/arith_timestamp_duration.slt:55",
+    "datetime/arith_timestamp_duration.slt:60",
+    "datetime/arith_timestamp_duration.slt:65",
+    "datetime/arith_timestamp_duration.slt:73",
+    "datetime/arith_timestamp_duration.slt:78",
+    "datetime/arith_timestamp_duration.slt:83",
+    "datetime/arith_timestamp_duration.slt:89",
+    "datetime/arith_timestamp_duration.slt:94",
+    "datetime/arith_timestamp_duration.slt:99",
+    "datetime/arith_timestamp_duration.slt:105",
+    "datetime/arith_timestamp_duration.slt:110",
+    "datetime/arith_timestamp_duration.slt:115",
+    "datetime/arith_timestamp_duration.slt:121",
+    "datetime/arith_timestamp_duration.slt:126",
+    "datetime/arith_timestamp_duration.slt:131"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/arith_timestamp_duration.slt",
+      "query_basic_cases": 25,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

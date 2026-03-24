@@ -1,0 +1,23 @@
+{
+  "scope": "broad",
+  "cases": 25,
+  "runnable_cases": 25,
+  "passed_cases": 8,
+  "failed_cases": 17,
+  "skipped_cases": 0,
+  "classified_failures": [
+    {
+      "reason": "result_mismatch",
+      "count": 17
+    }
+  ],
+  "top_failure_reasons": [
+    {
+      "reason": "result_mismatch",
+      "count": 17
+    }
+  ],
+  "artifacts": [
+    ".artifacts/coverage/137/broad-report.json"
+  ]
+}
