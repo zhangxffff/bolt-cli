@@ -29,6 +29,7 @@ Captured at: 2026-03-24 UTC
 - Coverage-first Round `011` now pivots to the setup-free `spark:math:width_bucket` sub-slice of `query:basic`, with an eleventh baseline recorded under `.artifacts/coverage/011/summary.json`.
 - Coverage-first Round `012` now pivots to the setup-free `spark:hash:crc32` sub-slice of `query:basic`, with a twelfth baseline recorded under `.artifacts/coverage/012/summary.json` and a fourth three-round snapshot recorded under `.artifacts/coverage/snapshots/012/global-summary.json`.
 - Coverage-first Round `013` now pivots to the setup-free `spark:predicate:like` sub-slice of `query:basic`, with a thirteenth baseline recorded under `.artifacts/coverage/013/summary.json`.
+- Coverage-first Round `014` now pivots to the setup-free `spark:hash:sha1` sub-slice of `query:basic`, with a fourteenth baseline recorded under `.artifacts/coverage/014/summary.json`.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -71,6 +72,7 @@ Captured at: 2026-03-24 UTC
   - current Round `011` broad baseline: `17` cases, `17` runnable, `17` passing, `0` failing
   - current Round `012` broad baseline: `12` cases, `12` runnable, `12` passing, `0` failing
   - current Round `013` broad baseline: `12` cases, `12` runnable, `12` passing, `0` failing
+  - current Round `014` broad baseline: `11` cases, `11` runnable, `11` passing, `0` failing
   - fourth three-round global snapshot: `156` cases, `156` runnable, `123` passing, `33` failing
   - next global snapshot gate: Round `015`
 

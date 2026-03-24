@@ -1,0 +1,53 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:hash:sha1",
+  "total_cases": 11,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_sha1",
+    "eligible_cases": 11,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/hash/sha1.slt:28",
+    "spark/hash/sha1.slt:33",
+    "spark/hash/sha1.slt:38",
+    "spark/hash/sha1.slt:44",
+    "spark/hash/sha1.slt:49",
+    "spark/hash/sha1.slt:54",
+    "spark/hash/sha1.slt:59",
+    "spark/hash/sha1.slt:64",
+    "spark/hash/sha1.slt:69",
+    "spark/hash/sha1.slt:74"
+  ],
+  "broad_cases": [
+    "spark/hash/sha1.slt:28",
+    "spark/hash/sha1.slt:33",
+    "spark/hash/sha1.slt:38",
+    "spark/hash/sha1.slt:44",
+    "spark/hash/sha1.slt:49",
+    "spark/hash/sha1.slt:54",
+    "spark/hash/sha1.slt:59",
+    "spark/hash/sha1.slt:64",
+    "spark/hash/sha1.slt:69",
+    "spark/hash/sha1.slt:74",
+    "spark/hash/sha1.slt:79"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/hash/sha1.slt",
+      "basic_cases": 11,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and currently pilots green end-to-end."
+  }
+}

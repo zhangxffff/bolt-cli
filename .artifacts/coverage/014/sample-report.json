@@ -1,0 +1,303 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+  "summary": {
+    "total_cases": 10,
+    "passed_cases": 10,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 10,
+      "frontend_gap": 0,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:28",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 28,
+      "sql": "SELECT sha1('Spark');",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:33",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 33,
+      "sql": "SELECT sha('Spark');",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:38",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 38,
+      "sql": "SELECT sha1('');",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:44",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 44,
+      "sql": "SELECT sha1(NULL);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:49",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 49,
+      "sql": "SELECT sha1(arrow_cast('Spark', 'LargeUtf8'));",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:54",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 54,
+      "sql": "SELECT sha1(arrow_cast('Spark', 'Utf8View'));",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:59",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 59,
+      "sql": "SELECT sha1(arrow_cast('Spark', 'Utf8'));",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:64",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 64,
+      "sql": "SELECT sha1(arrow_cast('Spark', 'Binary'));",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:69",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 69,
+      "sql": "SELECT sha1(arrow_cast(arrow_cast('Spark', 'Binary'), 'FixedSizeBinary(5)'));",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:74",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "line_number": 74,
+      "sql": "SELECT sha1(arrow_cast('Spark', 'LargeBinary'));",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+      "summary": {
+        "total_cases": 10,
+        "passed_cases": 10,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 10,
+          "frontend_gap": 0,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:28",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 28,
+          "sql": "SELECT sha1('Spark');",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:33",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 33,
+          "sql": "SELECT sha('Spark');",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:38",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 38,
+          "sql": "SELECT sha1('');",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:44",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 44,
+          "sql": "SELECT sha1(NULL);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:49",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 49,
+          "sql": "SELECT sha1(arrow_cast('Spark', 'LargeUtf8'));",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:54",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 54,
+          "sql": "SELECT sha1(arrow_cast('Spark', 'Utf8View'));",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:59",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 59,
+          "sql": "SELECT sha1(arrow_cast('Spark', 'Utf8'));",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:64",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 64,
+          "sql": "SELECT sha1(arrow_cast('Spark', 'Binary'));",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:69",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 69,
+          "sql": "SELECT sha1(arrow_cast(arrow_cast('Spark', 'Binary'), 'FixedSizeBinary(5)'));",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:74",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_014/query_basic_sha1_sample.slt",
+          "line_number": 74,
+          "sql": "SELECT sha1(arrow_cast('Spark', 'LargeBinary'));",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        }
+      ]
+    }
+  ]
+}
