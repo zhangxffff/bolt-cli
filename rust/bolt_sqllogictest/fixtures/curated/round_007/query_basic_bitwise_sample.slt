@@ -1,0 +1,101 @@
+# Round 007 curated sample for query:basic spark:bitwise_family.
+
+query I
+SELECT bit_count(0::int);
+----
+0
+
+query I
+SELECT bit_count(1::int);
+----
+1
+
+query I
+SELECT bit_count(7::int);
+----
+3
+
+query I
+SELECT bit_count(15::int);
+----
+4
+
+query I
+SELECT bitwise_not(0::int);
+----
+-1
+
+query I
+SELECT bitwise_not(1::int);
+----
+-2
+
+query I
+SELECT bitwise_not(7::int);
+----
+-8
+
+query I
+SELECT bitwise_not(15::int);
+----
+-16
+
+query I
+SELECT shiftright(4::int, 1::int);
+----
+2
+
+query I
+SELECT shiftright(8::int, 2::int);
+----
+2
+
+query I
+SELECT shiftright(16::int, 3::int);
+----
+2
+
+query I
+SELECT shiftright(4::bigint, 1::int);
+----
+2
+
+query I
+SELECT shiftrightunsigned(4::int, 1::int);
+----
+2
+
+query I
+SELECT shiftrightunsigned(8::int, 2::int);
+----
+2
+
+query I
+SELECT shiftrightunsigned(16::int, 3::int);
+----
+2
+
+query I
+SELECT shiftrightunsigned(4::bigint, 1::int);
+----
+2
+
+query I
+SELECT shiftleft(2::int, 1::int);
+----
+4
+
+query I
+SELECT shiftleft(1::int, 2::int);
+----
+4
+
+query I
+SELECT shiftleft(3::int, 3::int);
+----
+24
+
+query I
+SELECT shiftleft(2::bigint, 1::int);
+----
+4

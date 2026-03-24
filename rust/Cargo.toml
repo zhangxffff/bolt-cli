@@ -5,6 +5,7 @@ resolver = "2"
 [workspace.dependencies]
 base64 = "0.22"
 datafusion = "=52.3.0"
+datafusion-spark = "=52.3.0"
 datafusion-substrait = "=52.3.0"
 prost = "=0.14.1"
 serde = { version = "1", features = ["derive"] }

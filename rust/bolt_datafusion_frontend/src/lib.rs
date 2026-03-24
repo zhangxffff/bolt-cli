@@ -3,6 +3,7 @@ use std::path::Path;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
 use datafusion::prelude::{ParquetReadOptions, SessionContext};
+use datafusion_spark::function::bitwise as spark_bitwise;
 use datafusion_substrait::logical_plan::producer::to_substrait_plan;
 use prost::Message;
 use serde::{Deserialize, Serialize};
@@ -76,11 +77,19 @@ async fn register_tables(ctx: &SessionContext, request: &HelperRequest) -> Resul
     Ok(())
 }
 
+fn make_session_context() -> Result<SessionContext, String> {
+    let ctx = SessionContext::new();
+    for udf in spark_bitwise::functions() {
+        ctx.register_udf(udf.as_ref().clone());
+    }
+    Ok(ctx)
+}
+
 pub async fn handle_request_json(input: &str) -> Result<String, String> {
     let request: HelperRequest =
         serde_json::from_str(input).map_err(|error| format!("invalid request json: {error}"))?;
 
-    let ctx = SessionContext::new();
+    let ctx = make_session_context()?;
     register_tables(&ctx, &request).await?;
 
     let dataframe = ctx
@@ -220,5 +229,49 @@ mod tests {
         .expect_err("csv should not be accepted in stage 02");
 
         assert!(error.contains("Unsupported table format"));
+    }
+
+    #[tokio::test]
+    async fn plans_spark_bit_count_queries() {
+        let response = handle_request_json(
+            r#"{
+                "version": 1,
+                "sql": "SELECT bit_count(7::BIGINT)",
+                "dump_substrait": false,
+                "tables": []
+            }"#,
+        )
+        .await
+        .expect("bit_count should be available in the helper planner");
+
+        let json: Value =
+            serde_json::from_str(&response).expect("response should be valid json");
+        assert_eq!("ok", json["status"]);
+        assert!(json["logical_plan"]
+            .as_str()
+            .expect("logical_plan should be a string")
+            .contains("bit_count"));
+    }
+
+    #[tokio::test]
+    async fn plans_spark_shift_queries() {
+        let response = handle_request_json(
+            r#"{
+                "version": 1,
+                "sql": "SELECT shiftright(8::BIGINT, 3::INT)",
+                "dump_substrait": false,
+                "tables": []
+            }"#,
+        )
+        .await
+        .expect("shiftright should be available in the helper planner");
+
+        let json: Value =
+            serde_json::from_str(&response).expect("response should be valid json");
+        assert_eq!("ok", json["status"]);
+        assert!(json["logical_plan"]
+            .as_str()
+            .expect("logical_plan should be a string")
+            .contains("shiftright"));
     }
 }

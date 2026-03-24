@@ -12,6 +12,7 @@ base64 = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 datafusion = { workspace = true }
+datafusion-spark = { workspace = true }
 datafusion-substrait = { workspace = true }
 prost = { workspace = true }
 substrait = { workspace = true }

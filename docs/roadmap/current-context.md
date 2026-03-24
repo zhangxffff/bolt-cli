@@ -22,6 +22,7 @@ Captured at: 2026-03-24 UTC
 - Coverage-first Round `004` now pivots to the setup-free `spark:string:concat` sub-slice of `query:basic`, with a fourth baseline recorded under `.artifacts/coverage/004/summary.json`.
 - Coverage-first Round `005` now pivots to the setup-free `spark:string:ascii` sub-slice of `query:basic`, with a fifth baseline recorded under `.artifacts/coverage/005/summary.json`.
 - Coverage-first Round `006` now pivots to the setup-free `spark:array:array_repeat` sub-slice of `query:basic`, with a sixth baseline recorded under `.artifacts/coverage/006/summary.json` and a second three-round snapshot recorded under `.artifacts/coverage/snapshots/006/global-summary.json`.
+- Coverage-first Round `007` now pivots to the setup-free `spark:bitwise_family` sub-slice of `query:basic`, with a seventh baseline recorded under `.artifacts/coverage/007/summary.json`.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -48,7 +49,6 @@ Captured at: 2026-03-24 UTC
   - report schema stabilization is now implemented locally
   - curated corpus foundation is now implemented locally
   - first repo-local PR-smoke workflow is now implemented locally
-  - coverage-first Round `001` is active on upstream `query:basic`
   - current Round `001` broad baseline: `60` cases, `5` runnable, `3` passing, `57` failing
   - current Round `002` broad baseline: `22` cases, `22` runnable, `15` passing, `7` failing
   - current Round `003` broad baseline: `8` cases, `8` runnable, `8` passing, `0` failing
@@ -57,9 +57,12 @@ Captured at: 2026-03-24 UTC
   - current Round `005` broad baseline: `6` cases, `6` runnable, `4` passing, `2` failing
   - current Round `006` broad baseline: `14` cases, `14` runnable, `6` passing, `8` failing
   - second three-round global snapshot: `62` cases, `62` runnable, `41` passing, `21` failing
+  - current Round `007` broad baseline: `172` cases, `172` runnable, `143` passing, `29` failing
+  - next global snapshot gate: Round `009`
 
 ## Recent Commits
 ### `bolt-cli`
+- `dd1b7fd` `feat: coverage round 006 support query:basic (+6 pass, +14 runnable)`
 - `2080594` `feat: refine stage 03 and 04 reporting`
 - `6c48be3` `feat: add full clickbench baseline and sqllogictest smoke runner`
 - `1df1bd6` `feat: add runnable clickbench harness slice`
@@ -192,26 +195,16 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
 - Current blocker:
   - building `bolt_engine` is blocked by unrelated baseline compile failures in common/base code, so the patch is not yet environment-verified
 
-## Uncommitted Changes In `bolt-cli`
-At capture time:
-
-```text
-?? .github/workflows/pr-smoke.yml
- M benchmarks/clickbench/clickbench.py
- M benchmarks/clickbench/tests/test_clickbench.py
- M docs/roadmap/03-clickbench-and-compatibility.md
- M docs/roadmap/04-sqllogictest-and-ci.md
- M docs/roadmap/current-context.md
- M rust/bolt_sqllogictest/fixtures/smoke.slt
- M rust/bolt_sqllogictest/src/lib.rs
- M rust/bolt_sqllogictest/tests/runner_cli.rs
-?? rust/bolt_sqllogictest/fixtures/real_smoke.slt
-?? rust/bolt_sqllogictest/fixtures/smoke.known_failures.json
-```
-
-Meaning:
-- the Stage `03` summary follow-up, the Stage `04` smoke-runner expansion, and the first repo-local PR-smoke workflow are implemented locally and verified.
-- they are not committed yet.
+## Current Loop State In `bolt-cli`
+- Round `007` uses a local wrapper binary during measurement so `bolt_sqllogictest` can force `--datafusion_frontend_binary` to the freshly built helper in `rust/target/debug/bolt_datafusion_frontend`.
+- Round `007` broad coverage on `spark:bitwise_family` is now:
+  - `172` total
+  - `172` runnable
+  - `143` passing
+  - `29` failing
+- Round `007` stable residual gaps:
+  - `20` runtime failures collapse to `Parsing for Substrait type not supported` for typed vector shift expressions
+  - `9` semantic mismatches remain on null-producing shift expressions paired with `arrow_typeof(...)`
 
 ## Uncommitted Changes In `bolt`
 These local changes are present in `~/Workspace/bolt`:

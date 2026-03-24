@@ -152,12 +152,33 @@ Use this template for every new round:
 - New supported patterns: `spark:array:array_repeat` within `query:basic`
 - New TODO patterns: `spark:array:array_repeat.empty_or_null_literals`
 - Top failure reasons: `result_mismatch (8)`
-- Related commit: `TBD`
+- Related commit: `feat: coverage round 006 support query:basic (+6 pass, +14 runnable)`
 - Global snapshot: `.artifacts/coverage/snapshots/006/global-summary.json`
 - Artifacts:
   - `.artifacts/coverage/006/summary.json`
   - `.artifacts/coverage/006/sample-report.json`
   - `.artifacts/coverage/006/broad-report.json`
+
+### Round `007`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `spark:bitwise_family`
+- Corpus scope: upstream-derived bitwise-family slice from [query:basic.spark:bitwise_family.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.spark:bitwise_family.json)
+- Sample cases: `20`
+- Broad cases: `172`
+- Runnable cases: `172`
+- Passed cases: `143`
+- New passes this round: `143`
+- Failed cases: `29`
+- Classified failures: `29`
+- Skipped cases: `0`
+- New supported patterns: `spark:bitwise_family` within `query:basic`
+- New TODO patterns: `spark:bitwise_family.typed_shift_vector_casts`, `spark:bitwise_family.null_shift_typeof_semantics`
+- Top failure reasons: `result_mismatch (29)`
+- Related commit: `feat: coverage round 007 support query:basic (+143 pass, +172 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/007/summary.json`
+  - `.artifacts/coverage/007/sample-report.json`
+  - `.artifacts/coverage/007/broad-report.json`
 
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.

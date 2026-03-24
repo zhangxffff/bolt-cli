@@ -42,3 +42,45 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - The remaining failures collapse to one converter/runtime family rather than more parser or matcher work.
 - What would unblock it:
   - Extend canonical `bolt` handling for the relevant Substrait literal/type shape used by empty and null-bearing array-repeat expressions.
+
+### Pattern: `spark:bitwise_family.typed_shift_vector_casts`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `20` cases in the Round `007` bitwise-family slice
+- Representative files:
+  - `spark/bitwise/shiftright.slt`
+  - `spark/bitwise/shiftrightunsigned.slt`
+  - `spark/math/shiftleft.slt`
+- Representative cases:
+  - `SELECT shiftleft(value, shift) FROM (VALUES (1, 1), (2, 2), (3, 3), (4, 4)) AS t(value, shift);`
+  - `SELECT shiftleft(arrow_cast(value, 'Int32'), shift), arrow_typeof(shiftleft(arrow_cast(value, 'Int32'), shift)) FROM VALUES ...`
+  - `SELECT shiftright(arrow_cast(value, 'UInt64'), shift), arrow_typeof(shiftright(arrow_cast(value, 'UInt64'), shift)) FROM VALUES ...`
+  - `SELECT shiftrightunsigned(arrow_cast(value, 'UInt32'), shift), arrow_typeof(shiftrightunsigned(arrow_cast(value, 'UInt32'), shift)) FROM VALUES ...`
+- Stable failure category: `runtime_error`
+- Stable diagnostic or reason: `Parsing for Substrait type not supported`
+- Why deferred:
+  - Round `007` already unlocked the scalar setup-free bitwise cases at very high yield.
+  - The remaining vectorized typed shift cases collapse to a stable canonical `bolt` runtime/type-parsing gap rather than more helper-side planner work.
+- What would unblock it:
+  - Extend canonical `bolt` Substrait type parsing and execution support for the typed vector shift expressions produced after rewrite.
+
+### Pattern: `spark:bitwise_family.null_shift_typeof_semantics`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `9` cases in the Round `007` bitwise-family slice
+- Representative files:
+  - `spark/bitwise/shiftright.slt`
+  - `spark/bitwise/shiftrightunsigned.slt`
+  - `spark/math/shiftleft.slt`
+- Representative cases:
+  - `SELECT shiftleft(null, 1), arrow_typeof(shiftleft(null, 1));`
+  - `SELECT shiftleft(null, null), arrow_typeof(shiftleft(null, null));`
+  - `SELECT shiftright(1::bigint, null), arrow_typeof(shiftright(1::bigint, null));`
+  - `SELECT shiftrightunsigned(null, 1), arrow_typeof(shiftrightunsigned(null, 1));`
+- Stable failure category: `pass`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - The helper and CLI both execute these queries, but the remaining failures are stable null/type semantics mismatches rather than coverage blockers.
+  - Round `007` already captured the high-yield scalar passes without needing to normalize these output semantics immediately.
+- What would unblock it:
+  - Tighten result normalization or canonical execution semantics for null-producing shift expressions paired with `arrow_typeof(...)`.
