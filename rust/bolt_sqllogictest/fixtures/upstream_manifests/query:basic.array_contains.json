@@ -1,0 +1,59 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:array:array_contains",
+  "total_cases": 17,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_partial_pass_array_contains",
+    "eligible_cases": 17,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": true,
+    "external_setup": true
+  },
+  "sample_cases": [
+    "spark/array/array_contains.slt:26",
+    "spark/array/array_contains.slt:32",
+    "spark/array/array_contains.slt:38",
+    "spark/array/array_contains.slt:44",
+    "spark/array/array_contains.slt:50",
+    "spark/array/array_contains.slt:56",
+    "spark/array/array_contains.slt:62",
+    "spark/array/array_contains.slt:68",
+    "spark/array/array_contains.slt:74",
+    "spark/array/array_contains.slt:80"
+  ],
+  "broad_cases": [
+    "spark/array/array_contains.slt:26",
+    "spark/array/array_contains.slt:32",
+    "spark/array/array_contains.slt:38",
+    "spark/array/array_contains.slt:44",
+    "spark/array/array_contains.slt:50",
+    "spark/array/array_contains.slt:56",
+    "spark/array/array_contains.slt:62",
+    "spark/array/array_contains.slt:68",
+    "spark/array/array_contains.slt:74",
+    "spark/array/array_contains.slt:80",
+    "spark/array/array_contains.slt:86",
+    "spark/array/array_contains.slt:92",
+    "spark/array/array_contains.slt:101",
+    "spark/array/array_contains.slt:110",
+    "spark/array/array_contains.slt:123",
+    "spark/array/array_contains.slt:131",
+    "spark/array/array_contains.slt:137"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/array/array_contains.slt",
+      "basic_cases": 17,
+      "query_error_cases": 0,
+      "setup_free": false
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "High-yield partial-pass slice with stable DDL/setup and null-semantic residual failures."
+  }
+}

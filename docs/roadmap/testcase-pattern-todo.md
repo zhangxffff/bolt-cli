@@ -155,3 +155,39 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - The remaining failures collapse to canonical literal-type conversion or rendering gaps, not runner coverage blockers.
 - What would unblock it:
   - Extend canonical literal type support and date/time/timestamp rendering for the affected Substrait literal shapes.
+
+### Pattern: `spark:array:array_contains.ddl_setup_gap`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `3` cases in the Round `019` array_contains slice
+- Representative files:
+  - `spark/array/array_contains.slt`
+- Representative cases:
+  - `CREATE TABLE test_arrays AS VALUES ...`
+  - `SELECT column1, array_contains(column2, column3), array_contains(column2, 10) FROM test_arrays ORDER BY column1;`
+  - `DROP TABLE test_arrays;`
+- Stable failure category: `protocol_error` / `unknown_error`
+- Stable diagnostic or reason: `invalid_json_contract` caused by one-shot CLI execution with no persistent DDL/catalog state
+- Why deferred:
+  - Round `019` already unlocks the high-yield scalar and nested-array cases without widening the runner or CLI contract.
+  - The remaining failures depend on multi-statement table lifecycle support, which is outside the current one-shot coverage-first loop.
+- What would unblock it:
+  - Add explicit multi-statement or persistent session support to `bolt-cli`, or model the setup via repo-local fixture rewriting.
+
+### Pattern: `spark:array:array_contains.null_semantics`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `3` cases in the Round `019` array_contains slice
+- Representative files:
+  - `spark/array/array_contains.slt`
+- Representative cases:
+  - `SELECT array_contains(array(1, NULL, 3), 2);`
+  - `SELECT array_contains(array(NULL, NULL), 1);`
+  - `SELECT array_contains(array('a', NULL, 'c'), 'd');`
+- Stable failure category: `pass`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - The planner and runtime execute these queries successfully, but the residual failures collapse to stable null-propagation semantics rather than coverage blockers.
+  - Round `019` already captures the majority of scalar and nested-array cases.
+- What would unblock it:
+  - Align `array_contains` null semantics or result normalization with the upstream Spark/DataFusion expectations.
