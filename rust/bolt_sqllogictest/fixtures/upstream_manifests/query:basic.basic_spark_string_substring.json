@@ -1,0 +1,75 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:string:substring",
+  "total_cases": 22,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_110",
+    "eligible_cases": 22,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/string/substring.slt:19",
+    "spark/string/substring.slt:24",
+    "spark/string/substring.slt:29",
+    "spark/string/substring.slt:35",
+    "spark/string/substring.slt:40",
+    "spark/string/substring.slt:46",
+    "spark/string/substring.slt:52",
+    "spark/string/substring.slt:57",
+    "spark/string/substring.slt:63",
+    "spark/string/substring.slt:68",
+    "spark/string/substring.slt:74",
+    "spark/string/substring.slt:79",
+    "spark/string/substring.slt:85",
+    "spark/string/substring.slt:90",
+    "spark/string/substring.slt:95",
+    "spark/string/substring.slt:100",
+    "spark/string/substring.slt:105",
+    "spark/string/substring.slt:110",
+    "spark/string/substring.slt:129",
+    "spark/string/substring.slt:156",
+    "spark/string/substring.slt:161",
+    "spark/string/substring.slt:180"
+  ],
+  "broad_cases": [
+    "spark/string/substring.slt:19",
+    "spark/string/substring.slt:24",
+    "spark/string/substring.slt:29",
+    "spark/string/substring.slt:35",
+    "spark/string/substring.slt:40",
+    "spark/string/substring.slt:46",
+    "spark/string/substring.slt:52",
+    "spark/string/substring.slt:57",
+    "spark/string/substring.slt:63",
+    "spark/string/substring.slt:68",
+    "spark/string/substring.slt:74",
+    "spark/string/substring.slt:79",
+    "spark/string/substring.slt:85",
+    "spark/string/substring.slt:90",
+    "spark/string/substring.slt:95",
+    "spark/string/substring.slt:100",
+    "spark/string/substring.slt:105",
+    "spark/string/substring.slt:110",
+    "spark/string/substring.slt:129",
+    "spark/string/substring.slt:156",
+    "spark/string/substring.slt:161",
+    "spark/string/substring.slt:180"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/string/substring.slt",
+      "query_basic_cases": 22,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
