@@ -1,0 +1,2 @@
+query error DataFusion error: Execution error: The url is invalid: inva lid://spark\.apache\.org/path\?query=1\. Use `try_parse_url` to tolerate invalid URL and return NULL instead\. SQLSTATE: 22P02
+SELECT parse_url('inva lid://spark.apache.org/path?query=1', 'QUERY');
