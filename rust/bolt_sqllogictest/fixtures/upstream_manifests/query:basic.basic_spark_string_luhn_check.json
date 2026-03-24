@@ -1,0 +1,83 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:string:luhn_check",
+  "total_cases": 26,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_098",
+    "eligible_cases": 26,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/string/luhn_check.slt:19",
+    "spark/string/luhn_check.slt:25",
+    "spark/string/luhn_check.slt:31",
+    "spark/string/luhn_check.slt:36",
+    "spark/string/luhn_check.slt:41",
+    "spark/string/luhn_check.slt:46",
+    "spark/string/luhn_check.slt:51",
+    "spark/string/luhn_check.slt:57",
+    "spark/string/luhn_check.slt:63",
+    "spark/string/luhn_check.slt:69",
+    "spark/string/luhn_check.slt:75",
+    "spark/string/luhn_check.slt:80",
+    "spark/string/luhn_check.slt:85",
+    "spark/string/luhn_check.slt:90",
+    "spark/string/luhn_check.slt:95",
+    "spark/string/luhn_check.slt:101",
+    "spark/string/luhn_check.slt:106",
+    "spark/string/luhn_check.slt:111",
+    "spark/string/luhn_check.slt:116",
+    "spark/string/luhn_check.slt:122",
+    "spark/string/luhn_check.slt:128",
+    "spark/string/luhn_check.slt:133",
+    "spark/string/luhn_check.slt:138",
+    "spark/string/luhn_check.slt:144",
+    "spark/string/luhn_check.slt:150",
+    "spark/string/luhn_check.slt:155"
+  ],
+  "broad_cases": [
+    "spark/string/luhn_check.slt:19",
+    "spark/string/luhn_check.slt:25",
+    "spark/string/luhn_check.slt:31",
+    "spark/string/luhn_check.slt:36",
+    "spark/string/luhn_check.slt:41",
+    "spark/string/luhn_check.slt:46",
+    "spark/string/luhn_check.slt:51",
+    "spark/string/luhn_check.slt:57",
+    "spark/string/luhn_check.slt:63",
+    "spark/string/luhn_check.slt:69",
+    "spark/string/luhn_check.slt:75",
+    "spark/string/luhn_check.slt:80",
+    "spark/string/luhn_check.slt:85",
+    "spark/string/luhn_check.slt:90",
+    "spark/string/luhn_check.slt:95",
+    "spark/string/luhn_check.slt:101",
+    "spark/string/luhn_check.slt:106",
+    "spark/string/luhn_check.slt:111",
+    "spark/string/luhn_check.slt:116",
+    "spark/string/luhn_check.slt:122",
+    "spark/string/luhn_check.slt:128",
+    "spark/string/luhn_check.slt:133",
+    "spark/string/luhn_check.slt:138",
+    "spark/string/luhn_check.slt:144",
+    "spark/string/luhn_check.slt:150",
+    "spark/string/luhn_check.slt:155"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/string/luhn_check.slt",
+      "query_basic_cases": 26,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
