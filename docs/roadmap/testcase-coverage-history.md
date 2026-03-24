@@ -664,7 +664,7 @@ Use this template for every new round:
 - New supported patterns: `none`
 - New TODO patterns: `spark:aggregate:avg.unsupported_rel.aggregate`
 - Top failure reasons: `result_mismatch (6)`
-- Related commit: `none`
+- Related commit: `test: record coverage round 030 zero-gain stop`
 - Global snapshot: `.artifacts/coverage/snapshots/030/global-summary.json`
 - Artifacts:
   - `.artifacts/coverage/030/summary.json`

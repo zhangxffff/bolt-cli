@@ -117,6 +117,7 @@ Captured at: 2026-03-24 UTC
 
 ## Recent Commits
 ### `bolt-cli`
+- `478f954` `test: record coverage round 030 zero-gain stop`
 - `c2569cd` `feat: coverage round 029 support query:basic (+1 pass, +3 runnable)`
 - `366c5ba` `feat: coverage round 028 support query:basic (+3 pass, +11 runnable)`
 - `43a31a8` `feat: coverage round 027 support query:basic (+3 pass, +4 runnable)`
