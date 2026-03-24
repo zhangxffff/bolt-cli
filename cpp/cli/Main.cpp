@@ -31,6 +31,7 @@
 #include "CliRunner.h"
 
 #include <gflags/gflags.h>
+#include <glog/logging.h>
 
 #include <string>
 #include <string_view>
@@ -55,6 +56,11 @@ constexpr std::string_view kBuildHelperPath = BOLT_CLI_BUILD_HELPER_PATH;
 }
 
 int main(int argc, char** argv) {
+  google::InitGoogleLogging(argv[0]);
+  FLAGS_logtostderr = 1;
+  FLAGS_minloglevel = google::FATAL;
+  FLAGS_stderrthreshold = google::FATAL;
+
   gflags::SetUsageMessage(
       "bolt-cli \"<sql>\" [--table name=path ...] [--format table|json] [--dump_substrait]");
 
@@ -91,5 +97,7 @@ int main(int argc, char** argv) {
   config.tableBindings = extracted.tableBindings;
 
   bytedance::bolt::tool::cli::CliRunner runner{std::move(config)};
-  return runner.run(args);
+  const auto exitCode = runner.run(args);
+  google::ShutdownGoogleLogging();
+  return exitCode;
 }

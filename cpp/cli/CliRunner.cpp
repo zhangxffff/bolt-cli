@@ -29,10 +29,19 @@
  */
 
 #include "CliRunner.h"
+#include "HelperResponse.h"
+#include "runtime/BoltRuntime.h"
+#include "substrait_compat/Diagnostics.h"
+#include "substrait_compat/Validator.h"
 #include "bolt/common/base/Exceptions.h"
+#include "bolt/common/encode/Base64.h"
+#include "bolt/substrait/proto/substrait/plan.pb.h"
+
+#include <folly/json.h>
 
 #include <filesystem>
 #include <iostream>
+#include <sstream>
 
 namespace bytedance::bolt::tool::cli {
 namespace {
@@ -46,6 +55,47 @@ constexpr std::string_view kTableFlagPrefix{"--table="};
 
 bool isSupportedFormat(std::string_view format) {
   return format == kTableFormat || format == kJsonFormat;
+}
+
+std::string makeRuntimeErrorResponse(
+    std::string_view planner,
+    std::string_view message) {
+  folly::dynamic response = folly::dynamic::object();
+  response["status"] = "error";
+  response["category"] = "runtime_error";
+  response["planner"] =
+      planner.empty() ? folly::dynamic("bolt-runtime")
+                      : folly::dynamic(std::string(planner));
+  response["message"] = std::string(message);
+  return folly::toJson(response) + "\n";
+}
+
+std::string renderExecutionResult(
+    std::string_view format,
+    const ParsedHelperResponse& parsedResponse,
+    const runtime::ExecutionResult& executionResult) {
+  if (format == kTableFormat) {
+    std::ostringstream out;
+    for (const auto& row : executionResult.rows) {
+      out << row << "\n";
+    }
+    return out.str();
+  }
+
+  auto response = folly::parseJson(parsedResponse.rawJson);
+  BOLT_USER_CHECK(
+      response.isObject(),
+      "Helper response must be a JSON object to attach runtime results.");
+  response["runtime"] = "bolt";
+  response["schema"] = executionResult.schema;
+  response["row_count"] =
+      static_cast<int64_t>(executionResult.rows.size());
+  folly::dynamic rows = folly::dynamic::array();
+  for (const auto& row : executionResult.rows) {
+    rows.push_back(row);
+  }
+  response["rows"] = std::move(rows);
+  return folly::toJson(response) + "\n";
 }
 
 } // namespace
@@ -157,12 +207,49 @@ int CliRunner::run(const std::vector<std::string>& argv) const {
 
   HelperClient helperClient;
   const auto response = helperClient.invoke(invocation.helperBinaryPath, request);
-  if (invocation.format == kJsonFormat) {
+  try {
+    const auto parsedResponse = parseHelperResponseJson(response);
+    if (parsedResponse.status == "ok" &&
+        parsedResponse.substraitPlanBase64.has_value()) {
+      ::substrait::Plan plan;
+      try {
+        const auto serializedPlan = bytedance::bolt::encoding::Base64::decode(
+            parsedResponse.substraitPlanBase64.value());
+        BOLT_USER_CHECK(
+            plan.ParseFromString(serializedPlan),
+            "Failed to parse Substrait plan returned by helper.");
+      } catch (const std::exception& error) {
+        std::cout << makeProtocolErrorResponse(error.what());
+        return 1;
+      }
+
+      try {
+        substrait_compat::CompatibilityValidator validator;
+        const auto diagnostics = validator.validate(plan);
+        if (!diagnostics.empty()) {
+          std::cout << substrait_compat::makeCompatibilityErrorResponse(
+              parsedResponse.planner, diagnostics);
+          return 1;
+        }
+
+        runtime::BoltRuntime runtime;
+        const auto executionResult =
+            runtime.execute(plan, invocation.tableBindings);
+        std::cout << renderExecutionResult(
+            invocation.format, parsedResponse, executionResult);
+        return 0;
+      } catch (const std::exception& error) {
+        std::cout << makeRuntimeErrorResponse(parsedResponse.planner, error.what());
+        return 1;
+      }
+    }
+
     std::cout << response;
-  } else {
-    std::cout << response;
+    return parsedResponse.status == "ok" ? 0 : 1;
+  } catch (const std::exception& error) {
+    std::cout << makeProtocolErrorResponse(error.what());
+    return 1;
   }
-  return 0;
 }
 
 } // namespace bytedance::bolt::tool::cli

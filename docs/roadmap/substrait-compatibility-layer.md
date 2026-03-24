@@ -42,8 +42,9 @@ The cross-repo boundary for this design is tracked in [Bolt Dependency Boundary]
   - `bolt/substrait/SubstraitToBoltExpr.h`
   - `bolt/substrait/BoltSubstraitSignature.h`
   - `bolt/substrait/SubstraitExtensionCollector.h`
-- This repo currently has only a Stage `01` stub.
-- No shared diagnostic taxonomy exists yet outside the planning docs.
+- This repo now has the first shared validator slice in `cpp/substrait_compat/*`.
+- Stage `02` already uses that validator to fail unsupported plans before runtime execution.
+- Aggregate is intentionally classified as `compatibility_gap` in the current MVP boundary; enabling it later is an explicit follow-up, not a silent runtime behavior change.
 
 ## Planned Abstractions
 ### CapabilityRegistry

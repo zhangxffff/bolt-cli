@@ -12,6 +12,7 @@ class BoltCliConan(ConanFile):
     default_options = {
         "with_tests": True,
         "bolt/*:enable_testutil": False,
+        "bolt/*:enable_substrait": True,
     }
 
     exports_sources = (

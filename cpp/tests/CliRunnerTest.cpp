@@ -30,6 +30,8 @@
 
 #include "CliRunner.h"
 #include "bolt/common/base/BoltException.h"
+#include "bolt/common/encode/Base64.h"
+#include "bolt/substrait/proto/substrait/plan.pb.h"
 
 #include <filesystem>
 #include <fstream>
@@ -41,6 +43,50 @@
 using namespace bytedance::bolt::tool::cli;
 
 namespace {
+
+std::string encodeProjectReadPlan() {
+  ::substrait::Plan plan;
+  auto* root = plan.add_relations()->mutable_root();
+  root->add_names("expr");
+
+  auto* project = root->mutable_input()->mutable_project();
+  project->mutable_common()->mutable_emit()->add_output_mapping(0);
+  project->add_expressions()->mutable_literal()->set_i64(1);
+
+  auto* read = project->mutable_input()->mutable_read();
+  read->mutable_base_schema()->mutable_struct_()->set_nullability(
+      ::substrait::Type_Nullability_NULLABILITY_REQUIRED);
+  read->mutable_virtual_table()->add_values();
+
+  std::string serialized;
+  EXPECT_TRUE(plan.SerializeToString(&serialized));
+  return bytedance::bolt::encoding::Base64::encode(
+      serialized.data(), serialized.size());
+}
+
+std::string encodeNamedTableReadPlan() {
+  ::substrait::Plan plan;
+  auto* root = plan.add_relations()->mutable_root();
+  root->add_names("value");
+
+  auto* read = root->mutable_input()->mutable_read();
+  read->mutable_base_schema()->add_names("value");
+  read->mutable_base_schema()->mutable_struct_()->add_types()->mutable_i64();
+  read->mutable_base_schema()->mutable_struct_()->set_nullability(
+      ::substrait::Type_Nullability_NULLABILITY_REQUIRED);
+  read->mutable_named_table()->add_names("data");
+
+  std::string serialized;
+  EXPECT_TRUE(plan.SerializeToString(&serialized));
+  return bytedance::bolt::encoding::Base64::encode(
+      serialized.data(), serialized.size());
+}
+
+std::string encodeGarbagePlanPayload() {
+  constexpr std::string_view kGarbagePayload{"not-a-valid-substrait-plan"};
+  return bytedance::bolt::encoding::Base64::encode(
+      kGarbagePayload.data(), kGarbagePayload.size());
+}
 
 template <typename Fn>
 void expectUserError(Fn&& fn, std::string_view needle) {
@@ -217,6 +263,119 @@ TEST_F(CliRunnerTest, runInvokesHelperWithStructuredRequest) {
   EXPECT_NE(std::string::npos, request.find("\"sql\":\"SELECT 1\""));
   EXPECT_NE(std::string::npos, request.find("\"dump_substrait\":true"));
   EXPECT_NE(std::string::npos, request.find("\"tables\":[]"));
+}
+
+TEST_F(CliRunnerTest, runExecutesSupportedPlanAndAppendsRuntimeRows) {
+  const auto helperPath = writeExecutable(
+      tempDir_ / "bin" / "bolt_datafusion_frontend_values",
+      fmt::format(
+          "#!/usr/bin/env bash\n"
+          "set -euo pipefail\n"
+          "cat >/dev/null\n"
+          "printf '%s\\n' '{}'\n",
+          fmt::format(
+              "{{\"status\":\"ok\",\"planner\":\"datafusion-substrait\",\"message\":\"planned\",\"substrait_plan_base64\":\"{}\"}}",
+              encodeProjectReadPlan())));
+
+  CliConfig config;
+  config.format = "json";
+  config.helperBinaryPath = helperPath.string();
+  CliRunner runner{config};
+
+  testing::internal::CaptureStdout();
+  const auto exitCode = runner.run({"/tmp/bin/bolt-cli", "SELECT 1"});
+  const auto output = testing::internal::GetCapturedStdout();
+
+  EXPECT_EQ(0, exitCode);
+  EXPECT_NE(std::string::npos, output.find("\"runtime\":\"bolt\""));
+  EXPECT_NE(std::string::npos, output.find("\"row_count\":1"));
+  EXPECT_NE(std::string::npos, output.find("\"rows\":["));
+}
+
+TEST_F(CliRunnerTest, runPreservesSubstraitJsonWhenDumpRequested) {
+  const auto helperPath = writeExecutable(
+      tempDir_ / "bin" / "bolt_datafusion_frontend_dump",
+      fmt::format(
+          "#!/usr/bin/env bash\n"
+          "set -euo pipefail\n"
+          "cat >/dev/null\n"
+          "printf '%s\\n' '{}'\n",
+          fmt::format(
+              "{{\"status\":\"ok\",\"planner\":\"datafusion-substrait\",\"message\":\"planned\",\"substrait_plan_base64\":\"{}\",\"substrait_plan_json\":\"{{\\\"relations\\\":[]}}\"}}",
+              encodeProjectReadPlan())));
+
+  CliConfig config;
+  config.format = "json";
+  config.helperBinaryPath = helperPath.string();
+  config.dumpSubstrait = true;
+  CliRunner runner{config};
+
+  testing::internal::CaptureStdout();
+  const auto exitCode = runner.run({"/tmp/bin/bolt-cli", "SELECT 1"});
+  const auto output = testing::internal::GetCapturedStdout();
+
+  EXPECT_EQ(0, exitCode);
+  EXPECT_NE(std::string::npos, output.find("\"runtime\":\"bolt\""));
+  EXPECT_NE(
+      std::string::npos,
+      output.find("\"substrait_plan_json\":\"{\\\"relations\\\":[]}\""));
+}
+
+TEST_F(CliRunnerTest, runEmitsRuntimeErrorForMissingTableBinding) {
+  const auto helperPath = writeExecutable(
+      tempDir_ / "bin" / "bolt_datafusion_frontend_named_table",
+      fmt::format(
+          "#!/usr/bin/env bash\n"
+          "set -euo pipefail\n"
+          "cat >/dev/null\n"
+          "printf '%s\\n' '{}'\n",
+          fmt::format(
+              "{{\"status\":\"ok\",\"planner\":\"datafusion-substrait\",\"message\":\"planned\",\"substrait_plan_base64\":\"{}\"}}",
+              encodeNamedTableReadPlan())));
+
+  CliConfig config;
+  config.format = "json";
+  config.helperBinaryPath = helperPath.string();
+  CliRunner runner{config};
+
+  testing::internal::CaptureStdout();
+  const auto exitCode =
+      runner.run({"/tmp/bin/bolt-cli", "SELECT * FROM data"});
+  const auto output = testing::internal::GetCapturedStdout();
+
+  EXPECT_EQ(1, exitCode);
+  EXPECT_NE(std::string::npos, output.find("\"category\":\"runtime_error\""));
+  EXPECT_NE(
+      std::string::npos,
+      output.find("Missing --table binding for Substrait named table"));
+}
+
+TEST_F(CliRunnerTest, runEmitsProtocolErrorForInvalidSubstraitPayload) {
+  const auto helperPath = writeExecutable(
+      tempDir_ / "bin" / "bolt_datafusion_frontend_invalid_plan",
+      fmt::format(
+          "#!/usr/bin/env bash\n"
+          "set -euo pipefail\n"
+          "cat >/dev/null\n"
+          "printf '%s\\n' '{}'\n",
+          fmt::format(
+              "{{\"status\":\"ok\",\"planner\":\"datafusion-substrait\",\"message\":\"planned\",\"substrait_plan_base64\":\"{}\"}}",
+              encodeGarbagePlanPayload())));
+
+  CliConfig config;
+  config.format = "json";
+  config.helperBinaryPath = helperPath.string();
+  CliRunner runner{config};
+
+  testing::internal::CaptureStdout();
+  const auto exitCode = runner.run({"/tmp/bin/bolt-cli", "SELECT 1"});
+  const auto output = testing::internal::GetCapturedStdout();
+
+  EXPECT_EQ(1, exitCode);
+  EXPECT_NE(std::string::npos, output.find("\"category\":\"protocol_error\""));
+  EXPECT_NE(
+      std::string::npos,
+      output.find("Failed to parse Substrait plan returned by helper"));
 }
 
 TEST_F(CliRunnerTest, extractsRepeatableTableBindingsFromCommandLine) {

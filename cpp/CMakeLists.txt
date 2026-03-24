@@ -1,5 +1,18 @@
-add_library(bolt_cli_base STATIC cli/CliRunner.cpp cli/HelperClient.cpp)
-target_include_directories(bolt_cli_base PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/cli)
+add_library(
+  bolt_cli_base
+  STATIC
+  cli/CliRunner.cpp
+  cli/HelperClient.cpp
+  cli/HelperResponse.cpp
+  runtime/BoltRuntime.cpp
+  substrait_compat/Diagnostics.cpp
+  substrait_compat/Validator.cpp
+)
+target_include_directories(
+  bolt_cli_base
+  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}
+         ${CMAKE_CURRENT_SOURCE_DIR}/cli
+)
 target_link_libraries(
   bolt_cli_base
   PUBLIC bolt::bolt_engine

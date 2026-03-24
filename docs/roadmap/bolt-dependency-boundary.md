@@ -33,12 +33,23 @@ These are the changes most likely to be required once the first external consume
 - add an external-consumer smoke test in the `bolt` repo so future packaging regressions are caught early
 
 ## Changes Already Proven Necessary
-The first standalone `bolt-cli` verification already required one `bolt`-side fix:
+The standalone `bolt-cli` verification has already required these `bolt`-side fixes:
 - `bolt/conanfile.py`
   - editable-mode Conan consumption now maps `bolt::bolt_engine` include dirs to `.` and lib dirs to `_build/<BuildType>/bolt`
   - without this, `find_package(bolt)` resolved the target name but still searched for `libbolt_engine.a` under `/home/.../bolt/lib`
+- `bolt/type/HugeInt.h`
+  - external consumers needed a public `std::hash<int128_t>` / `std::hash<uint128_t>` definition so `bolt` headers using `folly::F14*` containers remain self-contained outside the monorepo
+- `bolt/type/DecimalUtil.h`
+  - external consumers needed the decimal-to-string helper to stop relying on a `std::to_chars(uint128_t)` overload that is not available in this toolchain
 
 This is exactly the kind of minimal packaging repair the split expects in `bolt`: no CLI logic moved back, only external-consumer correctness.
+
+One narrow gap is still open:
+- `parse::registerTypeResolver()` is not linked into `bolt::bolt_engine`
+  - the current `bolt-cli` runtime path works around this by not depending on that symbol
+  - if future external consumers truly need it, `bolt` will need either a wider component boundary or a runtime-oriented public entrypoint
+
+Current Stage `02` close-out does not require additional `bolt` widening beyond that. The narrowed Parquet-only MVP keeps ORC and broader parser/runtime exposure out of the blocking set.
 
 ## Changes That Are Not Required For The Minimal Split
 These are explicitly out of scope for the first migration:

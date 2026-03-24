@@ -8,10 +8,14 @@ name = "bolt_datafusion_frontend"
 path = "src/main.rs"
 
 [dependencies]
+base64 = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-datafusion = { workspace = true, optional = true }
+datafusion = { workspace = true }
+datafusion-substrait = { workspace = true }
+prost = { workspace = true }
+substrait = { workspace = true }
+tokio = { workspace = true }
 
-[features]
-default = []
-planner = ["dep:datafusion"]
+[dev-dependencies]
+tempfile = "3"

@@ -37,7 +37,7 @@ This stage exists for cases where explicit `--table name=path` bindings become t
 | Next Action | keep this stage parked until the core roadmap is complete |
 
 ## Evidence And Verification
-- Stage `02` locks the MVP to explicit `--table name=path` bindings and local Parquet/ORC registration.
+- Stage `02` locks the MVP to explicit `--table name=path` bindings and a local Parquet-first execution path.
 - Stage `03` keeps ClickBench dataset setup inside a benchmark harness.
 - The shared compatibility design in [Substrait Compatibility Layer Plan](./substrait-compatibility-layer.md) starts only after a Substrait plan already exists.
 
