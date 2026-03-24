@@ -1,0 +1,65 @@
+statement error DataFusion error: Invalid or Unsupported Configuration: could not find config namespace for key "aabbcc"
+SET aabbcc to '1'
+
+statement error DataFusion error: Error parsing '1' as bool
+SET datafusion.execution.coalesce_batches to 1
+
+statement error DataFusion error: Error parsing 'abc' as bool
+SET datafusion.execution.coalesce_batches to abc
+
+statement error DataFusion error: Error parsing '-1' as usize
+SET datafusion.execution.batch_size to -1
+
+statement error DataFusion error: Error parsing 'abc' as usize
+SET datafusion.execution.batch_size to abc
+
+statement error External error: invalid digit found in string
+SET datafusion.execution.batch_size to 0.1
+
+statement error Arrow error: Parser error: Invalid timezone "\+08:00:00": failed to parse timezone
+SELECT '2000-01-01T00:00:00'::TIMESTAMP::TIMESTAMPTZ
+
+statement error Arrow error: Parser error: Invalid timezone "08:00": failed to parse timezone
+SELECT '2000-01-01T00:00:00'::TIMESTAMP::TIMESTAMPTZ
+
+statement error Arrow error: Parser error: Invalid timezone "08": failed to parse timezone
+SELECT '2000-01-01T00:00:00'::TIMESTAMP::TIMESTAMPTZ
+
+statement error Arrow error: Parser error: Invalid timezone "Asia/Taipei2": failed to parse timezone
+SELECT '2000-01-01T00:00:00'::TIMESTAMP::TIMESTAMPTZ
+
+statement error Not enough memory to continue external sort
+EXPLAIN ANALYZE SELECT * FROM generate_series(1, 1000) AS t1(v1) ORDER BY v1
+
+statement error DataFusion error: Invalid or Unsupported Configuration: Could not find config namespace "dataexplosion"
+RESET dataexplosion.execution.batch_size
+
+statement error DataFusion error: Invalid or Unsupported Configuration: Config value "exec" not found on ConfigOptions
+RESET datafusion.exec.batch_size
+
+statement error DataFusion error: Invalid or Unsupported Configuration: Config value "batches_size" not found on ExecutionOptions
+RESET datafusion.execution.batches_size
+
+statement error DataFusion error: Invalid or Unsupported Configuration: Config field is a scalar usize and does not have nested field "bar"
+RESET datafusion.execution.batch_size.bar
+
+statement error DataFusion error: Error during planning: Unsupported value Null
+SET datafusion.runtime.memory_limit = NULL
+
+statement error DataFusion error: Error during planning: Unsupported value Null
+SET datafusion.runtime.list_files_cache_ttl = NULL
+
+statement error DataFusion error: Error during planning: Duration should not be empty or blank for 'datafusion.runtime.list_files_cache_ttl'
+SET datafusion.runtime.list_files_cache_ttl = ' '
+
+statement error DataFusion error: Error during planning: Failed to parse number from duration '18446744073709551616s' for 'datafusion.runtime.list_files_cache_ttl'
+SET datafusion.runtime.list_files_cache_ttl = '18446744073709551616s'
+
+statement error DataFusion error: Error during planning: Duration has overflowed allowed maximum limit due to 'mins \* 60' when setting 'datafusion\.runtime\.list_files_cache_ttl'
+SET datafusion.runtime.list_files_cache_ttl = '307445734561825861m'
+
+statement error DataFusion error: Error during planning: Duration has overflowed allowed maximum limit due to 'mins \* 60 \+ secs' when setting 'datafusion\.runtime\.list_files_cache_ttl'
+SET datafusion.runtime.list_files_cache_ttl = '307445734561825860m60s'
+
+statement error DataFusion error: Error during planning: Duration has overflowed allowed maximum limit due to 'mins \* 60 \+ secs' when setting 'datafusion\.runtime\.list_files_cache_ttl'
+SET datafusion.runtime.list_files_cache_ttl = '1m18446744073709551556s'
