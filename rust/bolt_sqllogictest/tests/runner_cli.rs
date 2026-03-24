@@ -58,6 +58,9 @@ case "$sql" in
   "SELECT 1+2, 3/4, cos(0)")
     printf '%s\n' '{"status":"ok","planner":"datafusion-substrait","message":"planned"}'
     ;;
+  "SELECT rowsort_fixture()")
+    printf '%s\n' '{"status":"ok","planner":"datafusion-substrait","message":"planned","rows":["2","1"]}'
+    ;;
   "SELEKT 1;")
     printf '%s\n' '{"status":"error","category":"unknown_error","planner":"bolt-cli","message":"parse error"}'
     ;;
@@ -242,6 +245,42 @@ fn binary_runs_query_basic_fixture_and_prints_machine_readable_report() {
     assert_eq!(report["results"][1]["actual_category"], "pass");
     assert_eq!(report["results"][1]["matched"], true);
     assert_eq!(report["results"][1]["sql"], "SELECT 1+2, 3/4, cos(0)");
+}
+
+#[test]
+fn binary_runs_query_rowsort_fixture_and_sorts_rows_before_compare() {
+    let test_dir = TestDir::new();
+    let cli_path = write_stub_cli(&test_dir);
+    let fixture_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("fixtures")
+        .join("curated")
+        .join("query_rowsort.slt");
+
+    let binary_path = std::env::var("CARGO_BIN_EXE_bolt_sqllogictest")
+        .expect("cargo should provide the bolt_sqllogictest binary path");
+
+    let output = Command::new(binary_path)
+        .arg("--bolt-cli")
+        .arg(&cli_path)
+        .arg("--fixture")
+        .arg(&fixture_path)
+        .output()
+        .expect("binary should run");
+
+    assert!(
+        output.status.success(),
+        "runner should exit successfully: stdout={}, stderr={}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+
+    let report: Value =
+        serde_json::from_slice(&output.stdout).expect("runner should print valid json");
+    assert_eq!(report["summary"]["total_cases"], 1);
+    assert_eq!(report["summary"]["passed_cases"], 1);
+    assert_eq!(report["summary"]["failed_cases"], 0);
+    assert_eq!(report["results"][0]["sql"], "SELECT rowsort_fixture()");
+    assert_eq!(report["results"][0]["matched"], true);
 }
 
 #[test]

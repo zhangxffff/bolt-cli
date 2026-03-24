@@ -1,0 +1,7 @@
+# Curated upstream-derived query:rowsort fixture.
+
+query I rowsort
+SELECT rowsort_fixture()
+----
+1
+2
