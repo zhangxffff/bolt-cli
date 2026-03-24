@@ -1,0 +1,87 @@
+{
+  "pattern_id": "query:rowsort",
+  "subpattern_id": "query:rowsort:nullif",
+  "total_cases": 28,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_full_round_039",
+    "eligible_cases": 28,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "nullif.slt:18",
+    "nullif.slt:34",
+    "nullif.slt:45",
+    "nullif.slt:56",
+    "nullif.slt:67",
+    "nullif.slt:78",
+    "nullif.slt:90",
+    "nullif.slt:95",
+    "nullif.slt:100",
+    "nullif.slt:105",
+    "nullif.slt:110",
+    "nullif.slt:115",
+    "nullif.slt:118",
+    "nullif.slt:123",
+    "nullif.slt:128",
+    "nullif.slt:133",
+    "nullif.slt:138",
+    "nullif.slt:141",
+    "nullif.slt:148",
+    "nullif.slt:153",
+    "nullif.slt:158",
+    "nullif.slt:163",
+    "nullif.slt:168",
+    "nullif.slt:173",
+    "nullif.slt:180",
+    "nullif.slt:191",
+    "nullif.slt:199",
+    "nullif.slt:207"
+  ],
+  "broad_cases": [
+    "nullif.slt:18",
+    "nullif.slt:34",
+    "nullif.slt:45",
+    "nullif.slt:56",
+    "nullif.slt:67",
+    "nullif.slt:78",
+    "nullif.slt:90",
+    "nullif.slt:95",
+    "nullif.slt:100",
+    "nullif.slt:105",
+    "nullif.slt:110",
+    "nullif.slt:115",
+    "nullif.slt:118",
+    "nullif.slt:123",
+    "nullif.slt:128",
+    "nullif.slt:133",
+    "nullif.slt:138",
+    "nullif.slt:141",
+    "nullif.slt:148",
+    "nullif.slt:153",
+    "nullif.slt:158",
+    "nullif.slt:163",
+    "nullif.slt:168",
+    "nullif.slt:173",
+    "nullif.slt:180",
+    "nullif.slt:191",
+    "nullif.slt:199",
+    "nullif.slt:207"
+  ],
+  "representative_files": [
+    {
+      "file": "nullif.slt",
+      "rowsort_cases": 28,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first rowsort round using full-file sample/broad parity for rapid looping."
+  }
+}
