@@ -71,8 +71,7 @@ esac
             .expect("stub cli metadata should exist")
             .permissions();
         permissions.set_mode(0o755);
-        fs::set_permissions(&script_path, permissions)
-            .expect("stub cli should be executable");
+        fs::set_permissions(&script_path, permissions).expect("stub cli should be executable");
     }
 
     script_path
@@ -82,8 +81,9 @@ esac
 fn binary_runs_fixture_and_prints_machine_readable_report() {
     let test_dir = TestDir::new();
     let cli_path = write_stub_cli(&test_dir);
-    let fixture_path =
-        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("fixtures").join("smoke.slt");
+    let fixture_path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("fixtures")
+        .join("smoke.slt");
 
     let binary_path = std::env::var("CARGO_BIN_EXE_bolt_sqllogictest")
         .expect("cargo should provide the bolt_sqllogictest binary path");
@@ -106,6 +106,16 @@ fn binary_runs_fixture_and_prints_machine_readable_report() {
     let report: Value =
         serde_json::from_slice(&output.stdout).expect("runner should print valid json");
 
+    assert_eq!(report["fixtures"].as_array().map(Vec::len), Some(1));
+    assert_eq!(
+        report["fixtures"][0]["fixture"],
+        fixture_path.display().to_string()
+    );
+    assert_eq!(report["fixtures"][0]["summary"]["total_cases"], 5);
+    assert_eq!(
+        report["results"][0]["fixture"],
+        fixture_path.display().to_string()
+    );
     assert_eq!(report["summary"]["total_cases"], 5);
     assert_eq!(report["summary"]["passed_cases"], 5);
     assert_eq!(report["summary"]["failed_cases"], 0);
@@ -126,15 +136,95 @@ fn binary_runs_fixture_and_prints_machine_readable_report() {
     assert_eq!(report["results"][1]["actual_category"], "unknown_error");
     assert_eq!(report["results"][1]["matched"], true);
 
-    assert_eq!(report["results"][2]["expected_category"], "compatibility_gap");
+    assert_eq!(
+        report["results"][2]["expected_category"],
+        "compatibility_gap"
+    );
     assert_eq!(report["results"][2]["actual_category"], "compatibility_gap");
-    assert_eq!(report["results"][2]["known_failure"]["reason"], "smoke_compatibility_gap");
+    assert_eq!(
+        report["results"][2]["known_failure"]["reason"],
+        "smoke_compatibility_gap"
+    );
     assert_eq!(report["results"][2]["known_failure"]["matched"], true);
 
     assert_eq!(report["results"][4]["expected_category"], "protocol_error");
     assert_eq!(report["results"][4]["actual_category"], "protocol_error");
-    assert_eq!(report["results"][4]["known_failure"]["reason"], "smoke_protocol_error");
+    assert_eq!(
+        report["results"][4]["known_failure"]["reason"],
+        "smoke_protocol_error"
+    );
     assert_eq!(report["results"][4]["known_failure"]["matched"], true);
+}
+
+#[test]
+fn binary_runs_fixture_directory_and_reports_per_fixture_summaries() {
+    let test_dir = TestDir::new();
+    let cli_path = write_stub_cli(&test_dir);
+    let fixture_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("fixtures")
+        .join("curated");
+
+    let binary_path = std::env::var("CARGO_BIN_EXE_bolt_sqllogictest")
+        .expect("cargo should provide the bolt_sqllogictest binary path");
+
+    let output = Command::new(binary_path)
+        .arg("--bolt-cli")
+        .arg(&cli_path)
+        .arg("--fixture")
+        .arg(&fixture_dir)
+        .output()
+        .expect("binary should run");
+
+    assert!(
+        output.status.success(),
+        "runner should exit successfully: stdout={}, stderr={}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+
+    let report: Value =
+        serde_json::from_slice(&output.stdout).expect("runner should print valid json");
+
+    assert_eq!(report["fixture"], fixture_dir.display().to_string());
+    assert_eq!(report["summary"]["total_cases"], 5);
+    assert_eq!(report["summary"]["passed_cases"], 5);
+    assert_eq!(report["summary"]["failed_cases"], 0);
+    assert_eq!(report["summary"]["known_failure_cases"], 2);
+    assert_eq!(report["summary"]["unexpected_failure_cases"], 0);
+
+    assert_eq!(report["fixtures"].as_array().map(Vec::len), Some(2));
+
+    assert_eq!(
+        report["fixtures"][0]["fixture"],
+        fixture_dir.join("baseline.slt").display().to_string()
+    );
+    assert_eq!(report["fixtures"][0]["summary"]["total_cases"], 2);
+    assert_eq!(report["fixtures"][0]["summary"]["passed_cases"], 2);
+
+    assert_eq!(
+        report["fixtures"][1]["fixture"],
+        fixture_dir.join("diagnostics.slt").display().to_string()
+    );
+    assert_eq!(report["fixtures"][1]["summary"]["total_cases"], 3);
+    assert_eq!(report["fixtures"][1]["summary"]["known_failure_cases"], 2);
+
+    assert_eq!(report["results"].as_array().map(Vec::len), Some(5));
+    assert_eq!(
+        report["results"][0]["fixture"],
+        fixture_dir.join("baseline.slt").display().to_string()
+    );
+    assert_eq!(
+        report["results"][2]["fixture"],
+        fixture_dir.join("diagnostics.slt").display().to_string()
+    );
+    assert_eq!(
+        report["results"][2]["known_failure"]["reason"],
+        "curated_compatibility_gap"
+    );
+    assert_eq!(
+        report["results"][4]["known_failure"]["reason"],
+        "curated_protocol_error"
+    );
 }
 
 #[test]
@@ -157,8 +247,7 @@ printf '%s\n' 'not-json'
             .expect("stub cli metadata should exist")
             .permissions();
         permissions.set_mode(0o755);
-        fs::set_permissions(&cli_path, permissions)
-            .expect("stub cli should be executable");
+        fs::set_permissions(&cli_path, permissions).expect("stub cli should be executable");
     }
 
     let fixture_path = write_fixture(
@@ -198,6 +287,9 @@ printf '%s\n' 'not-json'
     assert_eq!(report["results"][0]["expected_category"], "pass");
     assert_eq!(report["results"][0]["actual_category"], Value::Null);
     assert_eq!(report["results"][0]["matched"], false);
-    assert_eq!(report["results"][0]["failure_reason"], "invalid_json_contract");
+    assert_eq!(
+        report["results"][0]["failure_reason"],
+        "invalid_json_contract"
+    );
     assert_eq!(report["results"][0]["known_failure"], Value::Null);
 }

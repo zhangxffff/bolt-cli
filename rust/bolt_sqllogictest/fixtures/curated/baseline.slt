@@ -1,0 +1,7 @@
+# Curated repo-local baseline fixture.
+
+statement ok
+SELECT 1;
+
+statement error
+SELEKT 1;

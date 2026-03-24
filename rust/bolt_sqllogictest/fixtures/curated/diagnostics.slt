@@ -1,0 +1,10 @@
+# Curated repo-local diagnostics fixture.
+
+statement compatibility_gap
+SELECT compatibility_gap();
+
+statement runtime_error
+SELECT runtime_error();
+
+statement protocol_error
+SELECT protocol_error();

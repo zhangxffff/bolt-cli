@@ -8,8 +8,10 @@ Captured at: 2026-03-24 UTC
 - Stage `02` is closed as a Parquet-only MVP.
 - Stage `03A` is implemented locally: the ClickBench harness now supports both seed and full-corpus baseline generation.
 - Stage `03.6` is implemented locally: the ClickBench ledger now exposes a stable `repair_priority` queue that makes the aggregate and filter repair fronts explicit.
+- Stage `03` contract freeze is implemented locally: the ledger top-level/per-row schema and the `frontend_gap` rule are now explicit in code and roadmap docs.
 - Stage `04A` is implemented locally: `bolt_sqllogictest` now has a tiny runner binary, a file-backed smoke fixture, and a machine-readable JSON report.
 - Stage `04.5` is implemented locally: the sqllogictest report schema now includes `known_failure_cases`, `unexpected_failure_cases`, and stable `category_counts`.
+- Stage `04` curated corpus foundation is implemented locally: `--fixture` can now target a directory and the repo-local curated layer lives under `rust/bolt_sqllogictest/fixtures/curated/`.
 - Stage `04.6` is implemented locally for the first repo-local PR smoke gate: `.github/workflows/pr-smoke.yml` runs the Python and Rust smoke tests and uploads a stub-driven sqllogictest report artifact.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
@@ -31,13 +33,16 @@ Captured at: 2026-03-24 UTC
   - seed harness slice was committed in `1df1bd6`
   - local full-corpus baseline generator is now implemented and verified
   - repair-priority summary is now implemented locally
+  - ledger contract freeze and explicit `frontend_gap` rule are now implemented locally
 - `04`: in progress
   - local smoke runner binary is now implemented and verified
   - report schema stabilization is now implemented locally
+  - curated corpus foundation is now implemented locally
   - first repo-local PR-smoke workflow is now implemented locally
 
 ## Recent Commits
 ### `bolt-cli`
+- `2080594` `feat: refine stage 03 and 04 reporting`
 - `6c48be3` `feat: add full clickbench baseline and sqllogictest smoke runner`
 - `1df1bd6` `feat: add runnable clickbench harness slice`
 - `1fad4e9` `feat: close stage 02 and start stage 03/04 scaffolding`
@@ -56,6 +61,8 @@ These commands passed against `~/Workspace/bolt-cli` after the latest local chan
 cd /home/zhangxffff/Workspace/bolt-cli && python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'
 cd /home/zhangxffff/Workspace/bolt-cli && cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest
 cd /home/zhangxffff/Workspace/bolt-cli && python3 -m unittest benchmarks.clickbench.tests.test_clickbench
+cd /home/zhangxffff/Workspace/bolt-cli && cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest
+cd /home/zhangxffff/Workspace/bolt-cli && python3 -m unittest benchmarks.clickbench.tests.test_clickbench
 cd /home/zhangxffff/Workspace/bolt-cli && python3 benchmarks/clickbench/clickbench.py run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json
 cd /home/zhangxffff/Workspace/bolt-cli && python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json
 cd /home/zhangxffff/Workspace/bolt-cli && cmake --build _build/Release/_build/Release --target bolt_cli -- -j2
@@ -70,6 +77,30 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
 - `benchmarks/clickbench/clickbench.py`
   - still supports the repo-local seed manifest flow
   - now also supports `--corpus-mode full --upstream-query-dir ...`
+  - now freezes the top-level ledger contract to:
+    - `bolt_cli`
+    - `corpus_mode`
+    - `corpus_source`
+    - `dataset`
+    - `generated_at`
+    - `query_count`
+    - `reference_commit`
+    - `summary`
+    - `results`
+  - now freezes the per-row contract to:
+    - `query_id`
+    - `name`
+    - `sql_file`
+    - `bucket`
+    - `status`
+    - `category`
+    - `planner`
+    - `exit_code`
+    - `duration_ms`
+    - `dataset`
+    - `rewritten_sql`
+    - `diagnostics`
+    - `message`
   - rewrites `hits_raw -> hits` setup into one-shot SQL with `WITH hits AS (...)`
   - strips ClickBench-only comment directives before invoking `bolt-cli`
   - builds `bolt-cli --format json --table hits_raw=...` commands
@@ -92,6 +123,10 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
   - current repair fronts:
     - rank `1`: aggregate-driven `compatibility_gap` via `unsupported_rel.aggregate`
     - rank `2`: `equal` / `not_equal` / `like` driven `runtime_gap`
+  - explicit `frontend_gap` rule:
+    - preserve `category=frontend_gap` when emitted directly
+    - otherwise infer `frontend_gap` only when `status=error`, `planner=datafusion-substrait`, `category` is absent, and `message` starts with `failed to plan SQL `
+    - all other uncategorized errors fall back to `converter_gap`
 
 ### Stage `04`
 - `rust/bolt_sqllogictest/`
@@ -100,8 +135,10 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
   - new `fixtures/smoke.slt` provides one file-backed smoke case
   - new `tests/runner_cli.rs` validates the binary with a stub `bolt-cli`
   - new `.github/workflows/pr-smoke.yml` provides the first repo-local PR smoke gate
+  - new `fixtures/curated/` provides the first repo-local curated layer
 - Current runner behavior:
   - accepts `--bolt-cli <path> --fixture <path>`
+  - `--fixture` now also accepts a fixture directory with direct `.slt` children in sorted order
   - supports a tiny `statement <expectation>` fixture subset
   - runs `bolt-cli --format json <sql>`
   - prints a machine-readable JSON report with summary + per-case records
@@ -110,6 +147,7 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
     - `unexpected_failure_cases`
     - `category_counts`
   - uploads the stub-driven smoke report as `pr-smoke-sqllogictest-report` in the first PR workflow
+  - adds top-level `fixtures` so per-fixture summaries remain visible during directory runs
 - Planned CI layering after the first repo-local gate:
   - `pr-smoke`
     - current state: landed
@@ -191,6 +229,6 @@ These unrelated pre-existing local changes are also still present and were not t
 - Hosted CI still cannot provision `bolt/main@local/dev` in a stable way, so all real-binary CI expansion remains downstream of that packaging/provisioning problem.
 
 ## Recommended Next Steps
-1. Commit the local `bolt-cli` Stage `03/04` follow-up changes, including the repair-priority ledger summary, the stabilized sqllogictest report schema, and the first repo-local PR smoke workflow.
-2. Expand corpus layering beyond the local smoke fixtures and decide how much of `optional-medium` can remain repo-local before hosted `bolt` provisioning is solved.
+1. Commit the local `bolt-cli` Stage `03/04` follow-up changes, including the frozen ClickBench contract, the curated sqllogictest layer, and the stabilized report schema.
+2. Expand the curated corpus toward an `optional-medium` repo-local layer and decide how much coverage can remain independent of hosted `bolt` provisioning.
 3. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.

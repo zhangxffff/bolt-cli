@@ -261,6 +261,71 @@ class ClickBenchHarnessTest(unittest.TestCase):
         )
         self.assertEqual("unsupported_rel.aggregate", payload["results"][0]["diagnostics"][0]["code"])
 
+    def test_freezes_machine_readable_ledger_contract_fields(self) -> None:
+        results = [
+            BenchmarkResult(
+                query_id=19,
+                name="point_lookup_user",
+                sql_file="q19.sql",
+                bucket=BenchmarkBucket.RUNTIME_GAP,
+                status="error",
+                category="runtime_error",
+                planner="datafusion-substrait",
+                exit_code=1,
+                duration_ms=9.25,
+                dataset=str(self.dataset_path),
+                rewritten_sql='WITH hits AS (...) SELECT "UserID" FROM hits WHERE "UserID" = 1;',
+                diagnostics=[],
+                message="filter runtime failure",
+            )
+        ]
+
+        payload = build_ledger_payload(
+            results,
+            corpus_mode="full",
+            corpus_source={
+                "repository": "https://github.com/apache/datafusion",
+                "query_dir": str(self.upstream_query_dir),
+            },
+            reference_commit="52.2.0",
+            dataset_path=self.dataset_path,
+            bolt_cli=self.cli_path,
+            generated_at="2026-03-24T00:00:00Z",
+        )
+
+        self.assertEqual(
+            [
+                "bolt_cli",
+                "corpus_mode",
+                "corpus_source",
+                "dataset",
+                "generated_at",
+                "query_count",
+                "reference_commit",
+                "summary",
+                "results",
+            ],
+            list(payload.keys()),
+        )
+        self.assertEqual(
+            [
+                "query_id",
+                "name",
+                "sql_file",
+                "bucket",
+                "status",
+                "category",
+                "planner",
+                "exit_code",
+                "duration_ms",
+                "dataset",
+                "rewritten_sql",
+                "diagnostics",
+                "message",
+            ],
+            list(payload["results"][0].keys()),
+        )
+
     def test_builds_repair_priority_runtime_fronts_from_full_ledger(self) -> None:
         results = [
             BenchmarkResult(
@@ -449,6 +514,12 @@ class ClickBenchHarnessTest(unittest.TestCase):
             BenchmarkBucket.FRONTEND_GAP,
             classify_bolt_output(
                 '{"status":"error","planner":"datafusion-substrait","message":"failed to plan SQL \'SELECT 1\'"}'
+            ),
+        )
+        self.assertEqual(
+            BenchmarkBucket.CONVERTER_GAP,
+            classify_bolt_output(
+                '{"status":"error","planner":"datafusion-substrait","message":"helper returned an uncategorized planner failure"}'
             ),
         )
 

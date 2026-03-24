@@ -28,11 +28,11 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 | Started At | 2026-03-24 UTC |
 | Last Updated At | 2026-03-24 UTC |
 | Completed At | TBD |
-| Changed Files | `.github/workflows/pr-smoke.yml`; `rust/bolt_sqllogictest/Cargo.toml`; `rust/bolt_sqllogictest/fixtures/smoke.slt`; `rust/bolt_sqllogictest/fixtures/smoke.known_failures.json`; `rust/bolt_sqllogictest/fixtures/real_smoke.slt`; `rust/bolt_sqllogictest/src/lib.rs`; `rust/bolt_sqllogictest/src/main.rs`; `rust/bolt_sqllogictest/tests/runner_cli.rs`; `docs/roadmap/04-sqllogictest-and-ci.md` |
-| Commands Run | `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/.../fake-bolt-cli --fixture rust/bolt_sqllogictest/fixtures/smoke.slt`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --fixture rust/bolt_sqllogictest/fixtures/real_smoke.slt`; `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/fake-bolt-cli.sh --fixture rust/bolt_sqllogictest/fixtures/smoke.slt > .ci-artifacts/sqllogictest-smoke-report.json` |
-| Verification Result | passed for the expanded smoke-runner slice and the first repo-local PR-smoke gate: the smoke fixture now covers `statement ok`, `statement error`, `compatibility_gap`, `runtime_error`, and `protocol_error`; the runner consumes a minimal known-failure sidecar; stub-driven unit and integration tests are green; the CI workflow commands produce a deterministic JSON smoke report artifact without requiring a `bolt/main@local/dev` package in the runner |
+| Changed Files | `.github/workflows/pr-smoke.yml`; `rust/bolt_sqllogictest/Cargo.toml`; `rust/bolt_sqllogictest/fixtures/smoke.slt`; `rust/bolt_sqllogictest/fixtures/smoke.known_failures.json`; `rust/bolt_sqllogictest/fixtures/real_smoke.slt`; `rust/bolt_sqllogictest/fixtures/curated/baseline.slt`; `rust/bolt_sqllogictest/fixtures/curated/diagnostics.slt`; `rust/bolt_sqllogictest/fixtures/curated/diagnostics.known_failures.json`; `rust/bolt_sqllogictest/src/lib.rs`; `rust/bolt_sqllogictest/src/main.rs`; `rust/bolt_sqllogictest/tests/runner_cli.rs`; `docs/roadmap/04-sqllogictest-and-ci.md` |
+| Commands Run | `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest`; `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest binary_runs_fixture_directory_and_reports_per_fixture_summaries -- --exact --nocapture`; `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest binary_runs_fixture_and_prints_machine_readable_report -- --exact --nocapture`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/.../fake-bolt-cli --fixture rust/bolt_sqllogictest/fixtures/smoke.slt`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/.../fake-bolt-cli --fixture rust/bolt_sqllogictest/fixtures/curated`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli ./_build/Release/_build/Release/cpp/bolt-cli --fixture rust/bolt_sqllogictest/fixtures/real_smoke.slt`; `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`; `cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllogictest -- --bolt-cli /tmp/fake-bolt-cli.sh --fixture rust/bolt_sqllogictest/fixtures/smoke.slt > .ci-artifacts/sqllogictest-smoke-report.json` |
+| Verification Result | passed for the expanded repo-local corpus slice: `--fixture` now accepts either a single `.slt` file or a directory of `.slt` fixtures; the runner preserves the existing top-level machine-readable summary/results schema while adding deterministic per-fixture subreports; the new curated repo-local layer lives under `rust/bolt_sqllogictest/fixtures/curated/`; stub-driven unit and integration tests are green; the smoke and real-smoke single-file flows still work |
 | Review Result | self-reviewed |
-| Next Action | expand the report schema and corpus layering beyond the local smoke fixtures, then add optional medium and nightly CI entrypoints once the repo has a stable `bolt` provisioning path for hosted runners |
+| Next Action | grow the curated layer beyond the first repo-local baseline/diagnostics split, then add optional medium and nightly CI entrypoints once the repo has a stable `bolt` provisioning path for hosted runners |
 
 ## Evidence And Verification
 - Local DataFusion references:
@@ -53,12 +53,23 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
   - invokes `bolt-cli --format json <sql>`
   - reuses `classify_cli_output` as the only JSON interpretation layer
   - prints a machine-readable JSON report with summary counts and per-case records
+- The runner now accepts either:
+  - a single fixture file via `--fixture path/to/file.slt`
+  - a fixture directory via `--fixture path/to/directory`
+- Directory runs are deterministic and repo-local:
+  - only direct `.slt` children are included
+  - files are executed in sorted path order
+  - each fixture still uses its own `.known_failures.json` sidecar when present
 - The current smoke corpus covers:
   - `SELECT 1`
   - a bad SQL case via `statement error`
   - one `compatibility_gap`
   - one `runtime_error`
   - one `protocol_error`
+- A first curated repo-local layer now exists under `rust/bolt_sqllogictest/fixtures/curated/`:
+  - `baseline.slt` for stable pass/error coverage
+  - `diagnostics.slt` for stable compatibility/runtime/protocol coverage
+  - `diagnostics.known_failures.json` for deterministic repo-local known-failure metadata
 - Known-failure metadata now exists as a minimal sidecar file:
   - `rust/bolt_sqllogictest/fixtures/smoke.known_failures.json`
 - The current report keeps known-failure structure intentionally simple:
@@ -66,6 +77,10 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
   - `actual_category`
   - `matched`
   - `failure_reason` for runner-side issues such as spawn failure or invalid JSON contract
+- The report now keeps the existing aggregate top-level shape and adds per-fixture visibility:
+  - top-level `fixture`, `summary`, and `results` remain the machine-readable aggregate view
+  - each case record now includes its source `fixture`
+  - a new top-level `fixtures` array makes per-fixture summaries and result groups explicit
 - Default tests do not require a real `bolt-cli` binary:
   - unit tests cover fixture parsing, sidecar loading, and invalid JSON reporting
   - an integration test drives the binary against a stub subprocess that exercises all current smoke cases
@@ -120,6 +135,10 @@ Status:
   - one `protocol_error`
 Status:
 - done for the initial smoke corpus
+- curated foundation landed:
+  - `--fixture` can now target a directory
+  - repo-local curated fixtures live in `rust/bolt_sqllogictest/fixtures/curated/`
+  - aggregate JSON output now includes explicit per-fixture summaries
 
 ### 04.3 Add known-failure metadata
 - Introduce a minimal metadata format for expected failures and skips.

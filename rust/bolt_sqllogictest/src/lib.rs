@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::fmt;
 use std::fs;
 use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use serde::{Deserialize, Serialize};
@@ -69,6 +69,14 @@ pub struct SmokeRunReport {
     pub fixture: String,
     pub summary: RunSummary,
     pub results: Vec<CaseReport>,
+    pub fixtures: Vec<FixtureRunReport>,
+}
+
+#[derive(Debug, Serialize)]
+pub struct FixtureRunReport {
+    pub fixture: String,
+    pub summary: RunSummary,
+    pub results: Vec<CaseReport>,
 }
 
 #[derive(Debug, Serialize)]
@@ -91,9 +99,10 @@ pub struct CategoryCounts {
     pub unknown_error: usize,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct CaseReport {
     pub case_id: String,
+    pub fixture: String,
     pub line_number: usize,
     pub sql: String,
     #[serde(rename = "expected_category")]
@@ -110,7 +119,7 @@ pub struct CaseReport {
     pub failure_reason: Option<String>,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Clone, Serialize)]
 pub struct KnownFailureReport {
     pub reason: String,
     #[serde(rename = "expected_category")]
@@ -132,7 +141,10 @@ impl fmt::Display for FixtureError {
             Self::Parse {
                 line_number,
                 message,
-            } => write!(formatter, "fixture parse error at line {line_number}: {message}"),
+            } => write!(
+                formatter,
+                "fixture parse error at line {line_number}: {message}"
+            ),
             Self::KnownFailureMetadata { message } => {
                 write!(formatter, "known-failure metadata error: {message}")
             }
@@ -197,59 +209,46 @@ pub fn load_known_failures_for_fixture(path: &Path) -> Result<KnownFailureCatalo
 }
 
 pub fn run_fixture(cli_path: &Path, fixture_path: &Path) -> Result<SmokeRunReport, FixtureError> {
-    let fixture = load_fixture(fixture_path)?;
-    let known_failures = load_known_failures_for_fixture(fixture_path)?;
-    let known_failures_by_sql = known_failures
-        .cases
-        .iter()
-        .map(|case| (case.sql.as_str(), case))
-        .collect::<HashMap<_, _>>();
-    let results = fixture
-        .cases
-        .iter()
-        .map(|case| {
-            run_case(
-                cli_path,
-                case,
-                known_failures_by_sql.get(case.sql.as_str()).copied(),
-            )
-        })
-        .collect::<Vec<_>>();
-    let passed_cases = results.iter().filter(|report| report.matched).count();
-    let total_cases = results.len();
-    let known_failure_cases = results
-        .iter()
-        .filter(|report| report.known_failure.is_some())
-        .count();
-    let unexpected_failure_cases = results
-        .iter()
-        .filter(|report| {
-            !report.matched
-                && !report
-                    .known_failure
-                    .as_ref()
-                    .is_some_and(|known_failure| known_failure.matched)
-        })
-        .count();
-    let mut category_counts = CategoryCounts::default();
-    for report in &results {
-        if let Some(category) = report.actual_category {
-            category_counts.record(category);
-        }
+    let fixture_paths = resolve_fixture_paths(fixture_path)?;
+    let mut fixtures = Vec::with_capacity(fixture_paths.len());
+    let mut results = Vec::new();
+
+    for fixture_path in fixture_paths {
+        let fixture = load_fixture(&fixture_path)?;
+        let known_failures = load_known_failures_for_fixture(&fixture_path)?;
+        let known_failures_by_sql = known_failures
+            .cases
+            .iter()
+            .map(|case| (case.sql.as_str(), case))
+            .collect::<HashMap<_, _>>();
+        let fixture_name = fixture_path.display().to_string();
+        let fixture_results = fixture
+            .cases
+            .iter()
+            .map(|case| {
+                run_case(
+                    cli_path,
+                    &fixture_name,
+                    case,
+                    known_failures_by_sql.get(case.sql.as_str()).copied(),
+                )
+            })
+            .collect::<Vec<_>>();
+        let fixture_summary = summarize_results(&fixture_results);
+        results.extend(fixture_results.iter().cloned());
+        fixtures.push(FixtureRunReport {
+            fixture: fixture_name,
+            summary: fixture_summary,
+            results: fixture_results,
+        });
     }
 
     Ok(SmokeRunReport {
         bolt_cli: cli_path.display().to_string(),
         fixture: fixture_path.display().to_string(),
-        summary: RunSummary {
-            total_cases,
-            passed_cases,
-            failed_cases: total_cases.saturating_sub(passed_cases),
-            known_failure_cases,
-            unexpected_failure_cases,
-            category_counts,
-        },
+        summary: summarize_results(&results),
         results,
+        fixtures,
     })
 }
 
@@ -348,6 +347,7 @@ fn parse_expected_outcome(token: &str) -> Option<OutcomeExpectation> {
 
 fn run_case(
     cli_path: &Path,
+    fixture: &str,
     case: &StatementCase,
     known_failure: Option<&KnownFailureCase>,
 ) -> CaseReport {
@@ -358,6 +358,7 @@ fn run_case(
         .output()
     {
         Ok(output) => build_case_report(
+            fixture,
             case,
             output.status.code(),
             &String::from_utf8_lossy(&output.stdout),
@@ -366,6 +367,7 @@ fn run_case(
         ),
         Err(error) => CaseReport {
             case_id: format!("statement:{}", case.line_number),
+            fixture: fixture.to_string(),
             line_number: case.line_number,
             sql: case.sql.clone(),
             expected_outcome: case.expected_outcome,
@@ -382,6 +384,7 @@ fn run_case(
 }
 
 fn build_case_report(
+    fixture: &str,
     case: &StatementCase,
     exit_code: Option<i32>,
     stdout: &str,
@@ -394,6 +397,7 @@ fn build_case_report(
             let matched = case.expected_outcome.matches(actual_category);
             CaseReport {
                 case_id: format!("statement:{}", case.line_number),
+                fixture: fixture.to_string(),
                 line_number: case.line_number,
                 sql: case.sql.clone(),
                 expected_outcome: case.expected_outcome,
@@ -413,6 +417,7 @@ fn build_case_report(
         }
         Err(error) => CaseReport {
             case_id: format!("statement:{}", case.line_number),
+            fixture: fixture.to_string(),
             line_number: case.line_number,
             sql: case.sql.clone(),
             expected_outcome: case.expected_outcome,
@@ -479,8 +484,66 @@ fn classify_error_category(
     }
 }
 
+fn resolve_fixture_paths(fixture_path: &Path) -> Result<Vec<PathBuf>, FixtureError> {
+    if !fixture_path.is_dir() {
+        return Ok(vec![fixture_path.to_path_buf()]);
+    }
+
+    let mut fixture_paths = fs::read_dir(fixture_path)?
+        .map(|entry| entry.map(|entry| entry.path()))
+        .collect::<Result<Vec<_>, _>>()?;
+    fixture_paths.retain(|path| path.is_file() && path.extension().is_some_and(|ext| ext == "slt"));
+    fixture_paths.sort();
+
+    if fixture_paths.is_empty() {
+        return Err(FixtureError::Parse {
+            line_number: 1,
+            message: format!(
+                "fixture directory {} does not contain any .slt files",
+                fixture_path.display()
+            ),
+        });
+    }
+
+    Ok(fixture_paths)
+}
+
 fn known_failure_path(fixture_path: &Path) -> std::path::PathBuf {
     fixture_path.with_extension("known_failures.json")
+}
+
+fn summarize_results(results: &[CaseReport]) -> RunSummary {
+    let passed_cases = results.iter().filter(|report| report.matched).count();
+    let total_cases = results.len();
+    let known_failure_cases = results
+        .iter()
+        .filter(|report| report.known_failure.is_some())
+        .count();
+    let unexpected_failure_cases = results
+        .iter()
+        .filter(|report| {
+            !report.matched
+                && !report
+                    .known_failure
+                    .as_ref()
+                    .is_some_and(|known_failure| known_failure.matched)
+        })
+        .count();
+    let mut category_counts = CategoryCounts::default();
+    for report in results {
+        if let Some(category) = report.actual_category {
+            category_counts.record(category);
+        }
+    }
+
+    RunSummary {
+        total_cases,
+        passed_cases,
+        failed_cases: total_cases.saturating_sub(passed_cases),
+        known_failure_cases,
+        unexpected_failure_cases,
+        category_counts,
+    }
 }
 
 impl CategoryCounts {
@@ -519,7 +582,7 @@ mod tests {
 
     use super::{
         build_case_report, classify_cli_output, load_fixture, load_known_failures_for_fixture,
-        OutcomeCategory, OutcomeExpectation, StatementCase,
+        resolve_fixture_paths, OutcomeCategory, OutcomeExpectation, StatementCase,
     };
 
     #[test]
@@ -595,18 +658,12 @@ mod tests {
         .expect("known failures should load");
 
         assert_eq!(known_failures.cases.len(), 2);
-        assert_eq!(
-            known_failures.cases[0].sql,
-            "SELECT compatibility_gap();"
-        );
+        assert_eq!(known_failures.cases[0].sql, "SELECT compatibility_gap();");
         assert_eq!(
             known_failures.cases[0].expected_outcome,
             OutcomeExpectation::CompatibilityGap
         );
-        assert_eq!(
-            known_failures.cases[0].reason,
-            "smoke_compatibility_gap"
-        );
+        assert_eq!(known_failures.cases[0].reason, "smoke_compatibility_gap");
         assert_eq!(known_failures.cases[1].sql, "SELECT protocol_error();");
         assert_eq!(
             known_failures.cases[1].expected_outcome,
@@ -622,9 +679,17 @@ mod tests {
             expected_outcome: OutcomeExpectation::Pass,
         };
 
-        let report = build_case_report(&case, Some(7), "not-json", "cli exploded", None);
+        let report = build_case_report(
+            "fixture.slt",
+            &case,
+            Some(7),
+            "not-json",
+            "cli exploded",
+            None,
+        );
 
         assert_eq!(report.actual_category, None);
+        assert_eq!(report.fixture, "fixture.slt");
         assert_eq!(report.exit_code, Some(7));
         assert_eq!(
             report.failure_reason.as_deref(),
@@ -643,6 +708,7 @@ mod tests {
         };
 
         let report = build_case_report(
+            "fixture.slt",
             &case,
             Some(1),
             r#"{"status":"error","category":"unknown_error","planner":"bolt-cli","message":"parse error"}"#,
@@ -653,5 +719,18 @@ mod tests {
         assert!(report.matched);
         assert_eq!(report.actual_category, Some(OutcomeCategory::UnknownError));
         assert_eq!(report.expected_outcome, OutcomeExpectation::Error);
+    }
+
+    #[test]
+    fn resolves_curated_fixture_directory_in_sorted_order() {
+        let fixture_paths = resolve_fixture_paths(Path::new(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/fixtures/curated"
+        )))
+        .expect("fixture directory should resolve");
+
+        assert_eq!(fixture_paths.len(), 2);
+        assert!(fixture_paths[0].ends_with(Path::new("fixtures/curated/baseline.slt")));
+        assert!(fixture_paths[1].ends_with(Path::new("fixtures/curated/diagnostics.slt")));
     }
 }

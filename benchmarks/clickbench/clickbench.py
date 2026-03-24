@@ -15,7 +15,7 @@ import re
 import subprocess
 import sys
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
 from pathlib import Path
@@ -28,6 +28,36 @@ HITS_VIEW_SQL = """WITH hits AS (
   FROM hits_raw
 )
 """
+
+LEDGER_TOP_LEVEL_FIELDS = (
+    "bolt_cli",
+    "corpus_mode",
+    "corpus_source",
+    "dataset",
+    "generated_at",
+    "query_count",
+    "reference_commit",
+    "summary",
+    "results",
+)
+
+LEDGER_RESULT_FIELDS = (
+    "query_id",
+    "name",
+    "sql_file",
+    "bucket",
+    "status",
+    "category",
+    "planner",
+    "exit_code",
+    "duration_ms",
+    "dataset",
+    "rewritten_sql",
+    "diagnostics",
+    "message",
+)
+
+_FRONTEND_GAP_MESSAGE_PREFIX = "failed to plan SQL "
 
 
 class BenchmarkBucket(str, Enum):
@@ -189,6 +219,17 @@ def _classify_category(category: str | None) -> BenchmarkBucket | None:
     return None
 
 
+def _matches_frontend_gap_rule(parsed: dict[str, Any]) -> bool:
+    """Keep frontend_gap stable until Stage 02 emits it directly."""
+
+    if parsed.get("planner") != "datafusion-substrait":
+        return False
+    if parsed.get("category") is not None:
+        return False
+    message = parsed.get("message")
+    return isinstance(message, str) and message.startswith(_FRONTEND_GAP_MESSAGE_PREFIX)
+
+
 def classify_bolt_output(payload: str | dict[str, Any]) -> BenchmarkBucket:
     """Classify a bolt-cli JSON response into the benchmark bucket set."""
 
@@ -211,10 +252,9 @@ def classify_bolt_output(payload: str | dict[str, Any]) -> BenchmarkBucket:
     if category is not None:
         return category
 
-    planner = parsed.get("planner")
     message = str(parsed.get("message", ""))
 
-    if planner == "datafusion-substrait":
+    if _matches_frontend_gap_rule(parsed):
         return BenchmarkBucket.FRONTEND_GAP
 
     if (
@@ -225,6 +265,25 @@ def classify_bolt_output(payload: str | dict[str, Any]) -> BenchmarkBucket:
         return BenchmarkBucket.CONVERTER_GAP
 
     return BenchmarkBucket.CONVERTER_GAP
+
+
+def _serialize_result_row(result: BenchmarkResult) -> dict[str, Any]:
+    row = {
+        "query_id": result.query_id,
+        "name": result.name,
+        "sql_file": result.sql_file,
+        "bucket": result.bucket.value,
+        "status": result.status,
+        "category": result.category,
+        "planner": result.planner,
+        "exit_code": result.exit_code,
+        "duration_ms": result.duration_ms,
+        "dataset": result.dataset,
+        "rewritten_sql": result.rewritten_sql,
+        "diagnostics": result.diagnostics,
+        "message": result.message,
+    }
+    return {field: row[field] for field in LEDGER_RESULT_FIELDS}
 
 
 def render_query(query: QueryDefinition) -> str:
@@ -406,7 +465,7 @@ def build_ledger_payload(
 ) -> dict[str, Any]:
     """Build the machine-readable ClickBench ledger payload."""
 
-    return {
+    payload = {
         "bolt_cli": str(bolt_cli),
         "corpus_mode": corpus_mode,
         "corpus_source": corpus_source,
@@ -419,14 +478,9 @@ def build_ledger_payload(
         "query_count": len(results),
         "reference_commit": reference_commit,
         "summary": build_summary(results),
-        "results": [
-            {
-                **asdict(result),
-                "bucket": result.bucket.value,
-            }
-            for result in results
-        ],
+        "results": [_serialize_result_row(result) for result in results],
     }
+    return {field: payload[field] for field in LEDGER_TOP_LEVEL_FIELDS}
 
 
 def write_ledger(

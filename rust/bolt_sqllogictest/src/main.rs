@@ -21,7 +21,11 @@ fn run() -> Result<i32, String> {
         serde_json::to_string_pretty(&report)
             .map_err(|error| format!("failed to serialize report: {error}"))?
     );
-    Ok(if report.summary.failed_cases == 0 { 0 } else { 1 })
+    Ok(if report.summary.failed_cases == 0 {
+        0
+    } else {
+        1
+    })
 }
 
 struct Args {
@@ -52,7 +56,7 @@ where
             }
             "--help" | "-h" => {
                 return Err(
-                    "usage: bolt_sqllogictest --bolt-cli <path> --fixture <path>".to_string()
+                    "usage: bolt_sqllogictest --bolt-cli <path> --fixture <path>".to_string(),
                 );
             }
             other => {

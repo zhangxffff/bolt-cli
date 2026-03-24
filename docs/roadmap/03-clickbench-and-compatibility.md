@@ -30,7 +30,7 @@ This stage starts only after `02` and runs in parallel with `04`.
 | Completed At | TBD |
 | Changed Files | `benchmarks/clickbench/clickbench.py`; `benchmarks/clickbench/tests/test_clickbench.py`; `docs/roadmap/03-clickbench-and-compatibility.md` |
 | Commands Run | `python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'`; `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`; `python3 benchmarks/clickbench/clickbench.py list`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries list`; `python3 benchmarks/clickbench/clickbench.py run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger-stage036.json`; `git diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md` |
-| Verification Result | passed for the Stage `03.6` repair-priority extension: the full-ledger `summary` now keeps the existing bucket and diagnostic indexes while making the current repair queue explicit as `repair_priority` fronts for aggregate-driven `compatibility_gap` and `equal` / `not_equal` / `like` driven `runtime_gap` |
+| Verification Result | passed for the Stage `03.1` / `03.5` contract freeze: the full-ledger payload now treats the current top-level and per-row JSON fields as a stable compatibility surface, and `frontend_gap` is only inferred for uncategorized DataFusion planner failures whose message starts with `failed to plan SQL `; the current full baseline remains `38 compatibility_gap`, `5 runtime_gap`, and `0 pass` |
 | Review Result | self-reviewed |
 | Next Action | use `summary.repair_priority` from the full-corpus ledger to drive the post-Stage `03` burn-down order, starting with aggregate support and then the `equal` / `not_equal` / `like` filter runtime gaps |
 
@@ -50,6 +50,34 @@ This stage starts only after `02` and runs in parallel with `04`.
   - stripping ClickBench-only comment directives such as `binary_as_string=true` inside the harness before invoking `bolt-cli`
   - command construction for `bolt-cli --format json --table hits_raw=...`
   - subprocess execution and machine-readable ledger output
+- The frozen top-level ledger contract is now:
+  - `bolt_cli`
+  - `corpus_mode`
+  - `corpus_source`
+  - `dataset`
+  - `generated_at`
+  - `query_count`
+  - `reference_commit`
+  - `summary`
+  - `results`
+- The frozen per-row ledger contract is now:
+  - `query_id`
+  - `name`
+  - `sql_file`
+  - `bucket`
+  - `status`
+  - `category`
+  - `planner`
+  - `exit_code`
+  - `duration_ms`
+  - `dataset`
+  - `rewritten_sql`
+  - `diagnostics`
+  - `message`
+- The explicit Stage `03` `frontend_gap` rule is now:
+  - preserve an explicit `category=frontend_gap` when `02` emits it
+  - otherwise infer `frontend_gap` only when the response has `status=error`, `planner=datafusion-substrait`, no `category`, and a `message` that starts with `failed to plan SQL `
+  - treat any other uncategorized response as `converter_gap` so the bucket does not drift on broad planner heuristics
 - The active seed corpus remains:
   - `q0.sql` -> expected `compatibility_gap`
   - `q19.sql` -> expected `runtime_gap`
@@ -73,7 +101,7 @@ This stage starts only after `02` and runs in parallel with `04`.
 ## Blockers
 - Benchmark inputs and result schema depend on the stabilized `02` output contract.
 - Full ClickBench fidelity still depends on helper-side Parquet option support if `binary_as_string=true` proves necessary for broader query coverage.
-- The current `frontend_gap` bucket remains heuristic because the `02` JSON contract does not emit it explicitly.
+- Stage `02` still does not emit `frontend_gap` explicitly, so Stage `03` continues to derive it from the frozen planner-failure rule above instead of from a broad heuristic.
 
 ## Exit Criteria
 - ClickBench runs are repeatable through a local harness in this repo.
@@ -82,9 +110,9 @@ This stage starts only after `02` and runs in parallel with `04`.
 
 ## Remaining Work
 ### 03.1 Freeze the ledger contract
-- Write down the stable top-level and per-row JSON fields produced by the full-corpus harness.
-- Treat bucket names and diagnostic-code semantics as a compatibility surface for later stages.
-- Keep this scope in `benchmarks/clickbench/clickbench.py` and this roadmap doc.
+- Completed in this change.
+- The top-level and per-row JSON fields listed above are now the frozen Stage `03` ledger contract.
+- Bucket names and diagnostic-code semantics remain part of the compatibility surface for later stages.
 
 ### 03.2 Add burn-down summaries
 - Extend the harness to emit stable aggregate summaries in addition to raw results.
@@ -109,8 +137,9 @@ Current decision:
 - if implemented later, this should be a helper request-shape extension for per-table Parquet options, not a mechanism to pass ClickBench SQL comment directives through unchanged
 
 ### 03.5 Tighten `frontend_gap`
-- Replace the current heuristic-only `frontend_gap` handling with a more explicit rule.
-- At minimum, document the rule in code and docs so the bucket remains stable even before Stage `02` emits it explicitly.
+- Completed in this change.
+- `frontend_gap` is now inferred only for uncategorized DataFusion planner failures whose message starts with `failed to plan SQL `.
+- All other uncategorized responses continue to fall back to `converter_gap` until Stage `02` emits `frontend_gap` directly.
 
 ### 03.6 Produce the repair-priority list
 - Convert the current ledger into a concrete burn-down queue.
