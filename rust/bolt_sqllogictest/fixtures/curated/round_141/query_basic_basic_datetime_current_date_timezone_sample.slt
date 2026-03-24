@@ -1,0 +1,39 @@
+query B
+SELECT current_date() = current_date();
+----
+true
+
+query B
+SELECT current_date() = today();
+----
+true
+
+query B
+SELECT current_date() = current_date();
+----
+true
+
+query B
+SELECT current_date() = cast(now() as date);
+----
+true
+
+query B
+SELECT current_date() = today();
+----
+true
+
+query B
+SELECT current_date() = current_date();
+----
+true
+
+query T
+SELECT arrow_typeof(current_date());
+----
+Date32
+
+query B
+SELECT current_date() = today();
+----
+true

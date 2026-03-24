@@ -1,0 +1,63 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:nvl",
+  "total_cases": 16,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_138",
+    "eligible_cases": 16,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "nvl.slt:51",
+    "nvl.slt:62",
+    "nvl.slt:73",
+    "nvl.slt:84",
+    "nvl.slt:95",
+    "nvl.slt:107",
+    "nvl.slt:112",
+    "nvl.slt:117",
+    "nvl.slt:122",
+    "nvl.slt:132",
+    "nvl.slt:137",
+    "nvl.slt:142",
+    "nvl.slt:147",
+    "nvl.slt:154",
+    "nvl.slt:164",
+    "nvl.slt:175"
+  ],
+  "broad_cases": [
+    "nvl.slt:51",
+    "nvl.slt:62",
+    "nvl.slt:73",
+    "nvl.slt:84",
+    "nvl.slt:95",
+    "nvl.slt:107",
+    "nvl.slt:112",
+    "nvl.slt:117",
+    "nvl.slt:122",
+    "nvl.slt:132",
+    "nvl.slt:137",
+    "nvl.slt:142",
+    "nvl.slt:147",
+    "nvl.slt:154",
+    "nvl.slt:164",
+    "nvl.slt:175"
+  ],
+  "representative_files": [
+    {
+      "file": "nvl.slt",
+      "query_basic_cases": 16,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

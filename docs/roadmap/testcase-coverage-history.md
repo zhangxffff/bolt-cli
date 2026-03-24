@@ -2848,6 +2848,87 @@ Use this template for every new round:
   - `.artifacts/coverage/137/summary.json`
   - `.artifacts/coverage/137/sample-report.json`
   - `.artifacts/coverage/137/broad-report.json`
+### Round `138`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `query:basic:nvl`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_nvl.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_nvl.json)
+- Sample cases: `16`
+- Broad cases: `16`
+- Runnable cases: `16`
+- Passed cases: `8`
+- New passes this round: `8`
+- Failed cases: `8`
+- Classified failures: `8`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:nvl within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (8)`
+- Related commit: `feat: coverage rounds 138-141 support query:basic (+32 pass, +50 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/138/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/138/summary.json`
+  - `.artifacts/coverage/138/sample-report.json`
+  - `.artifacts/coverage/138/broad-report.json`
+### Round `139`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `query:basic:cast`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_cast.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_cast.json)
+- Sample cases: `13`
+- Broad cases: `13`
+- Runnable cases: `13`
+- Passed cases: `8`
+- New passes this round: `8`
+- Failed cases: `5`
+- Classified failures: `5`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:cast within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (4), result_mismatch (1)`
+- Related commit: `feat: coverage rounds 138-141 support query:basic (+32 pass, +50 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/139/summary.json`
+  - `.artifacts/coverage/139/sample-report.json`
+  - `.artifacts/coverage/139/broad-report.json`
+### Round `140`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `query:basic:spark:array:array`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_spark_array_array.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_spark_array_array.json)
+- Sample cases: `13`
+- Broad cases: `13`
+- Runnable cases: `13`
+- Passed cases: `8`
+- New passes this round: `8`
+- Failed cases: `5`
+- Classified failures: `5`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:spark:array:array within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (5)`
+- Related commit: `feat: coverage rounds 138-141 support query:basic (+32 pass, +50 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/140/summary.json`
+  - `.artifacts/coverage/140/sample-report.json`
+  - `.artifacts/coverage/140/broad-report.json`
+### Round `141`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `query:basic:datetime:current_date_timezone`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_datetime_current_date_timezone.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_datetime_current_date_timezone.json)
+- Sample cases: `8`
+- Broad cases: `8`
+- Runnable cases: `8`
+- Passed cases: `8`
+- New passes this round: `8`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:datetime:current_date_timezone within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 138-141 support query:basic (+32 pass, +50 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/141/summary.json`
+  - `.artifacts/coverage/141/sample-report.json`
+  - `.artifacts/coverage/141/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

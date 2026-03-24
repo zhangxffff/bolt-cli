@@ -1,0 +1,47 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:datetime:current_date_timezone",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_141",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/current_date_timezone.slt:23",
+    "datetime/current_date_timezone.slt:29",
+    "datetime/current_date_timezone.slt:38",
+    "datetime/current_date_timezone.slt:44",
+    "datetime/current_date_timezone.slt:53",
+    "datetime/current_date_timezone.slt:62",
+    "datetime/current_date_timezone.slt:68",
+    "datetime/current_date_timezone.slt:77"
+  ],
+  "broad_cases": [
+    "datetime/current_date_timezone.slt:23",
+    "datetime/current_date_timezone.slt:29",
+    "datetime/current_date_timezone.slt:38",
+    "datetime/current_date_timezone.slt:44",
+    "datetime/current_date_timezone.slt:53",
+    "datetime/current_date_timezone.slt:62",
+    "datetime/current_date_timezone.slt:68",
+    "datetime/current_date_timezone.slt:77"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/current_date_timezone.slt",
+      "query_basic_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

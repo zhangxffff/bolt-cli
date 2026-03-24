@@ -1,0 +1,57 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:array:array",
+  "total_cases": 13,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_140",
+    "eligible_cases": 13,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/array/array.slt:18",
+    "spark/array/array.slt:24",
+    "spark/array/array.slt:30",
+    "spark/array/array.slt:35",
+    "spark/array/array.slt:41",
+    "spark/array/array.slt:47",
+    "spark/array/array.slt:53",
+    "spark/array/array.slt:58",
+    "spark/array/array.slt:64",
+    "spark/array/array.slt:69",
+    "spark/array/array.slt:74",
+    "spark/array/array.slt:79",
+    "spark/array/array.slt:84"
+  ],
+  "broad_cases": [
+    "spark/array/array.slt:18",
+    "spark/array/array.slt:24",
+    "spark/array/array.slt:30",
+    "spark/array/array.slt:35",
+    "spark/array/array.slt:41",
+    "spark/array/array.slt:47",
+    "spark/array/array.slt:53",
+    "spark/array/array.slt:58",
+    "spark/array/array.slt:64",
+    "spark/array/array.slt:69",
+    "spark/array/array.slt:74",
+    "spark/array/array.slt:79",
+    "spark/array/array.slt:84"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/array/array.slt",
+      "query_basic_cases": 13,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
