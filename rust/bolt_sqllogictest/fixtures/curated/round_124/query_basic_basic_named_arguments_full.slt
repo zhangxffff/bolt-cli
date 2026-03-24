@@ -1,0 +1,121 @@
+query T
+SELECT substr('hello world', 7, 5);
+----
+world
+
+query T
+SELECT substr(str => 'hello world', start_pos => 7, length => 5);
+----
+world
+
+query T
+SELECT substr(length => 5, str => 'hello world', start_pos => 7);
+----
+world
+
+query T
+SELECT substr('hello world', start_pos => 7, length => 5);
+----
+world
+
+query T
+SELECT substr(str => 'hello world', start_pos => 7);
+----
+world
+
+query T
+SELECT substring(str => 'hello', start_pos => 1, length => 3);
+----
+hel
+
+query T
+SELECT substr(STR => 'hello world', START_POS => 7, LENGTH => 5);
+----
+world
+
+query T
+SELECT substr(Str => 'hello world', Start_Pos => 7);
+----
+world
+
+query T
+SELECT substr(str => 'hello world', start_pos => 7, length => 5);
+----
+world
+
+query T
+SELECT substr(length => 5, str => 'hello world', start_pos => 7);
+----
+world
+
+query T
+SELECT substr('hello world', start_pos => 7, length => 5);
+----
+world
+
+query T
+SELECT substr(str => 'hello world', start_pos => 7);
+----
+world
+
+query R
+SELECT corr(col1, col2) FROM correlation_test;
+----
+1
+
+query R
+SELECT corr(x => col2, y => col1) FROM correlation_test;
+----
+1
+
+query R
+SELECT percentile_cont(salary, 0.5) FROM percentile_test;
+----
+70000
+
+query R
+SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY salary) FROM percentile_test;
+----
+70000
+
+query R
+SELECT percentile_cont(percentile => 0.5) WITHIN GROUP (ORDER BY salary) FROM percentile_test;
+----
+70000
+
+query R
+SELECT percentile_cont(percentile => 0.25) WITHIN GROUP (ORDER BY salary) FROM percentile_test;
+----
+60000
+
+query II
+SELECT id, lead(value, 1, 0) OVER (ORDER BY id) FROM window_test ORDER BY id;
+----
+1 20
+2 30
+3 40
+4 0
+
+query II
+SELECT id, lead(default => 0, offset => 1, expr => value) OVER (ORDER BY id) FROM window_test ORDER BY id;
+----
+1 20
+2 30
+3 40
+4 0
+
+query II
+SELECT id, lead(expr => value) OVER (ORDER BY id) FROM window_test ORDER BY id;
+----
+1 20
+2 30
+3 40
+4 NULL
+
+query II
+SELECT id, lead(expr => value, offset => 2) OVER (ORDER BY id) FROM window_test ORDER BY id;
+----
+1 30
+2 40
+3 NULL
+4 NULL

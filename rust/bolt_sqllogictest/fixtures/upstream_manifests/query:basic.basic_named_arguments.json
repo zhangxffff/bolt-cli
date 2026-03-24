@@ -1,0 +1,75 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:named_arguments",
+  "total_cases": 22,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_124",
+    "eligible_cases": 22,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "named_arguments.slt:23",
+    "named_arguments.slt:29",
+    "named_arguments.slt:35",
+    "named_arguments.slt:41",
+    "named_arguments.slt:47",
+    "named_arguments.slt:53",
+    "named_arguments.slt:71",
+    "named_arguments.slt:77",
+    "named_arguments.slt:100",
+    "named_arguments.slt:106",
+    "named_arguments.slt:112",
+    "named_arguments.slt:118",
+    "named_arguments.slt:155",
+    "named_arguments.slt:161",
+    "named_arguments.slt:189",
+    "named_arguments.slt:195",
+    "named_arguments.slt:203",
+    "named_arguments.slt:209",
+    "named_arguments.slt:231",
+    "named_arguments.slt:240",
+    "named_arguments.slt:249",
+    "named_arguments.slt:258"
+  ],
+  "broad_cases": [
+    "named_arguments.slt:23",
+    "named_arguments.slt:29",
+    "named_arguments.slt:35",
+    "named_arguments.slt:41",
+    "named_arguments.slt:47",
+    "named_arguments.slt:53",
+    "named_arguments.slt:71",
+    "named_arguments.slt:77",
+    "named_arguments.slt:100",
+    "named_arguments.slt:106",
+    "named_arguments.slt:112",
+    "named_arguments.slt:118",
+    "named_arguments.slt:155",
+    "named_arguments.slt:161",
+    "named_arguments.slt:189",
+    "named_arguments.slt:195",
+    "named_arguments.slt:203",
+    "named_arguments.slt:209",
+    "named_arguments.slt:231",
+    "named_arguments.slt:240",
+    "named_arguments.slt:249",
+    "named_arguments.slt:258"
+  ],
+  "representative_files": [
+    {
+      "file": "named_arguments.slt",
+      "query_basic_cases": 22,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:bitwise:bit_get",
+  "total_cases": 13,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_122",
+    "eligible_cases": 13,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/bitwise/bit_get.slt:26",
+    "spark/bitwise/bit_get.slt:33",
+    "spark/bitwise/bit_get.slt:39",
+    "spark/bitwise/bit_get.slt:44",
+    "spark/bitwise/bit_get.slt:49",
+    "spark/bitwise/bit_get.slt:54",
+    "spark/bitwise/bit_get.slt:67",
+    "spark/bitwise/bit_get.slt:72",
+    "spark/bitwise/bit_get.slt:77",
+    "spark/bitwise/bit_get.slt:82",
+    "spark/bitwise/bit_get.slt:87",
+    "spark/bitwise/bit_get.slt:92",
+    "spark/bitwise/bit_get.slt:97"
+  ],
+  "broad_cases": [
+    "spark/bitwise/bit_get.slt:26",
+    "spark/bitwise/bit_get.slt:33",
+    "spark/bitwise/bit_get.slt:39",
+    "spark/bitwise/bit_get.slt:44",
+    "spark/bitwise/bit_get.slt:49",
+    "spark/bitwise/bit_get.slt:54",
+    "spark/bitwise/bit_get.slt:67",
+    "spark/bitwise/bit_get.slt:72",
+    "spark/bitwise/bit_get.slt:77",
+    "spark/bitwise/bit_get.slt:82",
+    "spark/bitwise/bit_get.slt:87",
+    "spark/bitwise/bit_get.slt:92",
+    "spark/bitwise/bit_get.slt:97"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/bitwise/bit_get.slt",
+      "query_basic_cases": 13,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
