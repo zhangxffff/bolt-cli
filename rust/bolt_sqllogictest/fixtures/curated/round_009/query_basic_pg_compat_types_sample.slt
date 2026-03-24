@@ -1,0 +1,51 @@
+# Upstream-derived query:basic sample for pg_compat type casts.
+
+query T
+select null::VARCHAR
+----
+NULL
+
+query TT
+select 'a'::VARCHAR, ''::VARCHAR
+----
+a (empty)
+
+query TT
+select 'a'::CHAR, ''::CHAR
+----
+a (empty)
+
+query TT
+select 'a'::TEXT, ''::TEXT
+----
+a (empty)
+
+query I
+select -1::TINYINT
+----
+-1
+
+query I
+select -1::SMALLINT
+----
+-1
+
+query II
+select -1::INT as one, -2::INTEGER as two
+----
+-1 -2
+
+query I
+select -1::BIGINT
+----
+-1
+
+query I
+select 1::TINYINT UNSIGNED
+----
+1
+
+query I
+select 1::SMALLINT UNSIGNED
+----
+1

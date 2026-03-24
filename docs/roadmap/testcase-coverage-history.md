@@ -201,6 +201,28 @@ Use this template for every new round:
   - `.artifacts/coverage/008/sample-report.json`
   - `.artifacts/coverage/008/broad-report.json`
 
+### Round `009`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `pg_compat:types`
+- Corpus scope: upstream-derived pg_compat types slice from [query:basic.pg_compat_types.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.pg_compat_types.json)
+- Sample cases: `10`
+- Broad cases: `20`
+- Runnable cases: `20`
+- Passed cases: `11`
+- New passes this round: `11`
+- Failed cases: `9`
+- Classified failures: `9`
+- Skipped cases: `0`
+- New supported patterns: `pg_compat:types` within `query:basic`
+- New TODO patterns: `pg_compat:types.empty_string_rendering`, `pg_compat:types.special_float_rendering`, `pg_compat:types.literal_type_gaps`
+- Top failure reasons: `result_mismatch (9)`
+- Related commit: `feat: coverage round 009 support query:basic (+11 pass, +20 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/009/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/009/summary.json`
+  - `.artifacts/coverage/009/sample-report.json`
+  - `.artifacts/coverage/009/broad-report.json`
+
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

@@ -102,3 +102,56 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - The remaining failures collapse to stable NULL three-valued logic semantics mismatches rather than parser or planner gaps.
 - What would unblock it:
   - Align canonical boolean NULL semantics or result normalization for the affected logical operators.
+
+### Pattern: `pg_compat:types.empty_string_rendering`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `3` cases in the Round `009` pg_compat types slice
+- Representative files:
+  - `pg_compat/pg_compat_types.slt`
+- Representative cases:
+  - `select 'a'::VARCHAR, ''::VARCHAR`
+  - `select 'a'::CHAR, ''::CHAR`
+  - `select 'a'::TEXT, ''::TEXT`
+- Stable failure category: `pass`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - Round `009` already unlocked the remaining scalar type-cast cases with no new helper work.
+  - The residual failures are stable output-format mismatches around empty-string rendering rather than parser or planning blockers.
+- What would unblock it:
+  - Normalize empty-string display semantics to match sqllogictest expectations for the pg_compat slice.
+
+### Pattern: `pg_compat:types.special_float_rendering`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `2` cases in the Round `009` pg_compat types slice
+- Representative files:
+  - `pg_compat/pg_compat_types.slt`
+- Representative cases:
+  - `select 1.0::FLOAT, 1.023::FLOAT, 'NaN'::FLOAT,'+Inf'::FLOAT,'-Inf'::FLOAT`
+  - `select 1.0::REAL, 1.023::REAL, 'NaN'::REAL,'+Inf'::REAL,'-Inf'::REAL`
+- Stable failure category: `pass`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - The current runtime executes these queries successfully, but the residual failures are stable textual formatting mismatches for `NaN` and infinity values.
+- What would unblock it:
+  - Align float special-value rendering with sqllogictest expectations for the pg_compat slice.
+
+### Pattern: `pg_compat:types.literal_type_gaps`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `4` cases in the Round `009` pg_compat types slice
+- Representative files:
+  - `pg_compat/pg_compat_types.slt`
+- Representative cases:
+  - `select 1.0::DECIMAL(5,3) as one, 2.023::DECIMAL(5,3) as two, 3.023::DECIMAL(5,2) as three`
+  - `select '2018-01-01'::DATE`
+  - `select '12:00:01'::TIME`
+  - `select '2018-01-01 12:00:00'::TIMESTAMP`
+- Stable failure category: `runtime_error` / `pass`
+- Stable diagnostic or reason: `Substrait conversion not supported for type case '24'`, `type case '34'`, `type case '37'`, and date-literal rendering mismatch
+- Why deferred:
+  - Round `009` already captured the high-yield integer, unsigned, boolean, and most scalar cast cases.
+  - The remaining failures collapse to canonical literal-type conversion or rendering gaps, not runner coverage blockers.
+- What would unblock it:
+  - Extend canonical literal type support and date/time/timestamp rendering for the affected Substrait literal shapes.

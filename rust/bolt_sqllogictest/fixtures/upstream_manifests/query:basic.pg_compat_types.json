@@ -1,0 +1,64 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "pg_compat:types",
+  "total_cases": 20,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_pg_compat_types_filtered_skipif",
+    "eligible_cases": 20,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false,
+    "skipif_filtered": true
+  },
+  "sample_cases": [
+    "pg_compat/pg_compat_types.slt:19",
+    "pg_compat/pg_compat_types.slt:24",
+    "pg_compat/pg_compat_types.slt:30",
+    "pg_compat/pg_compat_types.slt:35",
+    "pg_compat/pg_compat_types.slt:41",
+    "pg_compat/pg_compat_types.slt:46",
+    "pg_compat/pg_compat_types.slt:51",
+    "pg_compat/pg_compat_types.slt:56",
+    "pg_compat/pg_compat_types.slt:62",
+    "pg_compat/pg_compat_types.slt:67"
+  ],
+  "broad_cases": [
+    "pg_compat/pg_compat_types.slt:19",
+    "pg_compat/pg_compat_types.slt:24",
+    "pg_compat/pg_compat_types.slt:30",
+    "pg_compat/pg_compat_types.slt:35",
+    "pg_compat/pg_compat_types.slt:41",
+    "pg_compat/pg_compat_types.slt:46",
+    "pg_compat/pg_compat_types.slt:51",
+    "pg_compat/pg_compat_types.slt:56",
+    "pg_compat/pg_compat_types.slt:62",
+    "pg_compat/pg_compat_types.slt:67",
+    "pg_compat/pg_compat_types.slt:73",
+    "pg_compat/pg_compat_types.slt:78",
+    "pg_compat/pg_compat_types.slt:83",
+    "pg_compat/pg_compat_types.slt:88",
+    "pg_compat/pg_compat_types.slt:94",
+    "pg_compat/pg_compat_types.slt:99",
+    "pg_compat/pg_compat_types.slt:104",
+    "pg_compat/pg_compat_types.slt:109",
+    "pg_compat/pg_compat_types.slt:114",
+    "pg_compat/pg_compat_types.slt:119"
+  ],
+  "representative_files": [
+    {
+      "file": "pg_compat/pg_compat_types.slt",
+      "basic_cases": 20,
+      "query_error_cases": 0,
+      "setup_free": true,
+      "skipif_filtered": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and already yields double-digit passes with the current helper/runtime. Residual failures collapse to stable formatting mismatches and canonical literal-type gaps."
+  }
+}

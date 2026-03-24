@@ -1,0 +1,76 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/009/broad-report.json",
+    ".artifacts/coverage/009/sample-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/009/broad-report.json"
+    ],
+    "cases": 20,
+    "classified_failures": [
+      {
+        "count": 9,
+        "reason": "result_mismatch"
+      }
+    ],
+    "failed_cases": 9,
+    "passed_cases": 11,
+    "runnable_cases": 20,
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 9,
+        "reason": "result_mismatch"
+      }
+    ]
+  },
+  "broad_cases": 20,
+  "classified_failures": [
+    {
+      "count": 9,
+      "reason": "result_mismatch"
+    }
+  ],
+  "failed_cases": 9,
+  "new_supported_patterns": [],
+  "new_todo_patterns": [],
+  "passed_cases": 11,
+  "round_id": "009",
+  "runnable_cases": 20,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/009/sample-report.json"
+    ],
+    "cases": 10,
+    "classified_failures": [
+      {
+        "count": 3,
+        "reason": "result_mismatch"
+      }
+    ],
+    "failed_cases": 3,
+    "passed_cases": 7,
+    "runnable_cases": 10,
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 3,
+        "reason": "result_mismatch"
+      }
+    ]
+  },
+  "sample_cases": 10,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "pg_compat:types",
+    "query:basic"
+  ],
+  "top_failure_reasons": [
+    {
+      "count": 9,
+      "reason": "result_mismatch"
+    }
+  ]
+}
