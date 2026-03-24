@@ -1,0 +1,65 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:math:width_bucket",
+  "total_cases": 17,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_108",
+    "eligible_cases": 17,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/math/width_bucket.slt:24",
+    "spark/math/width_bucket.slt:29",
+    "spark/math/width_bucket.slt:34",
+    "spark/math/width_bucket.slt:39",
+    "spark/math/width_bucket.slt:44",
+    "spark/math/width_bucket.slt:49",
+    "spark/math/width_bucket.slt:54",
+    "spark/math/width_bucket.slt:59",
+    "spark/math/width_bucket.slt:65",
+    "spark/math/width_bucket.slt:70",
+    "spark/math/width_bucket.slt:75",
+    "spark/math/width_bucket.slt:81",
+    "spark/math/width_bucket.slt:87",
+    "spark/math/width_bucket.slt:92",
+    "spark/math/width_bucket.slt:97",
+    "spark/math/width_bucket.slt:102",
+    "spark/math/width_bucket.slt:107"
+  ],
+  "broad_cases": [
+    "spark/math/width_bucket.slt:24",
+    "spark/math/width_bucket.slt:29",
+    "spark/math/width_bucket.slt:34",
+    "spark/math/width_bucket.slt:39",
+    "spark/math/width_bucket.slt:44",
+    "spark/math/width_bucket.slt:49",
+    "spark/math/width_bucket.slt:54",
+    "spark/math/width_bucket.slt:59",
+    "spark/math/width_bucket.slt:65",
+    "spark/math/width_bucket.slt:70",
+    "spark/math/width_bucket.slt:75",
+    "spark/math/width_bucket.slt:81",
+    "spark/math/width_bucket.slt:87",
+    "spark/math/width_bucket.slt:92",
+    "spark/math/width_bucket.slt:97",
+    "spark/math/width_bucket.slt:102",
+    "spark/math/width_bucket.slt:107"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/math/width_bucket.slt",
+      "query_basic_cases": 17,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
