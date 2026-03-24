@@ -1,0 +1,13 @@
+statement error
+select i_item_desc from test
+where d3_date > now() + '5 days';
+----
+DataFusion error: type_coercion
+caused by
+Error during planning: Cannot coerce arithmetic expression Timestamp(ns) + Utf8 to valid types
+
+statement error DataFusion error: Execution error: to_date function unsupported data type at index 1: List
+SELECT to_date('2022-08-03T14:38:50+05:30', make_array('%s', '%q', '%d-%m-%Y %H:%M:%S%#z', '%+'));
+
+statement error DataFusion error: Arrow error:
+SELECT to_date('213111111');
