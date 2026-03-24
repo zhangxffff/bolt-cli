@@ -40,31 +40,37 @@ This is the gate before the roadmap splits into ClickBench (`03`) and sqllogicte
 1.6 Add end-to-end tests for the supported Parquet/no-table path plus stable negative cases.
 1.7 Freeze the Parquet-only MVP interface before `03` and `04` begin.
 
-## Close-Out Todo
-- Lock the exact Stage `02` success shape for `--format json` and `--format table`, then stop widening it until `03` and `04` consume it.
-- Keep the close-out verification focused on the declared surface:
+## Close-Out Result
+- The Stage `02` contract is now frozen for downstream consumers:
+  - `--format json` appends deterministic `runtime`, `schema`, `rows`, and `row_count` on success
+  - `--format table` prints deterministic row strings, one row per line
+  - helper payload failures are classified as `protocol_error`
+  - unsupported but recognized plans are classified as `compatibility_gap`
+  - runtime-side failures such as missing explicit table bindings are classified as `runtime_error`
+- Final close-out verification is intentionally limited to the declared Parquet-only MVP surface:
   - `SELECT 1`
   - `SELECT * FROM data LIMIT 1` with explicit Parquet `--table`
   - `--dump_substrait`
   - aggregate returning `unsupported_rel.aggregate`
-- Add only the negative-path tests that define the MVP boundary, such as missing table binding or malformed helper/runtime failures.
-- Leave ORC, richer formatting, and wider relation support out of the Stage `02` close-out set.
+  - malformed helper plan payload returning `protocol_error`
+  - missing explicit `--table` binding returning `runtime_error`
+- ORC, richer formatting, and wider relation support remain deferred beyond Stage `02`.
 
 ## Execution Status
 | Field | Value |
 | --- | --- |
-| Status | in_progress |
+| Status | done |
 | Owner | cli-mvp |
 | Write Scope | `docs/roadmap/02-mvp-query-path.md`; `cpp/*`; `rust/bolt_datafusion_frontend/*` |
 | Dependencies | `01`; [Bolt Dependency Boundary](./bolt-dependency-boundary.md) |
 | Started At | 2026-03-24 UTC |
 | Last Updated At | 2026-03-24 UTC |
-| Completed At | TBD |
+| Completed At | 2026-03-24 UTC |
 | Changed Files | `cpp/cli/CliRunner.h`; `cpp/cli/CliRunner.cpp`; `cpp/cli/Main.cpp`; `cpp/cli/HelperClient.h`; `cpp/cli/HelperClient.cpp`; `cpp/cli/HelperResponse.h`; `cpp/cli/HelperResponse.cpp`; `cpp/runtime/BoltRuntime.h`; `cpp/runtime/BoltRuntime.cpp`; `cpp/substrait_compat/*`; `cpp/tests/CliRunnerTest.cpp`; `cpp/tests/CompatibilityValidatorTest.cpp`; `cpp/tests/BoltRuntimeTest.cpp`; `rust/Cargo.toml`; `rust/bolt_datafusion_frontend/Cargo.toml`; `rust/bolt_datafusion_frontend/src/lib.rs`; `rust/bolt_datafusion_frontend/src/main.rs` |
 | Commands Run | `ctest --test-dir _build/Release/_build/Release -R 'bolt_cli(_compat|_runtime)?_test' --output-on-failure`; `cargo test --manifest-path rust/Cargo.toml -p bolt_datafusion_frontend`; `cmake --build _build/Release/_build/Release --target bolt_cli -- -j2`; `_build/Release/_build/Release/cpp/bolt-cli --format json 'SELECT 1'`; `_build/Release/_build/Release/cpp/bolt-cli --format json --dump_substrait 'SELECT 1'`; `_build/Release/_build/Release/cpp/bolt-cli --format json --table data=/home/zhangxffff/Workspace/datafusion/datafusion/substrait/tests/testdata/data.parquet 'SELECT * FROM data LIMIT 1'`; `_build/Release/_build/Release/cpp/bolt-cli --format json 'SELECT COUNT(*) FROM (VALUES (1)) AS t(x)'` |
-| Verification Result | the current Stage `02` slice is green for the narrowed MVP: the CLI freezes the helper contract, plans with DataFusion, validates unsupported Substrait, rewrites local named-table bindings, executes no-table plus single-table Parquet plans through Bolt, and returns deterministic JSON rows |
+| Verification Result | Stage `02` is green for the narrowed Parquet-only MVP: the CLI freezes the helper contract, plans with DataFusion, validates unsupported Substrait, rewrites local named-table bindings, executes no-table plus single-table Parquet plans through Bolt, and returns deterministic JSON rows plus stable error categories |
 | Review Result | self-reviewed |
-| Next Action | finish the close-out checklist: freeze the success/error output shape, add the last boundary tests, and then close `02` as a Parquet-only MVP |
+| Next Action | hand the frozen JSON/error contract to `03` and `04` |
 
 ## Evidence And Verification
 - Bolt-side execution references remain:
@@ -104,6 +110,7 @@ This is the gate before the roadmap splits into ClickBench (`03`) and sqllogicte
   - `{"rows":["{1, 2, [0->0] 2020-01-01, false, 4294967296, [0->0] 'a'}"],"row_count":1,"schema":"ROW<n0_0:BIGINT,n0_1:DOUBLE,n0_2:VARCHAR,n0_3:BOOLEAN,n0_4:BIGINT,n0_5:VARCHAR>","runtime":"bolt",...,"sql":"SELECT * FROM data LIMIT 1",...,"status":"ok"}`
   - `{"diagnostics":[{"code":"unsupported_rel.aggregate",...}],"category":"compatibility_gap","status":"error",...}`
   - `{"category":"protocol_error",...,"message":"...Failed to parse Substrait plan returned by helper..."}` for malformed helper plan payloads
+  - `{"category":"runtime_error",...,"message":"...Missing --table binding for Substrait named table..."}` for named-table plans without explicit bindings
 
 ## Decision Log
 - Do not move execution logic back into the `bolt` repo.

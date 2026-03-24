@@ -6,3 +6,5 @@ conanbuild*.sh
 conanrun*.sh
 deactivate_conan*.sh
 .DS_Store
+__pycache__/
+*.pyc

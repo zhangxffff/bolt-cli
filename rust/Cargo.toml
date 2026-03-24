@@ -1,5 +1,5 @@
 [workspace]
-members = ["bolt_datafusion_frontend"]
+members = ["bolt_datafusion_frontend", "bolt_sqllogictest"]
 resolver = "2"
 
 [workspace.dependencies]

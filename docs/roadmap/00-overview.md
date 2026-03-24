@@ -39,7 +39,7 @@ The stage order stays locked as `00 -> 01 -> 02 -> (03 and 04 in parallel) -> 05
 | --- | --- | --- | --- | --- |
 | 0.1 | done | roadmap-docs | Migrated the roadmap tree from `bolt/doc/bolt-cli-plan` into `docs/roadmap`. | keep links and paths aligned with the new repo |
 | 0.2 | done | cli-foundation | Rehosted the Stage `01` stub into a standalone repo with root `CMakeLists.txt`, `conanfile.py`, local `cpp/` layout, Rust helper build wiring, and passing stub verification. | unlock `02` |
-| 0.3 | in_progress | cli-mvp | Stage `02` now has four landed slices: helper-contract wiring, real DataFusion/Substrait planning, shared compatibility diagnostics, and a first Bolt runtime path that executes `SELECT 1` plus single-table Parquet scans. The stage is now intentionally narrowed to a Parquet-only MVP, with aggregate and other unsupported relation families returning stable `compatibility_gap` diagnostics. | finish the Stage `02` close-out checklist, then hand a frozen JSON/error contract to `03` and `04` |
+| 0.3 | done | cli-mvp | Stage `02` is now closed as a Parquet-only MVP: helper-contract wiring, real DataFusion/Substrait planning, shared compatibility diagnostics, and a first Bolt runtime path that executes `SELECT 1` plus single-table Parquet scans, with stable `compatibility_gap`, `runtime_error`, and `protocol_error` categories. | run `03` and `04` in parallel against the frozen contract |
 | 0.4 | done | roadmap-docs | Repo-split ownership, dependency boundary, optional catalog plan, and standalone verification evidence are now tracked in this repo. | keep evidence current as implementation lands |
 
 ## Key References

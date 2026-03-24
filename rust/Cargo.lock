@@ -433,6 +433,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "bolt_sqllogictest"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "brotli"
 version = "8.0.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

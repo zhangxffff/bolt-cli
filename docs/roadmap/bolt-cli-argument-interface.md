@@ -76,7 +76,7 @@ Rules:
   - build-path fallback
   - installed-layout fallback under `libexec/bolt-cli/bolt_datafusion_frontend`
 
-## Stage `02` Remaining MVP Work
+## Stage `02` Close-Out
 ### Target Usage
 ```bash
 bolt-cli "<sql>" \
@@ -86,14 +86,14 @@ bolt-cli "<sql>" \
   [--dump_substrait]
 ```
 
-### Remaining Work
+### Final Status
 | Item | Status | Meaning |
 | --- | --- | --- |
 | DataFusion planning | done for no-table + Parquet | Convert SQL plus explicit table bindings into Substrait |
 | compatibility diagnostics | done for the first supported rel set | Validate unsupported features before calling into `bolt`; aggregate is intentionally reported as `compatibility_gap` |
 | runtime execution | done for no-table + single-table Parquet MVP paths | Convert Substrait through `bolt` and execute queries |
-| deterministic output freeze | in_progress | Keep `json` and row-string `table` output stable enough for `03` and `04` without widening Stage `02` scope |
-| Stage `02` close-out tests | in_progress | Keep only the targeted positive and negative cases needed to freeze the Parquet-only MVP |
+| deterministic output freeze | done | `json` and row-string `table` output are now the frozen Stage `02` contract for `03` and `04` |
+| Stage `02` close-out tests | done | The targeted positive and negative cases now define the Parquet-only MVP boundary |
 
 Rules still locked for Stage `02`:
 - `--table` is repeatable.

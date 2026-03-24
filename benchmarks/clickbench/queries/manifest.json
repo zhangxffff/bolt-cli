@@ -1,0 +1,30 @@
+{
+  "source": {
+    "repository": "https://github.com/apache/datafusion",
+    "benchmark": "benchmarks/queries/clickbench/queries",
+    "reference_commit": "52.2.0",
+    "license": "Apache-2.0",
+    "note": "Repo-local seed snapshot for bolt-cli Stage 03; copied from the DataFusion ClickBench corpus that tracks ClickBench queries."
+  },
+  "queries": [
+    {
+      "id": 0,
+      "name": "count_all_hits",
+      "sql_file": "q0.sql",
+      "provenance": "Copied from apache/datafusion benchmarks/queries/clickbench/queries/q0.sql"
+    },
+    {
+      "id": 1,
+      "name": "count_filtered_hits",
+      "sql_file": "q1.sql",
+      "provenance": "Copied from apache/datafusion benchmarks/queries/clickbench/queries/q1.sql"
+    },
+    {
+      "id": 2,
+      "name": "aggregate_hits",
+      "sql_file": "q2.sql",
+      "provenance": "Copied from apache/datafusion benchmarks/queries/clickbench/queries/q2.sql"
+    }
+  ]
+}
+

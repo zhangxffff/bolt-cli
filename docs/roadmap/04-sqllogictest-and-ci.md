@@ -21,18 +21,18 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
 ## Execution Status
 | Field | Value |
 | --- | --- |
-| Status | not_started |
+| Status | in_progress |
 | Owner | cli-sqllogictest-ci |
-| Write Scope | `docs/roadmap/04-sqllogictest-and-ci.md`; future `rust/bolt_sqllogictest/*`; CI config |
+| Write Scope | `docs/roadmap/04-sqllogictest-and-ci.md`; `rust/bolt_sqllogictest/*`; `rust/Cargo.toml`; CI config |
 | Dependencies | `02`; parallel with `03` |
-| Started At | TBD |
+| Started At | 2026-03-24 UTC |
 | Last Updated At | 2026-03-24 UTC |
 | Completed At | TBD |
-| Changed Files | none yet |
-| Commands Run | none yet |
-| Verification Result | not run |
-| Review Result | pending |
-| Next Action | start after `02` freezes JSON/error output and helper/runtime semantics |
+| Changed Files | `rust/Cargo.toml`; `rust/bolt_sqllogictest/Cargo.toml`; `rust/bolt_sqllogictest/src/lib.rs`; `docs/roadmap/04-sqllogictest-and-ci.md` |
+| Commands Run | `cargo test --manifest-path rust/Cargo.toml -p bolt_sqllogictest` |
+| Verification Result | passed for the initial output-classification slice |
+| Review Result | self-reviewed |
+| Next Action | add the first runner wrapper around `bolt-cli`, then layer in corpus selection and known-failure metadata |
 
 ## Evidence And Verification
 - Local DataFusion references:
@@ -40,6 +40,14 @@ This stage is intentionally parallel to `03` after `02` lands, but it owns the t
   - `~/Workspace/datafusion/datafusion/sqllogictest/src/engines/datafusion_engine/runner.rs`
   - `~/Workspace/datafusion/datafusion/sqllogictest/src/test_context.rs`
 - The runner is expected to be a thin wrapper over the CLI contract, not a second embedded engine entrypoint.
+- The first landed slice is a repo-local `rust/bolt_sqllogictest` crate that classifies current `bolt-cli` JSON output into machine-readable sqllogictest-facing buckets:
+  - `Pass`
+  - `FrontendGap`
+  - `CompatibilityGap`
+  - `RuntimeError`
+  - `ProtocolError`
+  - `UnknownError`
+- This slice is intentionally limited to output parsing and contract classification; it does not yet execute `.slt` files.
 
 ## Decision Log
 - Keep sqllogictest outside the core C++ binary.
