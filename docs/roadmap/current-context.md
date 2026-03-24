@@ -44,6 +44,7 @@ Captured at: 2026-03-24 UTC
 - Coverage-first Round `026` now pivots to the setup-free `spark:url:url_encode` slice of `query:basic`, with a twenty-sixth baseline recorded under `.artifacts/coverage/026/summary.json`.
 - Coverage-first Round `027` now pivots to the setup-free `spark:math:expm1` slice of `query:basic`, with a twenty-seventh baseline recorded under `.artifacts/coverage/027/summary.json` and a ninth three-round snapshot recorded under `.artifacts/coverage/snapshots/027/global-summary.json`.
 - Coverage-first Round `028` now pivots to the high-yield partial-pass `spark:bitmap:bitmap_count` slice of `query:basic`, with a twenty-eighth baseline recorded under `.artifacts/coverage/028/summary.json`.
+- Coverage-first Round `029` now pivots to the setup-free `spark:math:sec` slice of `query:basic`, with a twenty-ninth baseline recorded under `.artifacts/coverage/029/summary.json`.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -101,6 +102,7 @@ Captured at: 2026-03-24 UTC
   - current Round `026` broad baseline: `3` cases, `3` runnable, `3` passing, `0` failing
   - current Round `027` broad baseline: `4` cases, `4` runnable, `3` passing, `1` failing
   - current Round `028` broad baseline: `11` cases, `11` runnable, `3` passing, `8` failing
+  - current Round `029` broad baseline: `3` cases, `3` runnable, `1` passing, `2` failing
   - fourth three-round global snapshot: `156` cases, `156` runnable, `123` passing, `33` failing
   - fifth three-round global snapshot: `189` cases, `189` runnable, `156` passing, `33` failing
   - sixth three-round global snapshot: `213` cases, `213` runnable, `180` passing, `33` failing
@@ -111,14 +113,11 @@ Captured at: 2026-03-24 UTC
 
 ## Recent Commits
 ### `bolt-cli`
-- `dd1b7fd` `feat: coverage round 006 support query:basic (+6 pass, +14 runnable)`
-- `2080594` `feat: refine stage 03 and 04 reporting`
-- `6c48be3` `feat: add full clickbench baseline and sqllogictest smoke runner`
-- `1df1bd6` `feat: add runnable clickbench harness slice`
-- `1fad4e9` `feat: close stage 02 and start stage 03/04 scaffolding`
-- `7082673` `feat: implement stage 02 parquet mvp path`
-- `ba3b56b` `feat: start stage 02 helper contract wiring`
-- `b062b0d` `feat: bootstrap standalone bolt-cli repo`
+- `366c5ba` `feat: coverage round 028 support query:basic (+3 pass, +11 runnable)`
+- `43a31a8` `feat: coverage round 027 support query:basic (+3 pass, +4 runnable)`
+- `0d7671d` `feat: coverage round 026 support query:basic (+3 pass, +3 runnable)`
+- `bbdd030` `feat: coverage round 025 support query:basic (+5 pass, +6 runnable)`
+- `b99826b` `feat: coverage round 024 support query:basic (+12 pass, +28 runnable)`
 
 ### `bolt`
 - `9ffc605` `build: expose substrait support for external cli consumer`

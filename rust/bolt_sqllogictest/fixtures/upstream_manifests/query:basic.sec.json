@@ -1,0 +1,38 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:math:sec",
+  "total_cases": 3,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_sec",
+    "eligible_cases": 3,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/math/sec.slt:24",
+    "spark/math/sec.slt:31",
+    "spark/math/sec.slt:39"
+  ],
+  "broad_cases": [
+    "spark/math/sec.slt:24",
+    "spark/math/sec.slt:31",
+    "spark/math/sec.slt:39"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/math/sec.slt",
+      "basic_cases": 3,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and already yields one scalar pass, with the remaining failures collapsing into a typed-column parsing family."
+  }
+}

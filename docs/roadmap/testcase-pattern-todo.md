@@ -351,3 +351,20 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - The residual failures collapse to one canonical binary-literal/type-shape family, not to more loop-side parsing work.
 - What would unblock it:
   - Extend canonical `bolt` support for the affected binary literal/type shapes, or normalize them in the rewrite layer before execution.
+
+### Pattern: `spark:math:sec.column_argument_type_parsing`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `2` cases in the Round `029` sec slice
+- Representative files:
+  - `spark/math/sec.slt`
+- Representative cases:
+  - `SELECT sec(a) FROM (VALUES (0::INT), (1::INT), (-1::INT), (null)) AS t(a);`
+  - `SELECT sec(a) FROM (VALUES (pi()), (3 * pi()/2), (pi()/2) , (arrow_cast('NAN','Float32'))) AS t(a);`
+- Stable failure category: `runtime_error`
+- Stable diagnostic or reason: `Parsing for Substrait type not supported`
+- Why deferred:
+  - Round `029` already unlocks the constant-argument `sec(...)` case without widening the runner or rewrite contract.
+  - The residual failures collapse to a stable canonical typed-column parsing gap, not to more loop-side coverage work.
+- What would unblock it:
+  - Extend canonical `bolt` Substrait type parsing for column-driven `sec(...)` argument shapes, or normalize those shapes in the rewrite layer before execution.
