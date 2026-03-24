@@ -1,0 +1,46 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:string:elt",
+  "total_cases": 7,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_elt",
+    "eligible_cases": 7,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/string/elt.slt:26",
+    "spark/string/elt.slt:33",
+    "spark/string/elt.slt:38",
+    "spark/string/elt.slt:43",
+    "spark/string/elt.slt:48",
+    "spark/string/elt.slt:53",
+    "spark/string/elt.slt:58"
+  ],
+  "broad_cases": [
+    "spark/string/elt.slt:26",
+    "spark/string/elt.slt:33",
+    "spark/string/elt.slt:38",
+    "spark/string/elt.slt:43",
+    "spark/string/elt.slt:48",
+    "spark/string/elt.slt:53",
+    "spark/string/elt.slt:58"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/string/elt.slt",
+      "basic_cases": 7,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and currently pilots green end-to-end."
+  }
+}

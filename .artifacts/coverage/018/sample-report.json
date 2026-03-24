@@ -1,0 +1,225 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+  "summary": {
+    "total_cases": 7,
+    "passed_cases": 7,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 7,
+      "frontend_gap": 0,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:26",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+      "line_number": 26,
+      "sql": "SELECT elt(1::int, 'scala'::string, 'java'::string);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:33",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+      "line_number": 33,
+      "sql": "SELECT elt(2::int, 'a'::string, 1::int);",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:38",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+      "line_number": 38,
+      "sql": "SELECT elt(11::int, 10, 20)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:43",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+      "line_number": 43,
+      "sql": "SELECT elt(1::int, 10, 20)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:48",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+      "line_number": 48,
+      "sql": "SELECT elt(1::int, null, 20)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:53",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+      "line_number": 53,
+      "sql": "SELECT elt(1::int, 10, null)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    },
+    {
+      "case_id": "query:58",
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+      "line_number": 58,
+      "sql": "SELECT elt(1, 10, null)",
+      "expected_category": "pass",
+      "actual_category": "pass",
+      "matched": true,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+      "summary": {
+        "total_cases": 7,
+        "passed_cases": 7,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 7,
+          "frontend_gap": 0,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:26",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+          "line_number": 26,
+          "sql": "SELECT elt(1::int, 'scala'::string, 'java'::string);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:33",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+          "line_number": 33,
+          "sql": "SELECT elt(2::int, 'a'::string, 1::int);",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:38",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+          "line_number": 38,
+          "sql": "SELECT elt(11::int, 10, 20)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:43",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+          "line_number": 43,
+          "sql": "SELECT elt(1::int, 10, 20)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:48",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+          "line_number": 48,
+          "sql": "SELECT elt(1::int, null, 20)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:53",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+          "line_number": 53,
+          "sql": "SELECT elt(1::int, 10, null)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        },
+        {
+          "case_id": "query:58",
+          "fixture": "rust/bolt_sqllogictest/fixtures/curated/round_018/query_basic_elt_sample.slt",
+          "line_number": 58,
+          "sql": "SELECT elt(1, 10, null)",
+          "expected_category": "pass",
+          "actual_category": "pass",
+          "matched": true,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0
+        }
+      ]
+    }
+  ]
+}

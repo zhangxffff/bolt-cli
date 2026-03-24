@@ -33,6 +33,7 @@ Captured at: 2026-03-24 UTC
 - Coverage-first Round `015` now pivots to the setup-free `spark:predicate:ilike` sub-slice of `query:basic`, with a fifteenth baseline recorded under `.artifacts/coverage/015/summary.json` and a fifth three-round snapshot recorded under `.artifacts/coverage/snapshots/015/global-summary.json`.
 - Coverage-first Round `016` now pivots to the setup-free `spark:url:try_url_decode` sub-slice of `query:basic`, with a sixteenth baseline recorded under `.artifacts/coverage/016/summary.json`.
 - Coverage-first Round `017` now pivots to the setup-free `spark:hash:sha` sub-slice of `query:basic`, with a seventeenth baseline recorded under `.artifacts/coverage/017/summary.json`.
+- Coverage-first Round `018` now pivots to the setup-free `spark:string:elt` sub-slice of `query:basic`, with an eighteenth baseline recorded under `.artifacts/coverage/018/summary.json` and a sixth three-round snapshot recorded under `.artifacts/coverage/snapshots/018/global-summary.json`.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -79,9 +80,11 @@ Captured at: 2026-03-24 UTC
   - current Round `015` broad baseline: `10` cases, `10` runnable, `10` passing, `0` failing
   - current Round `016` broad baseline: `9` cases, `9` runnable, `9` passing, `0` failing
   - current Round `017` broad baseline: `8` cases, `8` runnable, `8` passing, `0` failing
+  - current Round `018` broad baseline: `7` cases, `7` runnable, `7` passing, `0` failing
   - fourth three-round global snapshot: `156` cases, `156` runnable, `123` passing, `33` failing
   - fifth three-round global snapshot: `189` cases, `189` runnable, `156` passing, `33` failing
-  - next global snapshot gate: Round `018`
+  - sixth three-round global snapshot: `196` cases, `196` runnable, `163` passing, `33` failing
+  - next global snapshot gate: Round `021`
 
 ## Recent Commits
 ### `bolt-cli`
