@@ -42,6 +42,7 @@ Captured at: 2026-03-24 UTC
 - Coverage-first Round `024` now pivots to the high-yield partial-pass `spark:datetime:date_arithmetic` slice of `query:basic`, with a twenty-fourth baseline recorded under `.artifacts/coverage/024/summary.json` and an eighth three-round snapshot recorded under `.artifacts/coverage/snapshots/024/global-summary.json`.
 - Coverage-first Round `025` now pivots to the setup-free `spark:string:small_scalar_family` slice of `query:basic`, with a twenty-fifth baseline recorded under `.artifacts/coverage/025/summary.json`.
 - Coverage-first Round `026` now pivots to the setup-free `spark:url:url_encode` slice of `query:basic`, with a twenty-sixth baseline recorded under `.artifacts/coverage/026/summary.json`.
+- Coverage-first Round `027` now pivots to the setup-free `spark:math:expm1` slice of `query:basic`, with a twenty-seventh baseline recorded under `.artifacts/coverage/027/summary.json` and a ninth three-round snapshot recorded under `.artifacts/coverage/snapshots/027/global-summary.json`.
 - `bolt` also has a local `INV-B` filter-conversion patch for `equal`, `not_equal`, and `like`, but environment-level verification is still blocked by unrelated baseline build failures.
 
 ## Current Stage Status
@@ -97,12 +98,14 @@ Captured at: 2026-03-24 UTC
   - current Round `024` broad baseline: `28` cases, `28` runnable, `12` passing, `16` failing
   - current Round `025` broad baseline: `6` cases, `6` runnable, `5` passing, `1` failing
   - current Round `026` broad baseline: `3` cases, `3` runnable, `3` passing, `0` failing
+  - current Round `027` broad baseline: `4` cases, `4` runnable, `3` passing, `1` failing
   - fourth three-round global snapshot: `156` cases, `156` runnable, `123` passing, `33` failing
   - fifth three-round global snapshot: `189` cases, `189` runnable, `156` passing, `33` failing
   - sixth three-round global snapshot: `213` cases, `213` runnable, `180` passing, `33` failing
   - seventh three-round global snapshot: `248` cases, `248` runnable, `204` passing, `44` failing
   - eighth three-round global snapshot: `478` cases, `478` runnable, `377` passing, `101` failing
-  - next global snapshot gate: Round `027`
+  - ninth three-round global snapshot: `504` cases, `504` runnable, `399` passing, `105` failing
+  - next global snapshot gate: Round `030`
 
 ## Recent Commits
 ### `bolt-cli`

@@ -316,3 +316,19 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - The only remaining failure collapses to a canonical typed-column parsing gap, not to additional coverage work in the loop harness.
 - What would unblock it:
   - Extend canonical `bolt` Substrait type parsing for the column-driven `char(...)` argument shape, or normalize that shape in the rewrite layer before execution.
+
+### Pattern: `spark:math:expm1.column_argument_type_parsing`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `1` case in the Round `027` expm1 slice
+- Representative files:
+  - `spark/math/expm1.slt`
+- Representative cases:
+  - `SELECT expm1(a) FROM (VALUES (0::INT), (1::INT)) AS t(a);`
+- Stable failure category: `runtime_error`
+- Stable diagnostic or reason: `Parsing for Substrait type not supported`
+- Why deferred:
+  - Round `027` already unlocks the constant-argument `expm1` cases with no runner changes.
+  - The only remaining failure collapses to a canonical typed-column parsing gap, not to more loop-side coverage work.
+- What would unblock it:
+  - Extend canonical `bolt` Substrait type parsing for column-driven `expm1(...)` argument shapes, or normalize them in the rewrite layer before execution.

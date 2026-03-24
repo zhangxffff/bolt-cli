@@ -1,0 +1,40 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:math:expm1",
+  "total_cases": 4,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_expm1",
+    "eligible_cases": 4,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/math/expm1.slt:17",
+    "spark/math/expm1.slt:22",
+    "spark/math/expm1.slt:27",
+    "spark/math/expm1.slt:32"
+  ],
+  "broad_cases": [
+    "spark/math/expm1.slt:17",
+    "spark/math/expm1.slt:22",
+    "spark/math/expm1.slt:27",
+    "spark/math/expm1.slt:32"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/math/expm1.slt",
+      "basic_cases": 4,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and already probes green except for one stable typed-column argument residual."
+  }
+}
