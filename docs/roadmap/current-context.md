@@ -250,15 +250,40 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
   - building `bolt_engine` is blocked by unrelated baseline compile failures in common/base code, so the patch is not yet environment-verified
 
 ## Current Loop State In `bolt-cli`
-- Round `007` uses a local wrapper binary during measurement so `bolt_sqllogictest` can force `--datafusion_frontend_binary` to the freshly built helper in `rust/target/debug/bolt_datafusion_frontend`.
-- Round `007` broad coverage on `spark:bitwise_family` is now:
-  - `172` total
-  - `172` runnable
-  - `143` passing
-  - `29` failing
-- Round `007` stable residual gaps:
-  - `20` runtime failures collapse to `Parsing for Substrait type not supported` for typed vector shift expressions
-  - `9` semantic mismatches remain on null-producing shift expressions paired with `arrow_typeof(...)`
+- The coverage-first sqllogictest loop resumed after the previous zero-gain stop by widening the runner contract:
+  - `statement error ...` now accepts trailing message text
+  - `query error ...` now accepts trailing message text
+  - `query ... rowsort` is now supported, including deterministic row-order-insensitive comparison
+  - fixture directory resolution is now recursive, so global snapshots include `round_*` subdirectories
+- Rounds `031-044` completed on top of the prior `query:basic` campaign:
+  - `031`: `query:rowsort:array` `+275` pass / `+1316` runnable
+  - `032`: `query:rowsort:expr` `+248` pass / `+410` runnable
+  - `033`: `query:rowsort:functions` `+140` pass / `+223` runnable
+  - `034`: `query:rowsort:datetime:timestamps` `+134` pass / `+815` runnable
+  - `035`: `query:rowsort:scalar` `+114` pass / `+306` runnable
+  - `036`: `query:rowsort:decimal` `+31` pass / `+156` runnable
+  - `037`: `query:rowsort:math` `+18` pass / `+138` runnable
+  - `038`: `query:rowsort:coalesce` `+15` pass / `+60` runnable
+  - `039`: `query:rowsort:nullif` `+15` pass / `+28` runnable
+  - `040`: `query:rowsort:datetime:dates` `+8` pass / `+63` runnable
+  - `041`: `query:rowsort:datetime:interval` `+4` pass / `+95` runnable
+  - `042`: `query:rowsort:strings` `+3` pass / `+22` runnable
+  - `043`: `query:rowsort:binary` `+1` pass / `+36` runnable
+  - `044`: `query:rowsort:order` `+0` pass / `+152` runnable, recorded as the new zero-gain stop round
+- Final global snapshot after Round `044`:
+  - artifact: `.artifacts/coverage/snapshots/044/global-summary.json`
+  - `8184` total cases
+  - `2419` passing cases
+  - `5765` failing cases
+  - `85` fixtures
+  - summary category counts:
+    - `pass`: `3071`
+    - `compatibility_gap`: `99`
+    - `runtime_error`: `1662`
+- Full post-loop verification completed:
+  - `CARGO_BUILD_JOBS=20 cargo test --manifest-path rust/Cargo.toml`
+  - `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`
+  - `ctest --test-dir _build/Release/_build/Release -R 'bolt_cli(_compat|_runtime)?_test' --output-on-failure`
 
 ## Uncommitted Changes In `bolt`
 These local changes are present in `~/Workspace/bolt`:
@@ -294,6 +319,7 @@ These unrelated pre-existing local changes are also still present and were not t
 - Hosted CI still cannot provision `bolt/main@local/dev` in a stable way, so all real-binary CI expansion remains downstream of that packaging/provisioning problem.
 
 ## Recommended Next Steps
-1. Commit the local `bolt-cli` Stage `03/04` follow-up changes, including the frozen ClickBench contract, the curated sqllogictest layer, and the stabilized report schema.
-2. Expand the curated corpus toward an `optional-medium` repo-local layer and decide how much coverage can remain independent of hosted `bolt` provisioning.
-3. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.
+1. Start the next coverage-first loop on `query:error`, not `query:basic` or `query:rowsort`, because the current rowsort front has already hit a new zero-gain stop at Round `044`.
+2. Treat `query:rowsort:order.invalid_json_contract` as the first deferred optional front to revisit only after the runner and CLI result contract for this family is stabilized.
+3. Keep `aggregate` rewrite/lowering separate from the active coverage loop; it is still the dominant `compatibility_gap` family and should remain a planned follow-up rather than re-entering the fast-growth loop immediately.
+4. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.

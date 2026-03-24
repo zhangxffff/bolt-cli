@@ -835,10 +835,24 @@ fn resolve_fixture_paths(fixture_path: &Path) -> Result<Vec<PathBuf>, FixtureErr
         return Ok(vec![fixture_path.to_path_buf()]);
     }
 
-    let mut fixture_paths = fs::read_dir(fixture_path)?
-        .map(|entry| entry.map(|entry| entry.path()))
-        .collect::<Result<Vec<_>, _>>()?;
-    fixture_paths.retain(|path| path.is_file() && path.extension().is_some_and(|ext| ext == "slt"));
+    let mut pending = vec![fixture_path.to_path_buf()];
+    let mut fixture_paths = Vec::new();
+
+    while let Some(directory) = pending.pop() {
+        let mut entries = fs::read_dir(&directory)?
+            .map(|entry| entry.map(|entry| entry.path()))
+            .collect::<Result<Vec<_>, _>>()?;
+        entries.sort();
+        for path in entries {
+            if path.is_dir() {
+                pending.push(path);
+                continue;
+            }
+            if path.is_file() && path.extension().is_some_and(|ext| ext == "slt") {
+                fixture_paths.push(path);
+            }
+        }
+    }
     fixture_paths.sort();
 
     if fixture_paths.is_empty() {
@@ -954,6 +968,7 @@ impl FixtureCase {
 
 #[cfg(test)]
 mod tests {
+    use std::fs;
     use std::path::Path;
 
     use super::{
@@ -1305,43 +1320,37 @@ SELECT slice([1, 2, 3, 4], 2, -2);
 
     #[test]
     fn resolves_curated_fixture_directory_in_sorted_order() {
-        let fixture_paths = resolve_fixture_paths(Path::new(concat!(
-            env!("CARGO_MANIFEST_DIR"),
-            "/fixtures/curated"
-        )))
-        .expect("fixture directory should resolve");
+        let temp_root = std::env::temp_dir().join(format!(
+            "bolt-sqllogictest-resolve-{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&temp_root);
+        fs::create_dir_all(temp_root.join("nested")).expect("nested fixture dir should exist");
+        fs::write(temp_root.join("b.slt"), "statement ok\nSELECT 1;\n")
+            .expect("root fixture should be written");
+        fs::write(
+            temp_root.join("nested").join("a.slt"),
+            "statement ok\nSELECT 2;\n",
+        )
+        .expect("nested fixture should be written");
+        fs::write(temp_root.join("nested").join("ignore.txt"), "ignored")
+            .expect("non-fixture should be written");
 
-        assert_eq!(fixture_paths.len(), 10);
-        assert!(fixture_paths[0].ends_with(Path::new("fixtures/curated/baseline.slt")));
-        assert!(fixture_paths[1].ends_with(Path::new("fixtures/curated/diagnostics.slt")));
-        assert!(fixture_paths[2].ends_with(Path::new("fixtures/curated/query_basic.slt")));
-        assert!(
-            fixture_paths[3]
-                .ends_with(Path::new("fixtures/curated/query_basic_array_repeat.slt"))
-        );
-        assert!(
-            fixture_paths[4]
-                .ends_with(Path::new("fixtures/curated/query_basic_ascii.slt"))
-        );
-        assert!(
-            fixture_paths[5]
-                .ends_with(Path::new("fixtures/curated/query_basic_concat.slt"))
-        );
-        assert!(
-            fixture_paths[6]
-                .ends_with(Path::new("fixtures/curated/query_basic_length_family.slt"))
-        );
-        assert!(
-            fixture_paths[7]
-                .ends_with(Path::new("fixtures/curated/query_basic_substring_full.slt"))
-        );
-        assert!(
-            fixture_paths[8]
-                .ends_with(Path::new("fixtures/curated/query_basic_substring_sample.slt"))
-        );
-        assert!(
-            fixture_paths[9]
-                .ends_with(Path::new("fixtures/curated/query_rowsort.slt"))
-        );
+        let fixture_paths =
+            resolve_fixture_paths(&temp_root).expect("fixture directory should resolve");
+
+        assert_eq!(fixture_paths.len(), 2);
+        let relative_paths = fixture_paths
+            .iter()
+            .map(|path| {
+                path.strip_prefix(&temp_root)
+                    .expect("fixture path should remain under temp root")
+                    .to_string_lossy()
+                    .to_string()
+            })
+            .collect::<Vec<_>>();
+        assert_eq!(relative_paths, vec!["b.slt".to_string(), "nested/a.slt".to_string()]);
+
+        fs::remove_dir_all(&temp_root).expect("temp fixture dir should be removed");
     }
 }

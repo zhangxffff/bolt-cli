@@ -387,3 +387,20 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - All cases collapse to the same aggregate compatibility gate, so keeping this family in the active loop would no longer grow pass coverage.
 - What would unblock it:
   - Add aggregate rewrite/lowering support in `bolt-cli`, and only then evaluate whether any residual canonical aggregate gaps must be addressed in optional follow-up work.
+
+### Pattern: `query:rowsort:order.invalid_json_contract`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `152` cases in the Round `044` order slice
+- Representative files:
+  - `order.slt`
+- Representative cases:
+  - `SELECT 1 AS id UNION ALL SELECT 2 AS id ORDER BY id;`
+  - `SELECT c1, c2 FROM (VALUES (1, 'a'), (2, 'b')) AS t(c1, c2) ORDER BY c2;`
+- Stable failure category: `protocol_error`
+- Stable diagnostic or reason: `invalid_json_contract` (with a residual `result_mismatch` tail)
+- Why deferred:
+  - Rounds `031-043` already exhausted every positive `query:rowsort` front exposed by the initial rowsort probe.
+  - Round `044` was used as the post-growth confirmation round, and every case in `order.slt` collapsed to one stable contract/mismatch family without adding any new pass coverage.
+- What would unblock it:
+  - Improve query result contract handling for the `order.slt` family, then reevaluate the remaining row-comparison mismatches after the invalid JSON contract failures are gone.
