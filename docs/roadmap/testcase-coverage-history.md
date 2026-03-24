@@ -500,6 +500,27 @@ Use this template for every new round:
   - `.artifacts/coverage/022/sample-report.json`
   - `.artifacts/coverage/022/broad-report.json`
 
+### Round `023`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `spark:datetime:clock_extractors`
+- Corpus scope: upstream-derived datetime clock extractor slice from [query:basic.datetime_clock_extractors.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.datetime_clock_extractors.json)
+- Sample cases: `10`
+- Broad cases: `12`
+- Runnable cases: `12`
+- Passed cases: `12`
+- New passes this round: `12`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `spark:datetime:clock_extractors` within `query:basic`
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage round 023 support query:basic (+12 pass, +12 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/023/summary.json`
+  - `.artifacts/coverage/023/sample-report.json`
+  - `.artifacts/coverage/023/broad-report.json`
+
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

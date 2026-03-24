@@ -1,0 +1,66 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:datetime:clock_extractors",
+  "total_cases": 12,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "multi_file_setup_free_clock_extractors",
+    "eligible_cases": 12,
+    "eligible_files": 3
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/datetime/hour.slt:26",
+    "spark/datetime/hour.slt:32",
+    "spark/datetime/hour.slt:37",
+    "spark/datetime/hour.slt:43",
+    "spark/datetime/minute.slt:26",
+    "spark/datetime/minute.slt:32",
+    "spark/datetime/minute.slt:37",
+    "spark/datetime/minute.slt:43",
+    "spark/datetime/second.slt:26",
+    "spark/datetime/second.slt:32"
+  ],
+  "broad_cases": [
+    "spark/datetime/hour.slt:26",
+    "spark/datetime/hour.slt:32",
+    "spark/datetime/hour.slt:37",
+    "spark/datetime/hour.slt:43",
+    "spark/datetime/minute.slt:26",
+    "spark/datetime/minute.slt:32",
+    "spark/datetime/minute.slt:37",
+    "spark/datetime/minute.slt:43",
+    "spark/datetime/second.slt:26",
+    "spark/datetime/second.slt:32",
+    "spark/datetime/second.slt:37",
+    "spark/datetime/second.slt:43"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/datetime/hour.slt",
+      "basic_cases": 4,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/datetime/minute.slt",
+      "basic_cases": 4,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/datetime/second.slt",
+      "basic_cases": 4,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This family is setup-free and already probes green end-to-end across all three upstream files."
+  }
+}
