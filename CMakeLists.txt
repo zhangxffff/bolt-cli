@@ -1,0 +1,55 @@
+cmake_minimum_required(VERSION 3.26)
+
+project(bolt_cli VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+include(CTest)
+
+find_package(bolt REQUIRED CONFIG)
+find_package(gflags REQUIRED CONFIG)
+
+if(BUILD_TESTING)
+  find_package(GTest REQUIRED CONFIG)
+endif()
+
+find_program(CARGO_EXECUTABLE cargo REQUIRED)
+
+set(BOLT_CLI_RUST_WORKSPACE_DIR ${PROJECT_SOURCE_DIR}/rust)
+set(BOLT_CLI_RUST_HELPER_NAME bolt_datafusion_frontend)
+set(BOLT_CLI_RUST_CARGO_PROFILE debug)
+set(BOLT_CLI_RUST_CARGO_ARGS "")
+
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+  set(BOLT_CLI_RUST_CARGO_PROFILE release)
+  set(BOLT_CLI_RUST_CARGO_ARGS --release)
+endif()
+
+set(BOLT_CLI_RUST_TARGET_DIR ${CMAKE_BINARY_DIR}/rust)
+set(
+  BOLT_CLI_RUST_HELPER_OUTPUT
+  ${BOLT_CLI_RUST_TARGET_DIR}/${BOLT_CLI_RUST_CARGO_PROFILE}/${BOLT_CLI_RUST_HELPER_NAME}${CMAKE_EXECUTABLE_SUFFIX}
+)
+
+add_custom_target(
+  bolt_datafusion_frontend_build
+  COMMAND
+    ${CMAKE_COMMAND} -E env
+    CARGO_TARGET_DIR=${BOLT_CLI_RUST_TARGET_DIR}
+    ${CARGO_EXECUTABLE}
+    build
+    --manifest-path
+    ${BOLT_CLI_RUST_WORKSPACE_DIR}/Cargo.toml
+    --package
+    ${BOLT_CLI_RUST_HELPER_NAME}
+    ${BOLT_CLI_RUST_CARGO_ARGS}
+  WORKING_DIRECTORY ${BOLT_CLI_RUST_WORKSPACE_DIR}
+  BYPRODUCTS ${BOLT_CLI_RUST_HELPER_OUTPUT}
+  COMMENT "Building Rust helper for bolt-cli"
+  VERBATIM
+)
+
+add_subdirectory(cpp)

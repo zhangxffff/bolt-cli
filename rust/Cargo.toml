@@ -1,0 +1,7 @@
+[workspace]
+members = ["bolt_datafusion_frontend"]
+resolver = "2"
+
+[workspace.dependencies]
+datafusion = "52.3.0"
+serde_json = "1"

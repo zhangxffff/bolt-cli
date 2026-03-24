@@ -1,0 +1,8 @@
+_build/
+rust/target/
+CMakeUserPresets.json
+CMakePresets.json
+conanbuild*.sh
+conanrun*.sh
+deactivate_conan*.sh
+.DS_Store

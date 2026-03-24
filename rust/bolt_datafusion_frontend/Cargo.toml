@@ -1,0 +1,16 @@
+[package]
+name = "bolt_datafusion_frontend"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "bolt_datafusion_frontend"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = { workspace = true }
+datafusion = { workspace = true, optional = true }
+
+[features]
+default = []
+planner = ["dep:datafusion"]
