@@ -84,3 +84,21 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - Round `007` already captured the high-yield scalar passes without needing to normalize these output semantics immediately.
 - What would unblock it:
   - Tighten result normalization or canonical execution semantics for null-producing shift expressions paired with `arrow_typeof(...)`.
+
+### Pattern: `pg_compat:boolean_type_coercion.null_three_valued_logic`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `3` cases in the Round `008` boolean-coercion slice
+- Representative files:
+  - `pg_compat/pg_compat_type_coercion.slt`
+- Representative cases:
+  - `select null and null, null or null;`
+  - `select true and null, false and null, null and true, null and false;`
+  - `select true or null, false or null, null or true, null or false;`
+- Stable failure category: `pass`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - Round `008` already unlocked the non-null boolean coercion cases with no additional helper or runner work.
+  - The remaining failures collapse to stable NULL three-valued logic semantics mismatches rather than parser or planner gaps.
+- What would unblock it:
+  - Align canonical boolean NULL semantics or result normalization for the affected logical operators.

@@ -180,6 +180,27 @@ Use this template for every new round:
   - `.artifacts/coverage/007/sample-report.json`
   - `.artifacts/coverage/007/broad-report.json`
 
+### Round `008`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `pg_compat:boolean_type_coercion`
+- Corpus scope: upstream-derived boolean-coercion slice from [query:basic.pg_compat_boolean_type_coercion.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.pg_compat_boolean_type_coercion.json)
+- Sample cases: `5`
+- Broad cases: `7`
+- Runnable cases: `7`
+- Passed cases: `4`
+- New passes this round: `4`
+- Failed cases: `3`
+- Classified failures: `3`
+- Skipped cases: `0`
+- New supported patterns: `pg_compat:boolean_type_coercion` within `query:basic`
+- New TODO patterns: `pg_compat:boolean_type_coercion.null_three_valued_logic`
+- Top failure reasons: `result_mismatch (3)`
+- Related commit: `feat: coverage round 008 support query:basic (+4 pass, +7 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/008/summary.json`
+  - `.artifacts/coverage/008/sample-report.json`
+  - `.artifacts/coverage/008/broad-report.json`
+
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

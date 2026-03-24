@@ -1,0 +1,44 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "pg_compat:boolean_type_coercion",
+  "total_cases": 7,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_setup_free_pg_compat_boolean_type_coercion",
+    "eligible_cases": 7,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "pg_compat/pg_compat_type_coercion.slt:18",
+    "pg_compat/pg_compat_type_coercion.slt:24",
+    "pg_compat/pg_compat_type_coercion.slt:30",
+    "pg_compat/pg_compat_type_coercion.slt:36",
+    "pg_compat/pg_compat_type_coercion.slt:42"
+  ],
+  "broad_cases": [
+    "pg_compat/pg_compat_type_coercion.slt:18",
+    "pg_compat/pg_compat_type_coercion.slt:24",
+    "pg_compat/pg_compat_type_coercion.slt:30",
+    "pg_compat/pg_compat_type_coercion.slt:36",
+    "pg_compat/pg_compat_type_coercion.slt:42",
+    "pg_compat/pg_compat_type_coercion.slt:48",
+    "pg_compat/pg_compat_type_coercion.slt:57"
+  ],
+  "representative_files": [
+    {
+      "file": "pg_compat/pg_compat_type_coercion.slt",
+      "basic_cases": 7,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "low",
+    "reason": "This slice is setup-free and already yields passing cases. The only residual failures are stable NULL three-valued boolean semantics mismatches."
+  }
+}

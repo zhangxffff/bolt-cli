@@ -1,0 +1,26 @@
+# Upstream-derived query:basic sample for pg_compat boolean coercion semantics.
+
+query BB
+select true and true, false and false;
+----
+true false
+
+query BB
+select true or true, false or false;
+----
+true false
+
+query BB
+select false and true, true and false;
+----
+false false
+
+query BB
+select false or true, true or false;
+----
+true true
+
+query BB
+select null and null, null or null;
+----
+NULL NULL
