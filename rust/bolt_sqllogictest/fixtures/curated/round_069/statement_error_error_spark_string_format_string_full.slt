@@ -1,0 +1,71 @@
+statement error
+SELECT format_string('Bool: %6b', 1)
+
+statement error
+SELECT format_string('Char: %5c', true);
+
+statement error
+SELECT format_string('Time: %t', TIMESTAMP '2023-12-25 14:30:45');
+
+statement error
+SELECT format_string('Time: %T', TIMESTAMP '2023-12-25 14:30:45');
+
+statement error
+SELECT format_string('Time: %tx', TIMESTAMP '2023-12-25 14:30:45');
+
+statement error
+SELECT format_string('Time: %Tx', TIMESTAMP '2023-12-25 14:30:45');
+
+statement error
+SELECT format_string('Compact+: %+.2g', 1);
+
+statement error
+SELECT format_string('Value: %d');
+
+statement error
+SELECT format_string(1);
+
+statement error
+SELECT format_string('Values: %d %s', 42);
+
+statement error
+SELECT format_string('Value: %d', 'not_a_number');
+
+statement error
+SELECT format_string('Value: %k', 'string');
+
+statement error
+SELECT format_string('%$s', 'test');
+
+statement error
+SELECT format_string('String: %tY', true);
+
+statement error
+SELECT format_string('Hash: %h', 'test');
+# ----
+# Hash: ec06e15a
+
+statement error
+SELECT format_string('Hash: %H', 'test');
+# ----
+# Hash: EC06E15A
+
+statement error
+SELECT format_string('Hash: %10h', 'test');
+# ----
+# Hash:   ec06e15a
+
+statement error
+SELECT format_string('%<s %<s', 'repeat');
+
+statement error
+SELECT format_string('%+ d', 42);
+
+statement error
+SELECT format_string('% +d', 42);
+
+statement error
+SELECT format_string('%-0d', 42);
+
+statement error
+SELECT format_string('%5n');

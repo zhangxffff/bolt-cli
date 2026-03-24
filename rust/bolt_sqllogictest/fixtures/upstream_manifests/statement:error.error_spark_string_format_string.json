@@ -1,0 +1,75 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:spark:string:format_string",
+  "total_cases": 22,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_069",
+    "eligible_cases": 22,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/string/format_string.slt:270",
+    "spark/string/format_string.slt:348",
+    "spark/string/format_string.slt:584",
+    "spark/string/format_string.slt:587",
+    "spark/string/format_string.slt:591",
+    "spark/string/format_string.slt:594",
+    "spark/string/format_string.slt:711",
+    "spark/string/format_string.slt:1088",
+    "spark/string/format_string.slt:1091",
+    "spark/string/format_string.slt:1095",
+    "spark/string/format_string.slt:1099",
+    "spark/string/format_string.slt:1102",
+    "spark/string/format_string.slt:1127",
+    "spark/string/format_string.slt:1809",
+    "spark/string/format_string.slt:1818",
+    "spark/string/format_string.slt:1824",
+    "spark/string/format_string.slt:1830",
+    "spark/string/format_string.slt:2026",
+    "spark/string/format_string.slt:2286",
+    "spark/string/format_string.slt:2290",
+    "spark/string/format_string.slt:2294",
+    "spark/string/format_string.slt:2298"
+  ],
+  "broad_cases": [
+    "spark/string/format_string.slt:270",
+    "spark/string/format_string.slt:348",
+    "spark/string/format_string.slt:584",
+    "spark/string/format_string.slt:587",
+    "spark/string/format_string.slt:591",
+    "spark/string/format_string.slt:594",
+    "spark/string/format_string.slt:711",
+    "spark/string/format_string.slt:1088",
+    "spark/string/format_string.slt:1091",
+    "spark/string/format_string.slt:1095",
+    "spark/string/format_string.slt:1099",
+    "spark/string/format_string.slt:1102",
+    "spark/string/format_string.slt:1127",
+    "spark/string/format_string.slt:1809",
+    "spark/string/format_string.slt:1818",
+    "spark/string/format_string.slt:1824",
+    "spark/string/format_string.slt:1830",
+    "spark/string/format_string.slt:2026",
+    "spark/string/format_string.slt:2286",
+    "spark/string/format_string.slt:2290",
+    "spark/string/format_string.slt:2294",
+    "spark/string/format_string.slt:2298"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/string/format_string.slt",
+      "statement_error_cases": 22,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}
