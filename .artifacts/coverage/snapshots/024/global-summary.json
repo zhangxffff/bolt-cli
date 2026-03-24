@@ -1,0 +1,11 @@
+{
+  "snapshot_id": "024",
+  "total_cases": 478,
+  "runnable_cases": 478,
+  "passed_cases": 377,
+  "failed_cases": 101,
+  "known_failure_cases": 0,
+  "unexpected_failure_cases": 101,
+  "fixture_count": 44,
+  "artifact": ".artifacts/coverage/snapshots/024/global-report.json"
+}

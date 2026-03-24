@@ -1,0 +1,84 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "spark:datetime:date_arithmetic",
+  "total_cases": 28,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "multi_file_setup_free_date_arithmetic",
+    "eligible_cases": 28,
+    "eligible_files": 3
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/datetime/date_add.slt:28",
+    "spark/datetime/date_add.slt:33",
+    "spark/datetime/date_add.slt:38",
+    "spark/datetime/date_add.slt:43",
+    "spark/datetime/date_add.slt:48",
+    "spark/datetime/date_add.slt:53",
+    "spark/datetime/date_add.slt:58",
+    "spark/datetime/date_add.slt:64",
+    "spark/datetime/date_add.slt:70",
+    "spark/datetime/date_add.slt:75",
+    "spark/datetime/date_add.slt:80",
+    "spark/datetime/date_sub.slt:28"
+  ],
+  "broad_cases": [
+    "spark/datetime/date_add.slt:28",
+    "spark/datetime/date_add.slt:33",
+    "spark/datetime/date_add.slt:38",
+    "spark/datetime/date_add.slt:43",
+    "spark/datetime/date_add.slt:48",
+    "spark/datetime/date_add.slt:53",
+    "spark/datetime/date_add.slt:58",
+    "spark/datetime/date_add.slt:64",
+    "spark/datetime/date_add.slt:70",
+    "spark/datetime/date_add.slt:75",
+    "spark/datetime/date_add.slt:80",
+    "spark/datetime/date_sub.slt:28",
+    "spark/datetime/date_sub.slt:33",
+    "spark/datetime/date_sub.slt:38",
+    "spark/datetime/date_sub.slt:43",
+    "spark/datetime/date_sub.slt:48",
+    "spark/datetime/date_sub.slt:53",
+    "spark/datetime/date_sub.slt:59",
+    "spark/datetime/date_sub.slt:64",
+    "spark/datetime/date_sub.slt:69",
+    "spark/datetime/date_sub.slt:74",
+    "spark/datetime/date_sub.slt:79",
+    "spark/datetime/dateadd.slt:28",
+    "spark/datetime/dateadd.slt:33",
+    "spark/datetime/dateadd.slt:39",
+    "spark/datetime/dateadd.slt:45",
+    "spark/datetime/dateadd.slt:50",
+    "spark/datetime/dateadd.slt:55"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/datetime/date_add.slt",
+      "basic_cases": 11,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/datetime/date_sub.slt",
+      "basic_cases": 11,
+      "query_error_cases": 0,
+      "setup_free": true
+    },
+    {
+      "file": "spark/datetime/dateadd.slt",
+      "basic_cases": 6,
+      "query_error_cases": 0,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "This family is setup-free and already yields partial passes, but stable residuals collapse into date-result mismatch semantics."
+  }
+}

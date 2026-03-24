@@ -279,3 +279,24 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - Round `022` already unlocks the scalar non-null sha2 cases with no mainline contract change.
 - What would unblock it:
   - Add rewrite-layer lowering or canonical execution support for null-only `sha2` argument extensions.
+
+### Pattern: `spark:datetime:date_arithmetic.result_semantics`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-24`
+- Corpus weight: `16` cases in the Round `024` date-arithmetic slice
+- Representative files:
+  - `spark/datetime/date_add.slt`
+  - `spark/datetime/date_sub.slt`
+  - `spark/datetime/dateadd.slt`
+- Representative cases:
+  - `SELECT date_add('2016-07-30'::date, 1::int);`
+  - `SELECT date_sub('2016-07-30'::date, 1::int);`
+  - `SELECT dateadd('2016-07-30'::date, 1::int);`
+  - `SELECT date_sub('2016-07-30'::date, -5::int);`
+- Stable failure category: `pass`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - Round `024` already captures the entire setup-free date-arithmetic family and yields a strong coverage increase without widening the runner contract.
+  - The residual failures collapse to one stable output/semantic mismatch family rather than parser, planner, or canonical runtime coverage blockers.
+- What would unblock it:
+  - Align `date_add` / `date_sub` / `dateadd` result semantics or sqllogictest date normalization with the upstream DataFusion expectations.
