@@ -1,0 +1,39 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:order_residual",
+  "total_cases": 4,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_277",
+    "eligible_cases": 4,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "order.slt:182",
+    "order.slt:577",
+    "order.slt:582",
+    "order.slt:586"
+  ],
+  "broad_cases": [
+    "order.slt:182",
+    "order.slt:577",
+    "order.slt:582",
+    "order.slt:586"
+  ],
+  "representative_files": [
+    {
+      "file": "order.slt",
+      "statement_error_cases": 4,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

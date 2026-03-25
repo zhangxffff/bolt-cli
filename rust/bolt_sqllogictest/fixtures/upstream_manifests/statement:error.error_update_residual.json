@@ -1,0 +1,39 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:update_residual",
+  "total_cases": 4,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_278",
+    "eligible_cases": 4,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "update.slt:85",
+    "update.slt:89",
+    "update.slt:95",
+    "update.slt:113"
+  ],
+  "broad_cases": [
+    "update.slt:85",
+    "update.slt:89",
+    "update.slt:95",
+    "update.slt:113"
+  ],
+  "representative_files": [
+    {
+      "file": "update.slt",
+      "statement_error_cases": 4,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

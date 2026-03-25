@@ -1,0 +1,11 @@
+statement error DataFusion error: Error during planning: Unsupported value Null
+set datafusion.sql_parser.default_null_ordering = null;
+
+statement error DataFusion error: This feature is not implemented: SORT BY
+select * from t SORT BY time;
+
+statement error DataFusion error: Error during planning: For SELECT DISTINCT, ORDER BY expressions t\.time must appear in select list
+SELECT DISTINCT value FROM t ORDER BY time;
+
+statement error DataFusion error: Error during planning: For SELECT DISTINCT, ORDER BY expressions t\.time must appear in select list
+SELECT DISTINCT date_trunc('hour', time)  FROM t ORDER BY time;
