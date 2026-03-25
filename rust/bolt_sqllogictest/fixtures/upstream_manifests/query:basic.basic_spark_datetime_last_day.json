@@ -1,0 +1,61 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:datetime:last_day",
+  "total_cases": 15,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_188",
+    "eligible_cases": 15,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/datetime/last_day.slt:24",
+    "spark/datetime/last_day.slt:30",
+    "spark/datetime/last_day.slt:35",
+    "spark/datetime/last_day.slt:40",
+    "spark/datetime/last_day.slt:45",
+    "spark/datetime/last_day.slt:50",
+    "spark/datetime/last_day.slt:55",
+    "spark/datetime/last_day.slt:60",
+    "spark/datetime/last_day.slt:65",
+    "spark/datetime/last_day.slt:70",
+    "spark/datetime/last_day.slt:75",
+    "spark/datetime/last_day.slt:80",
+    "spark/datetime/last_day.slt:86",
+    "spark/datetime/last_day.slt:91",
+    "spark/datetime/last_day.slt:97"
+  ],
+  "broad_cases": [
+    "spark/datetime/last_day.slt:24",
+    "spark/datetime/last_day.slt:30",
+    "spark/datetime/last_day.slt:35",
+    "spark/datetime/last_day.slt:40",
+    "spark/datetime/last_day.slt:45",
+    "spark/datetime/last_day.slt:50",
+    "spark/datetime/last_day.slt:55",
+    "spark/datetime/last_day.slt:60",
+    "spark/datetime/last_day.slt:65",
+    "spark/datetime/last_day.slt:70",
+    "spark/datetime/last_day.slt:75",
+    "spark/datetime/last_day.slt:80",
+    "spark/datetime/last_day.slt:86",
+    "spark/datetime/last_day.slt:91",
+    "spark/datetime/last_day.slt:97"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/datetime/last_day.slt",
+      "query_basic_cases": 15,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

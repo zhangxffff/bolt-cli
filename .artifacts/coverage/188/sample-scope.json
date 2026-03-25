@@ -1,0 +1,23 @@
+{
+  "scope": "sample",
+  "cases": 15,
+  "runnable_cases": 15,
+  "passed_cases": 1,
+  "failed_cases": 14,
+  "skipped_cases": 0,
+  "classified_failures": [
+    {
+      "reason": "result_mismatch",
+      "count": 14
+    }
+  ],
+  "top_failure_reasons": [
+    {
+      "reason": "result_mismatch",
+      "count": 14
+    }
+  ],
+  "artifacts": [
+    ".artifacts/coverage/188/sample-report.json"
+  ]
+}

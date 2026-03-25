@@ -1,0 +1,45 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:datetime:arith_time_time",
+  "total_cases": 7,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_190",
+    "eligible_cases": 7,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/arith_time_time.slt:5",
+    "datetime/arith_time_time.slt:10",
+    "datetime/arith_time_time.slt:15",
+    "datetime/arith_time_time.slt:20",
+    "datetime/arith_time_time.slt:25",
+    "datetime/arith_time_time.slt:30",
+    "datetime/arith_time_time.slt:35"
+  ],
+  "broad_cases": [
+    "datetime/arith_time_time.slt:5",
+    "datetime/arith_time_time.slt:10",
+    "datetime/arith_time_time.slt:15",
+    "datetime/arith_time_time.slt:20",
+    "datetime/arith_time_time.slt:25",
+    "datetime/arith_time_time.slt:30",
+    "datetime/arith_time_time.slt:35"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/arith_time_time.slt",
+      "query_basic_cases": 7,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

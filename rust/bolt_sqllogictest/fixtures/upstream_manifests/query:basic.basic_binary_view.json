@@ -1,0 +1,55 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:binary_view",
+  "total_cases": 12,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_189",
+    "eligible_cases": 12,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "binary_view.slt:55",
+    "binary_view.slt:67",
+    "binary_view.slt:72",
+    "binary_view.slt:79",
+    "binary_view.slt:92",
+    "binary_view.slt:111",
+    "binary_view.slt:126",
+    "binary_view.slt:141",
+    "binary_view.slt:156",
+    "binary_view.slt:171",
+    "binary_view.slt:187",
+    "binary_view.slt:211"
+  ],
+  "broad_cases": [
+    "binary_view.slt:55",
+    "binary_view.slt:67",
+    "binary_view.slt:72",
+    "binary_view.slt:79",
+    "binary_view.slt:92",
+    "binary_view.slt:111",
+    "binary_view.slt:126",
+    "binary_view.slt:141",
+    "binary_view.slt:156",
+    "binary_view.slt:171",
+    "binary_view.slt:187",
+    "binary_view.slt:211"
+  ],
+  "representative_files": [
+    {
+      "file": "binary_view.slt",
+      "query_basic_cases": 12,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
