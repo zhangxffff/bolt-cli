@@ -1,0 +1,54 @@
+statement error DataFusion error: SQL error: ParserError\("Expected: \(, found: EOF"\)
+VALUES
+
+statement error DataFusion error: SQL error: ParserError\("Expected: an expression, found: \) at Line: 1, Column: 9"\)
+VALUES ()
+
+statement error DataFusion error: SQL error: ParserError\("Expected: an expression, found: \) at Line: 1, Column: 13"\)
+VALUES (1),()
+
+statement error DataFusion error: Error during planning: Inconsistent data length across values list: got 2 values in row 1 but expected 1
+VALUES (1),(1,2)
+
+statement error DataFusion error: Error during planning: For SELECT DISTINCT, ORDER BY expressions foo\.column1 must appear in select list
+select distinct '1' from foo order by column1;
+
+statement error Error during planning: LIMIT must be >= 0, '-1' was provided
+select * from (select 1 a union all select 2) b order by a limit -1;
+
+statement error Error during planning: OFFSET must be >=0, '-1' was provided
+select * from (select 1 a union all select 2) b order by a offset -1;
+
+statement error Unsupported LIMIT expression
+select * from (values(1),(2)) limit (select 1);
+
+statement error Unsupported OFFSET expression
+select * from (values(1),(2)) offset (select 1);
+
+statement error Expected LIMIT to be an integer or null, but got Float64
+select * from (values(1),(2)) limit 0.5;
+
+statement error Expected OFFSET to be an integer or null, but got Utf8
+select * from (values(1),(2)) offset '1';
+
+statement error Schema error: No field named column1.
+select * from (values (1)) LIMIT cast(column1 as tinyint);
+
+statement error DataFusion error: Schema error: No field named int32\. Valid fields are case_sensitive_table\."INT32"\.
+select "int32" from case_sensitive_table
+
+statement error
+SELECT * EXCLUDE e
+FROM table1
+
+statement error
+SELECT * EXCEPT(e)
+FROM table1
+
+statement error
+SELECT * EXCLUDE(a, a)
+FROM table1
+
+statement error DataFusion error: Error during planning: EXCLUDE or EXCEPT contains duplicate column names
+SELECT * EXCLUDE(d, b, c, a, a, b, c, d)
+FROM table1

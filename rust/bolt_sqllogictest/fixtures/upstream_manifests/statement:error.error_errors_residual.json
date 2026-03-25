@@ -1,0 +1,73 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:errors_residual",
+  "total_cases": 21,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_262",
+    "eligible_cases": 21,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "errors.slt:41",
+    "errors.slt:45",
+    "errors.slt:53",
+    "errors.slt:56",
+    "errors.slt:59",
+    "errors.slt:63",
+    "errors.slt:67",
+    "errors.slt:70",
+    "errors.slt:73",
+    "errors.slt:78",
+    "errors.slt:88",
+    "errors.slt:92",
+    "errors.slt:96",
+    "errors.slt:100",
+    "errors.slt:104",
+    "errors.slt:116",
+    "errors.slt:120",
+    "errors.slt:128",
+    "errors.slt:137",
+    "errors.slt:145",
+    "errors.slt:164"
+  ],
+  "broad_cases": [
+    "errors.slt:41",
+    "errors.slt:45",
+    "errors.slt:53",
+    "errors.slt:56",
+    "errors.slt:59",
+    "errors.slt:63",
+    "errors.slt:67",
+    "errors.slt:70",
+    "errors.slt:73",
+    "errors.slt:78",
+    "errors.slt:88",
+    "errors.slt:92",
+    "errors.slt:96",
+    "errors.slt:100",
+    "errors.slt:104",
+    "errors.slt:116",
+    "errors.slt:120",
+    "errors.slt:128",
+    "errors.slt:137",
+    "errors.slt:145",
+    "errors.slt:164"
+  ],
+  "representative_files": [
+    {
+      "file": "errors.slt",
+      "statement_error_cases": 21,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

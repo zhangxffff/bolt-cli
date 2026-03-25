@@ -398,3 +398,16 @@ These unrelated pre-existing local changes are also still present and were not t
     - `frontend_gap`: `9793`
     - `compatibility_gap`: `483`
     - `runtime_error`: `5300`
+- Round `261` reopened labeled `query:rowsort` headers and fronted the remaining `group_by.slt` rowsort residual:
+  - `328` runnable
+  - `0` pass
+  - stable failure family: `result_mismatch`
+- Rounds `262-264` then switched to the `statement:error` residual queue and added `+49` pass / `+51` runnable:
+  - `262` `statement:error:errors_residual` -> `20/21`
+  - `263` `statement:error:select_residual` -> `17/17`
+  - `264` `statement:error:prepare_residual` -> `12/13`
+- Current loop implication:
+  - `statement:ok` bootstrap is not the next fast-growth line
+  - `query:rowsort:group_by_residual` is no longer a growth front
+  - `statement:error` residual still has positive yield
+  - `statement:count` remains attractive on paper, but representative `create/drop table` examples currently crash `bolt-cli` with `SIGSEGV`, so that line needs debugging before it becomes the next active campaign

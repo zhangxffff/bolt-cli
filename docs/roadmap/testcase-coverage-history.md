@@ -5339,6 +5339,86 @@ Use this template for every new round:
   - `.artifacts/coverage/257/summary.json`
   - `.artifacts/coverage/257/sample-report.json`
   - `.artifacts/coverage/257/broad-report.json`
+### Round `261`
+- Date: `2026-03-24`
+- Target patterns: `query:rowsort`, `query:rowsort:group_by_residual`
+- Corpus scope: upstream-derived rowsort slice from [query:rowsort.rowsort_group_by_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:rowsort.rowsort_group_by_residual.json)
+- Sample cases: `328`
+- Broad cases: `328`
+- Runnable cases: `328`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `328`
+- Classified failures: `328`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `query:rowsort:group_by_residual.result_mismatch_zero_gain`
+- Top failure reasons: `result_mismatch (328)`
+- Related commit: `feat: coverage rounds 261-264 extend sqllogictest loop (+49 pass, +51 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/261/summary.json`
+  - `.artifacts/coverage/261/sample-report.json`
+  - `.artifacts/coverage/261/broad-report.json`
+### Round `262`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:errors_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_errors_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_errors_residual.json)
+- Sample cases: `21`
+- Broad cases: `21`
+- Runnable cases: `21`
+- Passed cases: `20`
+- New passes this round: `20`
+- Failed cases: `1`
+- Classified failures: `1`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:errors_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `expectation_mismatch (1)`
+- Related commit: `feat: coverage rounds 261-264 extend sqllogictest loop (+49 pass, +51 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/262/summary.json`
+  - `.artifacts/coverage/262/sample-report.json`
+  - `.artifacts/coverage/262/broad-report.json`
+### Round `263`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:select_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_select_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_select_residual.json)
+- Sample cases: `17`
+- Broad cases: `17`
+- Runnable cases: `17`
+- Passed cases: `17`
+- New passes this round: `17`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:select_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 261-264 extend sqllogictest loop (+49 pass, +51 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/263/summary.json`
+  - `.artifacts/coverage/263/sample-report.json`
+  - `.artifacts/coverage/263/broad-report.json`
+### Round `264`
+- Date: `2026-03-25`
+- Target patterns: `statement:error`, `statement:error:prepare_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_prepare_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_prepare_residual.json)
+- Sample cases: `13`
+- Broad cases: `13`
+- Runnable cases: `13`
+- Passed cases: `12`
+- New passes this round: `12`
+- Failed cases: `1`
+- Classified failures: `1`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:prepare_residual within `statement:error``
+- New TODO patterns: `statement:error:prepare_residual.invalid_json_contract_residual`
+- Top failure reasons: `invalid_json_contract (1)`
+- Related commit: `feat: coverage rounds 261-264 extend sqllogictest loop (+49 pass, +51 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/264/summary.json`
+  - `.artifacts/coverage/264/sample-report.json`
+  - `.artifacts/coverage/264/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

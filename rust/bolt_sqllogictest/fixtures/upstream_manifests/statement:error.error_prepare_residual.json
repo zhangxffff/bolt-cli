@@ -1,0 +1,57 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:prepare_residual",
+  "total_cases": 13,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_264",
+    "eligible_cases": 13,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "prepare.slt:33",
+    "prepare.slt:37",
+    "prepare.slt:41",
+    "prepare.slt:45",
+    "prepare.slt:49",
+    "prepare.slt:53",
+    "prepare.slt:60",
+    "prepare.slt:64",
+    "prepare.slt:95",
+    "prepare.slt:111",
+    "prepare.slt:119",
+    "prepare.slt:136",
+    "prepare.slt:204"
+  ],
+  "broad_cases": [
+    "prepare.slt:33",
+    "prepare.slt:37",
+    "prepare.slt:41",
+    "prepare.slt:45",
+    "prepare.slt:49",
+    "prepare.slt:53",
+    "prepare.slt:60",
+    "prepare.slt:64",
+    "prepare.slt:95",
+    "prepare.slt:111",
+    "prepare.slt:119",
+    "prepare.slt:136",
+    "prepare.slt:204"
+  ],
+  "representative_files": [
+    {
+      "file": "prepare.slt",
+      "statement_error_cases": 13,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

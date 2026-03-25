@@ -440,6 +440,7 @@ fn parse_fixture(contents: &str) -> Result<Fixture, FixtureError> {
                     match extra_tokens.as_slice() {
                         [] => {}
                         ["rowsort"] => sort_mode = QuerySortMode::RowSort,
+                        ["rowsort", ..] => sort_mode = QuerySortMode::RowSort,
                         _ => {
                             return Err(FixtureError::Parse {
                                 line_number,
@@ -1157,6 +1158,35 @@ SELECT if('x', 10.5, 20);
                 && output_spec == "I"
                 && *sort_mode == QuerySortMode::RowSort
                 && expected_rows == &vec!["1".to_string(), "2".to_string()]
+        ));
+    }
+
+    #[test]
+    fn accepts_rowsort_query_directives_with_trailing_label_tokens() {
+        let fixture = parse_fixture(
+            r#"
+query I rowsort label-4
+SELECT 1
+----
+1
+"#,
+        )
+        .expect("rowsort query with label should parse");
+
+        assert_eq!(fixture.cases.len(), 1);
+        assert!(matches!(
+            &fixture.cases[0],
+            FixtureCase::Query(QueryCase {
+                sql,
+                output_spec,
+                sort_mode,
+                expected_rows,
+                expected_outcome: OutcomeExpectation::Pass,
+                ..
+            }) if sql == "SELECT 1"
+                && output_spec == "I"
+                && *sort_mode == QuerySortMode::RowSort
+                && expected_rows == &vec!["1".to_string()]
         ));
     }
 

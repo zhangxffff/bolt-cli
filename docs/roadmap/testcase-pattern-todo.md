@@ -23,6 +23,38 @@ Patterns should be recorded here quickly instead of blocking additional coverage
 - What would unblock it:
 
 ## Current Entries
+### Pattern: `query:rowsort:group_by_residual.result_mismatch_zero_gain`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `328` cases in Round `261`
+- Representative files:
+  - `group_by.slt`
+- Representative cases:
+  - remaining rowsort cases extracted from `group_by.slt`
+- Stable failure category: `classified_failure`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - The parser entrypoint is now open for labeled rowsort directives, so this family is fully runnable.
+  - Even after that unlock, the entire `group_by.slt` rowsort residual stays at `0` pass and collapses to one stable mismatch family, so it is no longer a growth front.
+- What would unblock it:
+  - Align rowsort output normalization for grouped rows with upstream sqllogictest expectations before retrying this residual file.
+
+### Pattern: `statement:error:prepare_residual.invalid_json_contract_residual`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `1` remaining case in Round `264`
+- Representative files:
+  - `prepare.slt`
+- Representative cases:
+  - remaining `statement error` case in `prepare.slt`
+- Stable failure category: `unknown_error`
+- Stable diagnostic or reason: `invalid_json_contract`
+- Why deferred:
+  - Round `264` already unlocked `12/13` cases in the residual `prepare` slice.
+  - The one leftover case collapses to the same stable contract-family failure and is too small to keep in the active growth loop.
+- What would unblock it:
+  - Normalize the helper/CLI error payload for this `prepare` residual so the leading JSON contract survives non-zero execution paths.
+
 ### Pattern: `statement:ok:bootstrap.expectation_mismatch_zero_gain`
 - Status: `todo_optional_gap`
 - First recorded: `2026-03-25`
