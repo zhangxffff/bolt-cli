@@ -1,0 +1,44 @@
+{
+  "pattern_id": "statement:ok",
+  "subpattern_id": "statement:ok:string:string",
+  "total_cases": 6,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_ok_round_260",
+    "eligible_cases": 6,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false,
+    "include_expansion": true
+  },
+  "sample_cases": [
+    "string/string.slt:24",
+    "string/string.slt:33",
+    "string/string.slt:37",
+    "string/string.slt:56",
+    "string/string.slt:59",
+    "string/string.slt:62"
+  ],
+  "broad_cases": [
+    "string/string.slt:24",
+    "string/string.slt:33",
+    "string/string.slt:37",
+    "string/string.slt:56",
+    "string/string.slt:59",
+    "string/string.slt:62"
+  ],
+  "representative_files": [
+    {
+      "file": "string/string.slt",
+      "statement_ok_cases": 6,
+      "setup_free": false
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Temporary statement:ok bootstrap with include expansion and target-only accounting."
+  }
+}

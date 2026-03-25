@@ -1,0 +1,166 @@
+statement ok
+create table min_max_base_int as values
+  (make_array(1, 2, 3, 4)),
+  (make_array(1, 2))
+;
+
+statement ok
+create table min_max_base_string as values
+  (make_array('a', 'b', 'c')),
+  (make_array('a', 'b'))
+;
+
+statement ok
+create table min_max_base_bool as values
+  (make_array(true, false, true)),
+  (make_array(true, false))
+;
+
+statement ok
+create table min_max_base_nullable_int as values
+  (make_array(NULL, 1, 2)),
+  (make_array(1, 2))
+;
+
+statement ok
+create table min_max_base_mixed_lengths_nulls as values
+  (make_array(1, 2, 3, 4)),
+  (make_array(1, 2)),
+  (make_array(1, NULL, 3))
+;
+
+statement ok
+create table min_max_base_all_nulls as values
+  (make_array(NULL, NULL)),
+  (make_array(NULL))
+;
+
+statement ok
+create table min_max_base_null_variants as values
+  (make_array(1, 2, 3)),
+  (make_array(NULL, 2, 3)),
+  (make_array(1, 2, NULL))
+;
+
+statement ok
+create table min_max_base_grouped_nulls as values
+  (0, make_array(1, NULL, 3)),
+  (0, make_array(1, 2, 3, 4)),
+  (1, make_array(1, 2)),
+  (1, make_array(NULL, 5)),
+  (1, make_array())
+;
+
+statement ok
+create table min_max_base_grouped_all_null as values
+  (0, make_array(NULL)),
+  (0, make_array(NULL, NULL)),
+  (1, make_array(NULL))
+;
+
+statement ok
+create table min_max_base_grouped_simple as values
+  (0, make_array()),
+  (0, make_array(1)),
+  (0, make_array()),
+  (1, make_array()),
+  (1, make_array(5, 6))
+;
+
+statement ok
+create table min_base_window_simple as values
+  (make_array(1, 2, 3)),
+  (make_array(1, 2, 3)),
+  (make_array(2, 3))
+;
+
+statement ok
+create table min_base_window_with_null as values
+  (make_array(NULL)),
+  (make_array(4, 5)),
+  (make_array(2, 3))
+;
+
+statement ok
+create table min_base_window_rows_between as values
+  (make_array(NULL)),
+  (make_array(4, 5)),
+  (make_array(2, 3))
+;
+
+statement ok
+create table max_base_window_different_column as values
+  (make_array(1, 2, 3), make_array(4, 5)),
+  (make_array(2, 3), make_array(2, 3)),
+  (make_array(2, 3), NULL)
+;
+
+statement ok
+create table min_max_int as (
+  select * from min_max_base_int )
+;
+
+statement ok
+create table min_max_string as (
+  select * from min_max_base_string )
+;
+
+statement ok
+create table min_max_bool as (
+  select * from min_max_base_bool )
+;
+
+statement ok
+create table min_max_nullable_int as (
+  select * from min_max_base_nullable_int )
+;
+
+statement ok
+create table min_max_mixed_lengths_nulls as (
+  select * from min_max_base_mixed_lengths_nulls )
+;
+
+statement ok
+create table min_max_all_nulls as (
+  select * from min_max_base_all_nulls )
+;
+
+statement ok
+create table min_max_null_variants as (
+  select * from min_max_base_null_variants )
+;
+
+statement ok
+create table min_max_grouped_nulls as (
+  select * from min_max_base_grouped_nulls )
+;
+
+statement ok
+create table min_max_grouped_all_null as (
+  select * from min_max_base_grouped_all_null )
+;
+
+statement ok
+create table min_max_grouped_simple as (
+  select * from min_max_base_grouped_simple )
+;
+
+statement ok
+create table min_window_simple as (
+  select * from min_base_window_simple )
+;
+
+statement ok
+create table min_window_with_null as (
+  select * from min_base_window_with_null )
+;
+
+statement ok
+create table min_window_rows_between as (
+  select * from min_base_window_rows_between )
+;
+
+statement ok
+create table max_window_different_column as (
+  select * from max_base_window_different_column )
+;

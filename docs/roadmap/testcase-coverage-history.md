@@ -5343,3 +5343,55 @@ Use this template for every new round:
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.
 - The `Related commit` field in the round entry should point to that exact commit.
+
+### Round `258`
+- Date: `2026-03-25`
+- Target patterns: `statement:ok`, `statement:ok:min_max:list`
+- Corpus scope: upstream-derived statement:ok slice from [statement:ok.ok_min_max_list.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:ok.ok_min_max_list.json)
+- Sample cases: `14`
+- Broad cases: `14`
+- Runnable cases: `14`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `14`
+- Classified failures: `14`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `none`
+- Top failure reasons: `expectation_mismatch (14)`
+- Related commit: `test: record coverage rounds 258-260 statement:ok zero-gain stop`
+
+### Round `259`
+- Date: `2026-03-25`
+- Target patterns: `statement:ok`, `statement:ok:min_max:large_list`
+- Corpus scope: upstream-derived statement:ok slice from [statement:ok.ok_min_max_large_list.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:ok.ok_min_max_large_list.json)
+- Sample cases: `14`
+- Broad cases: `14`
+- Runnable cases: `14`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `14`
+- Classified failures: `14`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `none`
+- Top failure reasons: `expectation_mismatch (14)`
+- Related commit: `test: record coverage rounds 258-260 statement:ok zero-gain stop`
+
+### Round `260`
+- Date: `2026-03-25`
+- Target patterns: `statement:ok`, `statement:ok:string:string`
+- Corpus scope: upstream-derived statement:ok slice from [statement:ok.ok_string_string.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:ok.ok_string_string.json)
+- Sample cases: `6`
+- Broad cases: `6`
+- Runnable cases: `6`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `6`
+- Classified failures: `6`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `statement:ok:bootstrap.expectation_mismatch_zero_gain`
+- Top failure reasons: `expectation_mismatch (6)`
+- Related commit: `test: record coverage rounds 258-260 statement:ok zero-gain stop`
+- Snapshot: `.artifacts/coverage/snapshots/260/global-summary.json`

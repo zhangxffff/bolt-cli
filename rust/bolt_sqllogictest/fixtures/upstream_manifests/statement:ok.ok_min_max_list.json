@@ -1,0 +1,60 @@
+{
+  "pattern_id": "statement:ok",
+  "subpattern_id": "statement:ok:min_max:list",
+  "total_cases": 14,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_ok_round_258",
+    "eligible_cases": 14,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false,
+    "include_expansion": true
+  },
+  "sample_cases": [
+    "min_max/list.slt:23",
+    "min_max/list.slt:31",
+    "min_max/list.slt:39",
+    "min_max/list.slt:47",
+    "min_max/list.slt:55",
+    "min_max/list.slt:63",
+    "min_max/list.slt:71",
+    "min_max/list.slt:79",
+    "min_max/list.slt:87",
+    "min_max/list.slt:95",
+    "min_max/list.slt:103",
+    "min_max/list.slt:111",
+    "min_max/list.slt:119",
+    "min_max/list.slt:127"
+  ],
+  "broad_cases": [
+    "min_max/list.slt:23",
+    "min_max/list.slt:31",
+    "min_max/list.slt:39",
+    "min_max/list.slt:47",
+    "min_max/list.slt:55",
+    "min_max/list.slt:63",
+    "min_max/list.slt:71",
+    "min_max/list.slt:79",
+    "min_max/list.slt:87",
+    "min_max/list.slt:95",
+    "min_max/list.slt:103",
+    "min_max/list.slt:111",
+    "min_max/list.slt:119",
+    "min_max/list.slt:127"
+  ],
+  "representative_files": [
+    {
+      "file": "min_max/list.slt",
+      "statement_ok_cases": 14,
+      "setup_free": false
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Temporary statement:ok bootstrap with include expansion and target-only accounting."
+  }
+}

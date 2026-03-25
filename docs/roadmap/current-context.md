@@ -376,3 +376,25 @@ These unrelated pre-existing local changes are also still present and were not t
   - `query:basic:aggregate.zero_gain`
 3. Keep aggregate rewrite/lowering separate from the active fast-growth loop; it is still a planned follow-up, not the next low-cost coverage front.
 4. Decide whether to solve the `bolt_engine` baseline build failure first, or park `INV-B` until the engine build is healthy again.
+
+## Latest Loop Status
+- The `query:error` campaign now has no remaining unfronted upstream cases.
+- Rounds `245-257` exhausted the remaining singleton `query:error` files and added `+13` pass / `+13` runnable.
+- The first `statement:ok` bootstrap wave then covered:
+  - `min_max/list.slt`
+  - `min_max/large_list.slt`
+  - `string/string.slt`
+- Rounds `258-260` were a zero-gain stop:
+  - `34` runnable
+  - `0` pass
+  - stable failure family: `expectation_mismatch`
+- The latest global snapshot is:
+  - artifact: `.artifacts/coverage/snapshots/260/global-summary.json`
+  - `28690` total cases
+  - `12092` passing cases
+  - `16598` failing cases
+  - summary category counts:
+    - `pass`: `12517`
+    - `frontend_gap`: `9793`
+    - `compatibility_gap`: `483`
+    - `runtime_error`: `5300`

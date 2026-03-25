@@ -23,6 +23,26 @@ Patterns should be recorded here quickly instead of blocking additional coverage
 - What would unblock it:
 
 ## Current Entries
+### Pattern: `statement:ok:bootstrap.expectation_mismatch_zero_gain`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `34` cases in Rounds `258-260`
+- Representative files:
+  - `min_max/list.slt`
+  - `min_max/large_list.slt`
+  - `string/string.slt`
+- Representative cases:
+  - statement-only min/max bootstrap cases from `min_max/list.slt`
+  - statement-only min/max bootstrap cases from `min_max/large_list.slt`
+  - string bootstrap cases from `string/string.slt`
+- Stable failure category: `classified_failure`
+- Stable diagnostic or reason: `expectation_mismatch`
+- Why deferred:
+  - The first `statement:ok` bootstrap wave is fully runnable, but every case lands in the same stable expectation-mismatch family.
+  - Keeping these three files in the active growth loop would not add any new PASS quickly.
+- What would unblock it:
+  - Align statement-success rendering and/or fixture normalization with upstream sqllogictest expectations before retrying a larger `statement:ok` campaign.
+
 ### Pattern: `query:error:options.result_mismatch`
 - Status: `todo_optional_gap`
 - First recorded: `2026-03-25`
