@@ -1,0 +1,50 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/268/sample-report.json",
+    ".artifacts/coverage/268/broad-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/268/broad-report.json"
+    ],
+    "cases": 8,
+    "classified_failures": [],
+    "failed_cases": 0,
+    "passed_cases": 8,
+    "runnable_cases": 8,
+    "scope": "broad",
+    "skipped_cases": 0,
+    "top_failure_reasons": []
+  },
+  "broad_cases": 8,
+  "classified_failures": [],
+  "failed_cases": 0,
+  "new_supported_patterns": [
+    "statement:error:insert_to_external_residual"
+  ],
+  "new_todo_patterns": [],
+  "passed_cases": 8,
+  "round_id": "268",
+  "runnable_cases": 8,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/268/sample-report.json"
+    ],
+    "cases": 8,
+    "classified_failures": [],
+    "failed_cases": 0,
+    "passed_cases": 8,
+    "runnable_cases": 8,
+    "scope": "sample",
+    "skipped_cases": 0,
+    "top_failure_reasons": []
+  },
+  "sample_cases": 8,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "statement:error",
+    "statement:error:insert_to_external_residual"
+  ],
+  "top_failure_reasons": []
+}

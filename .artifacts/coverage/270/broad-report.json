@@ -1,0 +1,199 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+  "summary": {
+    "total_cases": 6,
+    "passed_cases": 6,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 6,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "statement:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+      "line_number": 1,
+      "sql": "SELECT abs();",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT abs();': Error during planning: 'abs' does not support zero arguments No function matches the given name and argument types 'abs()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tabs(Numeric(1))",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+      "line_number": 4,
+      "sql": "SELECT abs(1, 2);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT abs(1, 2);': Error during planning: Function 'abs' expects 1 arguments but received 2 No function matches the given name and argument types 'abs(Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tabs(Numeric(1))",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+      "line_number": 7,
+      "sql": "select abs(c1) from test_nullable_integer where dataset = 'mins'",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select abs(c1) from test_nullable_integer where dataset = 'mins'': Error during planning: table 'datafusion.public.test_nullable_integer' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+      "line_number": 10,
+      "sql": "select abs(c2) from test_nullable_integer where dataset = 'mins'",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select abs(c2) from test_nullable_integer where dataset = 'mins'': Error during planning: table 'datafusion.public.test_nullable_integer' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+      "line_number": 13,
+      "sql": "select abs(c3) from test_nullable_integer where dataset = 'mins'",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select abs(c3) from test_nullable_integer where dataset = 'mins'': Error during planning: table 'datafusion.public.test_nullable_integer' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:16",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+      "line_number": 16,
+      "sql": "select abs(c4) from test_nullable_integer where dataset = 'mins'",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select abs(c4) from test_nullable_integer where dataset = 'mins'': Error during planning: table 'datafusion.public.test_nullable_integer' not found",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+      "summary": {
+        "total_cases": 6,
+        "passed_cases": 6,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 6,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "statement:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+          "line_number": 1,
+          "sql": "SELECT abs();",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT abs();': Error during planning: 'abs' does not support zero arguments No function matches the given name and argument types 'abs()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tabs(Numeric(1))",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+          "line_number": 4,
+          "sql": "SELECT abs(1, 2);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT abs(1, 2);': Error during planning: Function 'abs' expects 1 arguments but received 2 No function matches the given name and argument types 'abs(Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tabs(Numeric(1))",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+          "line_number": 7,
+          "sql": "select abs(c1) from test_nullable_integer where dataset = 'mins'",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select abs(c1) from test_nullable_integer where dataset = 'mins'': Error during planning: table 'datafusion.public.test_nullable_integer' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+          "line_number": 10,
+          "sql": "select abs(c2) from test_nullable_integer where dataset = 'mins'",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select abs(c2) from test_nullable_integer where dataset = 'mins'': Error during planning: table 'datafusion.public.test_nullable_integer' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+          "line_number": 13,
+          "sql": "select abs(c3) from test_nullable_integer where dataset = 'mins'",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select abs(c3) from test_nullable_integer where dataset = 'mins'': Error during planning: table 'datafusion.public.test_nullable_integer' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:16",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_270/statement_error_error_math_residual_full.slt",
+          "line_number": 16,
+          "sql": "select abs(c4) from test_nullable_integer where dataset = 'mins'",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select abs(c4) from test_nullable_integer where dataset = 'mins'': Error during planning: table 'datafusion.public.test_nullable_integer' not found",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

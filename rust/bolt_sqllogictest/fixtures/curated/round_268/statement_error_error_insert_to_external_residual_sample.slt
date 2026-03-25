@@ -1,0 +1,31 @@
+statement error Schema error: Schema contains duplicate unqualified field name id
+insert into table_without_values(id, id) values(3, 3);
+
+statement error Arrow error: Cast error: Cannot cast string 'zoo' to value of Int64 type
+insert into table_without_values(name, id) values(4, 'zoo');
+
+statement error Error during planning: Inconsistent data length across values list: got 2 values in row 0 but expected 1
+insert into table_without_values(id) values(4, 'zoo');
+
+statement error
+insert into table_without_values(field2) values(300);
+----
+DataFusion error: Execution error: Invalid batch column at '0' has null but schema specifies non-nullable
+
+statement error Invalid argument error: Column 'column1' is declared as non-nullable but contains null values
+insert into table_without_values values(NULL, 300);
+
+statement error Invalid argument error: Column 'column1' is declared as non-nullable but contains null values
+insert into table_without_values values(3, 300), (NULL, 400);
+
+statement error
+insert into test_column_defaults(a) values(2)
+----
+DataFusion error: Execution error: Invalid batch column at '1' has null but schema specifies non-nullable
+
+statement error DataFusion error: Schema error: No field named a\.
+CREATE EXTERNAL TABLE test_column_defaults(
+  a int,
+  b int default a+1
+) STORED AS parquet
+LOCATION 'test_files/scratch/insert_to_external/external_parquet_table_q7/';

@@ -1,0 +1,23 @@
+statement error
+SELECT concat();
+
+statement error
+SELECT nullif(1);
+
+statement error
+SELECT pi(3.14);
+
+statement error
+SELECT arrow_typeof(1, 1);
+
+statement error
+SELECT power(1, 2, 3);
+
+statement error
+SELECT abs();
+
+statement error
+SELECT acos();
+
+statement error
+SELECT isnan();

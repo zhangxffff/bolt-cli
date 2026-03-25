@@ -1,0 +1,253 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+  "summary": {
+    "total_cases": 8,
+    "passed_cases": 7,
+    "failed_cases": 1,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 1,
+    "category_counts": {
+      "pass": 1,
+      "frontend_gap": 7,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "statement:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+      "line_number": 1,
+      "sql": "SELECT concat();",
+      "expected_category": "error",
+      "actual_category": "pass",
+      "matched": false,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0,
+      "failure_reason": "expectation_mismatch"
+    },
+    {
+      "case_id": "statement:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+      "line_number": 4,
+      "sql": "SELECT nullif(1);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT nullif(1);': Error during planning: Function 'nullif' expects 2 arguments but received 1 No function matches the given name and argument types 'nullif(Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnullif(Comparable(2))",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+      "line_number": 7,
+      "sql": "SELECT pi(3.14);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT pi(3.14);': Error during planning: The function 'pi' expected zero argument but received 1 No function matches the given name and argument types 'pi(Float64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tpi(NullAry())",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+      "line_number": 10,
+      "sql": "SELECT arrow_typeof(1, 1);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT arrow_typeof(1, 1);': Error during planning: The function 'arrow_typeof' expected 1 arguments but received 2 No function matches the given name and argument types 'arrow_typeof(Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tarrow_typeof(Any)",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+      "line_number": 13,
+      "sql": "SELECT power(1, 2, 3);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT power(1, 2, 3);': Error during planning: Internal error: Function 'power' failed to match any signature, errors: Error during planning: Function 'power' expects 2 arguments but received 3,Error during planning: Function 'power' expects 2 arguments but received 3,Error during planning: Function 'power' expects 2 arguments but received 3.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues No function matches the given name and argument types 'power(Int64, Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tpower(Coercion(TypeSignatureClass::Decimal), Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Integer], default_type=Int64))\n\tpower(Coercion(TypeSignatureClass::Decimal), Coercion(TypeSignatureClass::Native(LogicalType(Native(Float64), Float64)), implicit_coercion=ImplicitCoercion([Numeric], default_type=Float64))\n\tpower(Coercion(TypeSignatureClass::Native(LogicalType(Native(Float64), Float64)), implicit_coercion=ImplicitCoercion([Numeric], default_type=Float64), Coercion(TypeSignatureClass::Native(LogicalType(Native(Float64), Float64)), implicit_coercion=ImplicitCoercion([Numeric], default_type=Float64))",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:16",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+      "line_number": 16,
+      "sql": "SELECT abs();",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT abs();': Error during planning: 'abs' does not support zero arguments No function matches the given name and argument types 'abs()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tabs(Numeric(1))",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:19",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+      "line_number": 19,
+      "sql": "SELECT acos();",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT acos();': Error during planning: 'acos' does not support zero arguments No function matches the given name and argument types 'acos()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tacos(Float64/Float32)",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:22",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+      "line_number": 22,
+      "sql": "SELECT isnan();",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT isnan();': Error during planning: 'isnan' does not support zero arguments No function matches the given name and argument types 'isnan()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tisnan(Float32)\n\tisnan(Float64)",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+      "summary": {
+        "total_cases": 8,
+        "passed_cases": 7,
+        "failed_cases": 1,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 1,
+        "category_counts": {
+          "pass": 1,
+          "frontend_gap": 7,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "statement:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+          "line_number": 1,
+          "sql": "SELECT concat();",
+          "expected_category": "error",
+          "actual_category": "pass",
+          "matched": false,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0,
+          "failure_reason": "expectation_mismatch"
+        },
+        {
+          "case_id": "statement:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+          "line_number": 4,
+          "sql": "SELECT nullif(1);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT nullif(1);': Error during planning: Function 'nullif' expects 2 arguments but received 1 No function matches the given name and argument types 'nullif(Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnullif(Comparable(2))",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+          "line_number": 7,
+          "sql": "SELECT pi(3.14);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT pi(3.14);': Error during planning: The function 'pi' expected zero argument but received 1 No function matches the given name and argument types 'pi(Float64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tpi(NullAry())",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+          "line_number": 10,
+          "sql": "SELECT arrow_typeof(1, 1);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT arrow_typeof(1, 1);': Error during planning: The function 'arrow_typeof' expected 1 arguments but received 2 No function matches the given name and argument types 'arrow_typeof(Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tarrow_typeof(Any)",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+          "line_number": 13,
+          "sql": "SELECT power(1, 2, 3);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT power(1, 2, 3);': Error during planning: Internal error: Function 'power' failed to match any signature, errors: Error during planning: Function 'power' expects 2 arguments but received 3,Error during planning: Function 'power' expects 2 arguments but received 3,Error during planning: Function 'power' expects 2 arguments but received 3.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues No function matches the given name and argument types 'power(Int64, Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tpower(Coercion(TypeSignatureClass::Decimal), Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Integer], default_type=Int64))\n\tpower(Coercion(TypeSignatureClass::Decimal), Coercion(TypeSignatureClass::Native(LogicalType(Native(Float64), Float64)), implicit_coercion=ImplicitCoercion([Numeric], default_type=Float64))\n\tpower(Coercion(TypeSignatureClass::Native(LogicalType(Native(Float64), Float64)), implicit_coercion=ImplicitCoercion([Numeric], default_type=Float64), Coercion(TypeSignatureClass::Native(LogicalType(Native(Float64), Float64)), implicit_coercion=ImplicitCoercion([Numeric], default_type=Float64))",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:16",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+          "line_number": 16,
+          "sql": "SELECT abs();",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT abs();': Error during planning: 'abs' does not support zero arguments No function matches the given name and argument types 'abs()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tabs(Numeric(1))",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:19",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+          "line_number": 19,
+          "sql": "SELECT acos();",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT acos();': Error during planning: 'acos' does not support zero arguments No function matches the given name and argument types 'acos()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tacos(Float64/Float32)",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:22",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_269/statement_error_error_scalar_residual_full.slt",
+          "line_number": 22,
+          "sql": "SELECT isnan();",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT isnan();': Error during planning: 'isnan' does not support zero arguments No function matches the given name and argument types 'isnan()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tisnan(Float32)\n\tisnan(Float64)",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

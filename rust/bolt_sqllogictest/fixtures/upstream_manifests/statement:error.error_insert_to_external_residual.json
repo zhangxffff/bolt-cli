@@ -1,0 +1,47 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:insert_to_external_residual",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_268",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "insert_to_external.slt:558",
+    "insert_to_external.slt:561",
+    "insert_to_external.slt:564",
+    "insert_to_external.slt:607",
+    "insert_to_external.slt:613",
+    "insert_to_external.slt:616",
+    "insert_to_external.slt:648",
+    "insert_to_external.slt:690"
+  ],
+  "broad_cases": [
+    "insert_to_external.slt:558",
+    "insert_to_external.slt:561",
+    "insert_to_external.slt:564",
+    "insert_to_external.slt:607",
+    "insert_to_external.slt:613",
+    "insert_to_external.slt:616",
+    "insert_to_external.slt:648",
+    "insert_to_external.slt:690"
+  ],
+  "representative_files": [
+    {
+      "file": "insert_to_external.slt",
+      "statement_error_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

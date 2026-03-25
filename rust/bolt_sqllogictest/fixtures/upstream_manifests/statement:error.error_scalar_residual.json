@@ -1,0 +1,47 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:scalar_residual",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_269",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "scalar.slt:1991",
+    "scalar.slt:1995",
+    "scalar.slt:1999",
+    "scalar.slt:2003",
+    "scalar.slt:2007",
+    "scalar.slt:2011",
+    "scalar.slt:2014",
+    "scalar.slt:2017"
+  ],
+  "broad_cases": [
+    "scalar.slt:1991",
+    "scalar.slt:1995",
+    "scalar.slt:1999",
+    "scalar.slt:2003",
+    "scalar.slt:2007",
+    "scalar.slt:2011",
+    "scalar.slt:2014",
+    "scalar.slt:2017"
+  ],
+  "representative_files": [
+    {
+      "file": "scalar.slt",
+      "statement_error_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}
