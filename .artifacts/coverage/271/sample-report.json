@@ -1,0 +1,199 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+  "summary": {
+    "total_cases": 6,
+    "passed_cases": 6,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 6,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "statement:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+      "line_number": 1,
+      "sql": "SELECT t1_id, t1_name, t1_int, (select t2_id, t2_name FROM t2 WHERE t2.t2_id = t1.t1_int) FROM t1",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT t1_id, t1_name, t1_int, (select t2_id, t2_name FROM t2 WHERE t2.t2_id = t1.t1_int) FROM t1': Error during planning: table 'datafusion.public.t1' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+      "line_number": 4,
+      "sql": "SELECT t1_id, t1_name, t1_int FROM t1 order by t1_int in (SELECT t2_int FROM t2 WHERE t1.t1_id > t1.t1_int)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT t1_id, t1_name, t1_int FROM t1 order by t1_int in (SELECT t2_int FROM t2 WHERE t1.t1_id > t1.t1_int)': Error during planning: table 'datafusion.public.t1' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+      "line_number": 7,
+      "sql": "SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1.t1_int) as t2_int from t1",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1.t1_int) as t2_int from t1': Error during planning: table 'datafusion.public.t1' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+      "line_number": 10,
+      "sql": "SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1_int group by t2_int) as t2_int from t1",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1_int group by t2_int) as t2_int from t1': Error during planning: table 'datafusion.public.t1' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+      "line_number": 13,
+      "sql": "SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1.t1_int limit 2) as t2_int from t1",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1.t1_int limit 2) as t2_int from t1': Error during planning: table 'datafusion.public.t1' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:16",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+      "line_number": 16,
+      "sql": "SELECT t1_id, (SELECT sum(t2_int) FROM t2 WHERE t2.t2_id = t1.t1_id group by t2_name) as t2_sum from t1",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT t1_id, (SELECT sum(t2_int) FROM t2 WHERE t2.t2_id = t1.t1_id group by t2_name) as t2_sum from t1': Error during planning: table 'datafusion.public.t1' not found",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+      "summary": {
+        "total_cases": 6,
+        "passed_cases": 6,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 6,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "statement:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+          "line_number": 1,
+          "sql": "SELECT t1_id, t1_name, t1_int, (select t2_id, t2_name FROM t2 WHERE t2.t2_id = t1.t1_int) FROM t1",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT t1_id, t1_name, t1_int, (select t2_id, t2_name FROM t2 WHERE t2.t2_id = t1.t1_int) FROM t1': Error during planning: table 'datafusion.public.t1' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+          "line_number": 4,
+          "sql": "SELECT t1_id, t1_name, t1_int FROM t1 order by t1_int in (SELECT t2_int FROM t2 WHERE t1.t1_id > t1.t1_int)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT t1_id, t1_name, t1_int FROM t1 order by t1_int in (SELECT t2_int FROM t2 WHERE t1.t1_id > t1.t1_int)': Error during planning: table 'datafusion.public.t1' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+          "line_number": 7,
+          "sql": "SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1.t1_int) as t2_int from t1",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1.t1_int) as t2_int from t1': Error during planning: table 'datafusion.public.t1' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+          "line_number": 10,
+          "sql": "SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1_int group by t2_int) as t2_int from t1",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1_int group by t2_int) as t2_int from t1': Error during planning: table 'datafusion.public.t1' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+          "line_number": 13,
+          "sql": "SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1.t1_int limit 2) as t2_int from t1",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT t1_id, (SELECT t2_int FROM t2 WHERE t2.t2_int = t1.t1_int limit 2) as t2_int from t1': Error during planning: table 'datafusion.public.t1' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:16",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_271/statement_error_error_subquery_residual_full.slt",
+          "line_number": 16,
+          "sql": "SELECT t1_id, (SELECT sum(t2_int) FROM t2 WHERE t2.t2_id = t1.t1_id group by t2_name) as t2_sum from t1",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT t1_id, (SELECT sum(t2_int) FROM t2 WHERE t2.t2_id = t1.t1_id group by t2_name) as t2_sum from t1': Error during planning: table 'datafusion.public.t1' not found",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

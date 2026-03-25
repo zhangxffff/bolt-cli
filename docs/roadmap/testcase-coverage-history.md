@@ -5539,6 +5539,67 @@ Use this template for every new round:
   - `.artifacts/coverage/270/summary.json`
   - `.artifacts/coverage/270/sample-report.json`
   - `.artifacts/coverage/270/broad-report.json`
+### Round `271`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:subquery_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_subquery_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_subquery_residual.json)
+- Sample cases: `6`
+- Broad cases: `6`
+- Runnable cases: `6`
+- Passed cases: `6`
+- New passes this round: `6`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:subquery_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 271-273 support statement:error residual (+TBD pass, +TBD runnable)`
+- Artifacts:
+  - `.artifacts/coverage/271/summary.json`
+  - `.artifacts/coverage/271/sample-report.json`
+  - `.artifacts/coverage/271/broad-report.json`
+### Round `272`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:spark_datetime_last_day_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_spark_datetime_last_day_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_spark_datetime_last_day_residual.json)
+- Sample cases: `5`
+- Broad cases: `5`
+- Runnable cases: `5`
+- Passed cases: `5`
+- New passes this round: `5`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:spark_datetime_last_day_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 271-273 support statement:error residual (+TBD pass, +TBD runnable)`
+- Artifacts:
+  - `.artifacts/coverage/272/summary.json`
+  - `.artifacts/coverage/272/sample-report.json`
+  - `.artifacts/coverage/272/broad-report.json`
+### Round `273`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:table_functions_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_table_functions_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_table_functions_residual.json)
+- Sample cases: `5`
+- Broad cases: `5`
+- Runnable cases: `5`
+- Passed cases: `5`
+- New passes this round: `5`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:table_functions_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 271-273 support statement:error residual (+TBD pass, +TBD runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/273/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/273/summary.json`
+  - `.artifacts/coverage/273/sample-report.json`
+  - `.artifacts/coverage/273/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.
