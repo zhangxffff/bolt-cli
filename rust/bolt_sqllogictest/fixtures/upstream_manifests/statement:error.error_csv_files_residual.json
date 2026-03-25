@@ -1,0 +1,35 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:csv_files_residual",
+  "total_cases": 2,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_288",
+    "eligible_cases": 2,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "csv_files.slt:55",
+    "csv_files.slt:315"
+  ],
+  "broad_cases": [
+    "csv_files.slt:55",
+    "csv_files.slt:315"
+  ],
+  "representative_files": [
+    {
+      "file": "csv_files.slt",
+      "statement_error_cases": 2,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

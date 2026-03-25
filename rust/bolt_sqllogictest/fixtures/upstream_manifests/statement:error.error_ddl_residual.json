@@ -1,0 +1,87 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:ddl_residual",
+  "total_cases": 28,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_286",
+    "eligible_cases": 28,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "ddl.slt:44",
+    "ddl.slt:74",
+    "ddl.slt:78",
+    "ddl.slt:82",
+    "ddl.slt:102",
+    "ddl.slt:106",
+    "ddl.slt:144",
+    "ddl.slt:148",
+    "ddl.slt:231",
+    "ddl.slt:243",
+    "ddl.slt:251",
+    "ddl.slt:286",
+    "ddl.slt:294",
+    "ddl.slt:326",
+    "ddl.slt:412",
+    "ddl.slt:423",
+    "ddl.slt:433",
+    "ddl.slt:519",
+    "ddl.slt:530",
+    "ddl.slt:590",
+    "ddl.slt:597",
+    "ddl.slt:602",
+    "ddl.slt:607",
+    "ddl.slt:731",
+    "ddl.slt:737",
+    "ddl.slt:806",
+    "ddl.slt:809",
+    "ddl.slt:815"
+  ],
+  "broad_cases": [
+    "ddl.slt:44",
+    "ddl.slt:74",
+    "ddl.slt:78",
+    "ddl.slt:82",
+    "ddl.slt:102",
+    "ddl.slt:106",
+    "ddl.slt:144",
+    "ddl.slt:148",
+    "ddl.slt:231",
+    "ddl.slt:243",
+    "ddl.slt:251",
+    "ddl.slt:286",
+    "ddl.slt:294",
+    "ddl.slt:326",
+    "ddl.slt:412",
+    "ddl.slt:423",
+    "ddl.slt:433",
+    "ddl.slt:519",
+    "ddl.slt:530",
+    "ddl.slt:590",
+    "ddl.slt:597",
+    "ddl.slt:602",
+    "ddl.slt:607",
+    "ddl.slt:731",
+    "ddl.slt:737",
+    "ddl.slt:806",
+    "ddl.slt:809",
+    "ddl.slt:815"
+  ],
+  "representative_files": [
+    {
+      "file": "ddl.slt",
+      "statement_error_cases": 28,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

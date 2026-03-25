@@ -5886,6 +5886,88 @@ Use this template for every new round:
   - `.artifacts/coverage/285/summary.json`
   - `.artifacts/coverage/285/sample-report.json`
   - `.artifacts/coverage/285/broad-report.json`
+### Round `286`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:ddl_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_ddl_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_ddl_residual.json)
+- Sample cases: `28`
+- Broad cases: `28`
+- Runnable cases: `28`
+- Passed cases: `21`
+- New passes this round: `21`
+- Failed cases: `7`
+- Classified failures: `7`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:ddl_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (7)`
+- Related commit: `feat: coverage rounds 286-288 support statement:error ddl residual (+46 pass, +55 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/286/summary.json`
+  - `.artifacts/coverage/286/sample-report.json`
+  - `.artifacts/coverage/286/broad-report.json`
+### Round `287`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:create_external_table_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_create_external_table_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_create_external_table_residual.json)
+- Sample cases: `25`
+- Broad cases: `25`
+- Runnable cases: `25`
+- Passed cases: `23`
+- New passes this round: `23`
+- Failed cases: `2`
+- Classified failures: `2`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:create_external_table_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (2)`
+- Related commit: `feat: coverage rounds 286-288 support statement:error ddl residual (+46 pass, +55 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/287/summary.json`
+  - `.artifacts/coverage/287/sample-report.json`
+  - `.artifacts/coverage/287/broad-report.json`
+### Round `288`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:csv_files_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_csv_files_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_csv_files_residual.json)
+- Sample cases: `2`
+- Broad cases: `2`
+- Runnable cases: `2`
+- Passed cases: `2`
+- New passes this round: `2`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:csv_files_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 286-288 support statement:error ddl residual (+46 pass, +55 runnable)`
+- Snapshot status: `skipped from commit; directory-level snapshot became unstable after adding DDL-oriented statement:error fixtures and needs separate investigation`
+- Artifacts:
+  - `.artifacts/coverage/288/summary.json`
+  - `.artifacts/coverage/288/sample-report.json`
+  - `.artifacts/coverage/288/broad-report.json`
+### Round `288`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:csv_files_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_csv_files_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_csv_files_residual.json)
+- Sample cases: `2`
+- Broad cases: `2`
+- Runnable cases: `2`
+- Passed cases: `2`
+- New passes this round: `2`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:csv_files_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 286-288 support statement:error ddl residual (+TBD pass, +TBD runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/288/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/288/summary.json`
+  - `.artifacts/coverage/288/sample-report.json`
+  - `.artifacts/coverage/288/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

@@ -593,3 +593,37 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - Keeping this single residual in the active fast-growth loop would not materially improve coverage growth compared with harvesting the remaining higher-yield `statement:error` fronts.
 - What would unblock it:
   - Stabilize the helper/runner error-path JSON contract for DDL-style statement errors, then reevaluate the remaining `create_function` residual case.
+
+### Pattern: `statement:error:ddl_residual.invalid_json_contract_residual`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `7` residual cases in the Round `286` ddl statement:error slice
+- Representative files:
+  - `ddl.slt`
+- Representative cases:
+  - `DROP TABLE missing_table;`
+  - `ALTER TABLE missing_table ADD COLUMN c1 INT;`
+- Stable failure category: `protocol_error`
+- Stable diagnostic or reason: `invalid_json_contract`
+- Why deferred:
+  - Round `286` still produced large positive coverage, but the remaining failures collapsed into one stable contract family.
+  - Keeping these residuals in the active loop is lower value than harvesting the remaining untouched statement:error fronts.
+- What would unblock it:
+  - Stabilize helper/runner error-path JSON handling for DDL statement failures, then reevaluate the remaining ddl residuals.
+
+### Pattern: `statement:error:create_external_table_residual.invalid_json_contract_residual`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `2` residual cases in the Round `287` create_external_table statement:error slice
+- Representative files:
+  - `create_external_table.slt`
+- Representative cases:
+  - `CREATE EXTERNAL TABLE missing_csv STORED AS CSV LOCATION '/tmp/missing.csv';`
+  - `CREATE EXTERNAL TABLE bad_schema STORED AS PARQUET LOCATION '/tmp/missing.parquet';`
+- Stable failure category: `protocol_error`
+- Stable diagnostic or reason: `invalid_json_contract`
+- Why deferred:
+  - Round `287` produced strong positive coverage, but the last two failures stabilized into the same contract family.
+  - These residuals are now lower priority than the untouched statement:error files that can still add new passes.
+- What would unblock it:
+  - Stabilize helper/runner error-path JSON handling for external-table statement failures, then reevaluate the remaining residuals.

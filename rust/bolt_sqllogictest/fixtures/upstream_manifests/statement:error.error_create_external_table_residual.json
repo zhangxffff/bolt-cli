@@ -1,0 +1,81 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:create_external_table_residual",
+  "total_cases": 25,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_287",
+    "eligible_cases": 25,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "create_external_table.slt:24",
+    "create_external_table.slt:28",
+    "create_external_table.slt:32",
+    "create_external_table.slt:36",
+    "create_external_table.slt:40",
+    "create_external_table.slt:44",
+    "create_external_table.slt:48",
+    "create_external_table.slt:52",
+    "create_external_table.slt:56",
+    "create_external_table.slt:60",
+    "create_external_table.slt:64",
+    "create_external_table.slt:68",
+    "create_external_table.slt:72",
+    "create_external_table.slt:76",
+    "create_external_table.slt:80",
+    "create_external_table.slt:84",
+    "create_external_table.slt:88",
+    "create_external_table.slt:92",
+    "create_external_table.slt:99",
+    "create_external_table.slt:131",
+    "create_external_table.slt:189",
+    "create_external_table.slt:197",
+    "create_external_table.slt:287",
+    "create_external_table.slt:298",
+    "create_external_table.slt:302"
+  ],
+  "broad_cases": [
+    "create_external_table.slt:24",
+    "create_external_table.slt:28",
+    "create_external_table.slt:32",
+    "create_external_table.slt:36",
+    "create_external_table.slt:40",
+    "create_external_table.slt:44",
+    "create_external_table.slt:48",
+    "create_external_table.slt:52",
+    "create_external_table.slt:56",
+    "create_external_table.slt:60",
+    "create_external_table.slt:64",
+    "create_external_table.slt:68",
+    "create_external_table.slt:72",
+    "create_external_table.slt:76",
+    "create_external_table.slt:80",
+    "create_external_table.slt:84",
+    "create_external_table.slt:88",
+    "create_external_table.slt:92",
+    "create_external_table.slt:99",
+    "create_external_table.slt:131",
+    "create_external_table.slt:189",
+    "create_external_table.slt:197",
+    "create_external_table.slt:287",
+    "create_external_table.slt:298",
+    "create_external_table.slt:302"
+  ],
+  "representative_files": [
+    {
+      "file": "create_external_table.slt",
+      "statement_error_cases": 25,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

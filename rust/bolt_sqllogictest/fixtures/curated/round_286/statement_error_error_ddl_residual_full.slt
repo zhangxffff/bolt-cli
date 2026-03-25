@@ -1,0 +1,83 @@
+statement error DataFusion error: Execution error: Table 'users' already exists
+SELECT * INTO users FROM (VALUES(1,2),(2,3));
+
+statement error Error during planning: table 'datafusion.public.users' not found
+select * from users;
+
+statement error Table 'user' doesn't exist.
+DROP TABLE user;
+
+statement error DataFusion error: Error during planning: table 'datafusion.public.user' not found
+insert into user values(1, 20);
+
+statement error DataFusion error: Error during planning: table 'datafusion.foo.bar' not found
+select * from foo.bar;
+
+statement error table 'datafusion.public.Foo.bar' not found
+select * from "Foo.bar";
+
+statement error DataFusion error: Error during planning: table 'datafusion.foo.bar' not found
+select * from foo.bar;
+
+statement error table 'datafusion.public.Foo.bar' not found
+select * from "Foo.bar";
+
+statement error Multiple objects not supported
+DROP VIEW foo, bar;
+
+statement error View 'bar' doesn't exist.
+DROP VIEW bar;
+
+statement error View 'non_existent_view' doesn't exist.
+DROP VIEW non_existent_view
+
+statement error Table 'my_table' doesn't exist.
+DROP TABLE my_table;
+
+statement error Table 'non_existent_table' doesn't exist.
+DROP TABLE non_existent_table;
+
+statement error table 'datafusion.public.aggregate_simple' not found
+CREATE TABLE my_table(c1 float, c2 double, c3 boolean, c4 varchar) AS SELECT * FROM aggregate_simple;
+
+statement error Execution error: 'IF NOT EXISTS' cannot coexist with 'REPLACE'
+CREATE OR REPLACE TABLE if not exists y AS VALUES (7,8);
+
+statement error View 't' doesn't exist.
+DROP VIEW t
+
+statement error Table 'v' doesn't exist.
+DROP TABLE v;
+
+statement error Table 'y' already exists
+CREATE TABLE y AS VALUES (1,2,3);
+
+statement error Table 'y' already exists
+CREATE VIEW y AS VALUES (1,2,3);
+
+statement error Execution error: External table 'aggregate_simple' already exists
+CREATE EXTERNAL TABLE aggregate_simple STORED AS CSV LOCATION '../core/tests/data/aggregate_simple.csv' OPTIONS ('format.has_header' 'true');
+
+statement error DataFusion error: Execution error: Unable to find factory for DELTATABLE
+CREATE EXTERNAL TABLE dt STORED AS DELTATABLE LOCATION 's3://bucket/schema/table';
+
+statement error Table 'table_without_values' already exists
+CREATE TABLE table_without_values(field1 BIGINT, field2 BIGINT);
+
+statement error Execution error: 'IF NOT EXISTS' cannot coexist with 'REPLACE'
+CREATE OR REPLACE TABLE IF NOT EXISTS table_without_values(field1 BIGINT, field2 BIGINT);
+
+statement error DataFusion error: Execution error: Cannot drop schema foo_schema because other tables depend on it: bar
+DROP SCHEMA foo_schema;
+
+statement error DataFusion error: Execution error: Schema 'doesnt_exist' doesn't exist.
+DROP SCHEMA doesnt_exist;
+
+statement error DataFusion error: This feature is not implemented: Temporary tables not supported
+CREATE EXTERNAL TEMPORARY TABLE tty STORED as ARROW LOCATION '../datasource-arrow/tests/data/example.arrow';
+
+statement error DataFusion error: This feature is not implemented: Temporary views not supported
+CREATE TEMPORARY VIEW y AS VALUES (1,2,3);
+
+statement error DataFusion error: Schema error: No field named a\.
+CREATE TABLE t(a int) AS SELECT x FROM (VALUES (a)) t(x) WHERE false;
