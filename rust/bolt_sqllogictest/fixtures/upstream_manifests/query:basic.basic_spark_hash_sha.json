@@ -1,0 +1,47 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:hash:sha",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_143",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/hash/sha.slt:28",
+    "spark/hash/sha.slt:33",
+    "spark/hash/sha.slt:38",
+    "spark/hash/sha.slt:44",
+    "spark/hash/sha.slt:50",
+    "spark/hash/sha.slt:56",
+    "spark/hash/sha.slt:62",
+    "spark/hash/sha.slt:68"
+  ],
+  "broad_cases": [
+    "spark/hash/sha.slt:28",
+    "spark/hash/sha.slt:33",
+    "spark/hash/sha.slt:38",
+    "spark/hash/sha.slt:44",
+    "spark/hash/sha.slt:50",
+    "spark/hash/sha.slt:56",
+    "spark/hash/sha.slt:62",
+    "spark/hash/sha.slt:68"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/hash/sha.slt",
+      "query_basic_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

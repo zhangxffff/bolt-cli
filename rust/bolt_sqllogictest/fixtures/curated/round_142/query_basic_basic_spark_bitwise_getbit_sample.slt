@@ -1,0 +1,39 @@
+query I
+SELECT getbit(11, 0);
+----
+1
+
+query I
+SELECT getbit(11, 2);
+----
+0
+
+query I
+SELECT getbit(11, 3);
+----
+1
+
+query I
+SELECT getbit(255, 7);
+----
+1
+
+query I
+SELECT getbit(255, 8);
+----
+0
+
+query I
+SELECT getbit(0, 0);
+----
+0
+
+query I
+SELECT getbit(NULL, 0);
+----
+NULL
+
+query I
+SELECT getbit(11, NULL);
+----
+NULL

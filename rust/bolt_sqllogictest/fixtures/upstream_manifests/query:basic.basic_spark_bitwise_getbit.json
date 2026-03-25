@@ -1,0 +1,47 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:bitwise:getbit",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_142",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/bitwise/getbit.slt:26",
+    "spark/bitwise/getbit.slt:33",
+    "spark/bitwise/getbit.slt:39",
+    "spark/bitwise/getbit.slt:44",
+    "spark/bitwise/getbit.slt:49",
+    "spark/bitwise/getbit.slt:54",
+    "spark/bitwise/getbit.slt:67",
+    "spark/bitwise/getbit.slt:72"
+  ],
+  "broad_cases": [
+    "spark/bitwise/getbit.slt:26",
+    "spark/bitwise/getbit.slt:33",
+    "spark/bitwise/getbit.slt:39",
+    "spark/bitwise/getbit.slt:44",
+    "spark/bitwise/getbit.slt:49",
+    "spark/bitwise/getbit.slt:54",
+    "spark/bitwise/getbit.slt:67",
+    "spark/bitwise/getbit.slt:72"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/bitwise/getbit.slt",
+      "query_basic_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

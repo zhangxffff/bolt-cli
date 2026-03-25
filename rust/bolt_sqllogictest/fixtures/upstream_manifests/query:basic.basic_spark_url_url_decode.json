@@ -1,0 +1,47 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:url:url_decode",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_144",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/url/url_decode.slt:18",
+    "spark/url/url_decode.slt:24",
+    "spark/url/url_decode.slt:30",
+    "spark/url/url_decode.slt:36",
+    "spark/url/url_decode.slt:42",
+    "spark/url/url_decode.slt:48",
+    "spark/url/url_decode.slt:54",
+    "spark/url/url_decode.slt:60"
+  ],
+  "broad_cases": [
+    "spark/url/url_decode.slt:18",
+    "spark/url/url_decode.slt:24",
+    "spark/url/url_decode.slt:30",
+    "spark/url/url_decode.slt:36",
+    "spark/url/url_decode.slt:42",
+    "spark/url/url_decode.slt:48",
+    "spark/url/url_decode.slt:54",
+    "spark/url/url_decode.slt:60"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/url/url_decode.slt",
+      "query_basic_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
