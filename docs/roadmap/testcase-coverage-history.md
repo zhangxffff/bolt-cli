@@ -4180,27 +4180,6 @@ Use this template for every new round:
   - `.artifacts/coverage/203/summary.json`
   - `.artifacts/coverage/203/sample-report.json`
   - `.artifacts/coverage/203/broad-report.json`
-### Round `204`
-- Date: `2026-03-24`
-- Target patterns: `query:error`, `query:error:type_coercion`
-- Corpus scope: upstream-derived query:error slice from [query:error.error_type_coercion.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_type_coercion.json)
-- Sample cases: `16`
-- Broad cases: `16`
-- Runnable cases: `16`
-- Passed cases: `0`
-- New passes this round: `0`
-- Failed cases: `16`
-- Classified failures: `16`
-- Skipped cases: `0`
-- New supported patterns: `none`
-- New TODO patterns: `none`
-- Top failure reasons: `invalid_json_contract (16)`
-- Related commit: `probe`
-- Global snapshot: `.artifacts/coverage/snapshots/204/global-summary.json`
-- Artifacts:
-  - `.artifacts/coverage/204/summary.json`
-  - `.artifacts/coverage/204/sample-report.json`
-  - `.artifacts/coverage/204/broad-report.json`
 ### Round `202`
 - Date: `2026-03-24`
 - Target patterns: `query:error`, `query:error:window`
@@ -4216,7 +4195,7 @@ Use this template for every new round:
 - New supported patterns: `query:error:window within `query:error``
 - New TODO patterns: `none`
 - Top failure reasons: `none`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 202-204 support query:error (+47 pass, +52 runnable)`
 - Artifacts:
   - `.artifacts/coverage/202/summary.json`
   - `.artifacts/coverage/202/sample-report.json`
@@ -4236,7 +4215,7 @@ Use this template for every new round:
 - New supported patterns: `query:error:unnest within `query:error``
 - New TODO patterns: `none`
 - Top failure reasons: `none`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 202-204 support query:error (+47 pass, +52 runnable)`
 - Artifacts:
   - `.artifacts/coverage/203/summary.json`
   - `.artifacts/coverage/203/sample-report.json`
@@ -4256,7 +4235,7 @@ Use this template for every new round:
 - New supported patterns: `query:error:type_coercion within `query:error``
 - New TODO patterns: `none`
 - Top failure reasons: `invalid_json_contract (5)`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 202-204 support query:error (+47 pass, +52 runnable)`
 - Global snapshot: `.artifacts/coverage/snapshots/204/global-summary.json`
 - Artifacts:
   - `.artifacts/coverage/204/summary.json`
@@ -4277,7 +4256,7 @@ Use this template for every new round:
 - New supported patterns: `query:error:errors within `query:error``
 - New TODO patterns: `none`
 - Top failure reasons: `none`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 205-207 support query:error (+36 pass, +37 runnable)`
 - Artifacts:
   - `.artifacts/coverage/206/summary.json`
   - `.artifacts/coverage/206/sample-report.json`
@@ -4297,7 +4276,7 @@ Use this template for every new round:
 - New supported patterns: `query:error:struct within `query:error``
 - New TODO patterns: `none`
 - Top failure reasons: `none`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 205-207 support query:error (+36 pass, +37 runnable)`
 - Artifacts:
   - `.artifacts/coverage/205/summary.json`
   - `.artifacts/coverage/205/sample-report.json`
@@ -4317,12 +4296,73 @@ Use this template for every new round:
 - New supported patterns: `query:error:named_arguments within `query:error``
 - New TODO patterns: `none`
 - Top failure reasons: `result_mismatch (1)`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 205-207 support query:error (+36 pass, +37 runnable)`
 - Global snapshot: `.artifacts/coverage/snapshots/207/global-summary.json`
 - Artifacts:
   - `.artifacts/coverage/207/summary.json`
   - `.artifacts/coverage/207/sample-report.json`
   - `.artifacts/coverage/207/broad-report.json`
+### Round `208`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:arrow_typeof`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_arrow_typeof.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_arrow_typeof.json)
+- Sample cases: `6`
+- Broad cases: `6`
+- Runnable cases: `6`
+- Passed cases: `6`
+- New passes this round: `6`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:arrow_typeof within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 208-210 support query:error (+15 pass, +16 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/208/summary.json`
+  - `.artifacts/coverage/208/sample-report.json`
+  - `.artifacts/coverage/208/broad-report.json`
+### Round `209`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:explain`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_explain.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_explain.json)
+- Sample cases: `6`
+- Broad cases: `6`
+- Runnable cases: `6`
+- Passed cases: `6`
+- New passes this round: `6`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:explain within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 208-210 support query:error (+15 pass, +16 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/209/summary.json`
+  - `.artifacts/coverage/209/sample-report.json`
+  - `.artifacts/coverage/209/broad-report.json`
+### Round `210`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:binary`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_binary.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_binary.json)
+- Sample cases: `4`
+- Broad cases: `4`
+- Runnable cases: `4`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `1`
+- Classified failures: `1`
+- Skipped cases: `0`
+- New supported patterns: `query:error:binary within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (1)`
+- Related commit: `feat: coverage rounds 208-210 support query:error (+15 pass, +16 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/210/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/210/summary.json`
+  - `.artifacts/coverage/210/sample-report.json`
+  - `.artifacts/coverage/210/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

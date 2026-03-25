@@ -1,0 +1,17 @@
+query error DataFusion error: Error during planning: Nested EXPLAINs are not supported
+EXPLAIN explain select 1
+
+query error DataFusion error: SQL error: ParserError\("Expected: an explain format such as TREE, found: 123 at Line: 1, Column: 16"\)
+explain format 123 select * from values (1);
+
+query error DataFusion error: Error during planning: EXPLAIN VERBOSE with FORMAT is not supported
+explain verbose format tree select * from values (1);
+
+query error DataFusion error: Invalid or Unsupported Configuration: Invalid explain format. Expected 'indent', 'tree', 'pgjson' or 'graphviz'. Got 'xxx'
+set datafusion.explain.format = "xxx";
+
+query error DataFusion error: Invalid or Unsupported Configuration: Invalid explain format\. Expected 'indent', 'tree', 'pgjson' or 'graphviz'\. Got 'json'
+explain format json select * from values (1);
+
+query error DataFusion error: Invalid or Unsupported Configuration: Invalid explain format\. Expected 'indent', 'tree', 'pgjson' or 'graphviz'\. Got 'foo'
+explain format foo select * from values (1);

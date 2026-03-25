@@ -1,0 +1,199 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+  "summary": {
+    "total_cases": 6,
+    "passed_cases": 6,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 6,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+      "line_number": 1,
+      "sql": "EXPLAIN explain select 1",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'EXPLAIN explain select 1': Error during planning: Nested EXPLAINs are not supported",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+      "line_number": 4,
+      "sql": "explain format 123 select * from values (1);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'explain format 123 select * from values (1);': SQL error: ParserError(\"Expected: an explain format such as TREE, found: 123 at Line: 1, Column: 16\")",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+      "line_number": 7,
+      "sql": "explain verbose format tree select * from values (1);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'explain verbose format tree select * from values (1);': Error during planning: EXPLAIN VERBOSE with FORMAT is not supported",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+      "line_number": 10,
+      "sql": "set datafusion.explain.format = \"xxx\";",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'set datafusion.explain.format = \"xxx\";': Invalid or Unsupported Configuration: Invalid explain format. Expected 'indent', 'tree', 'pgjson' or 'graphviz'. Got 'xxx'",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+      "line_number": 13,
+      "sql": "explain format json select * from values (1);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'explain format json select * from values (1);': Invalid or Unsupported Configuration: Invalid explain format. Expected 'indent', 'tree', 'pgjson' or 'graphviz'. Got 'json'",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:16",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+      "line_number": 16,
+      "sql": "explain format foo select * from values (1);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'explain format foo select * from values (1);': Invalid or Unsupported Configuration: Invalid explain format. Expected 'indent', 'tree', 'pgjson' or 'graphviz'. Got 'foo'",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+      "summary": {
+        "total_cases": 6,
+        "passed_cases": 6,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 6,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+          "line_number": 1,
+          "sql": "EXPLAIN explain select 1",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'EXPLAIN explain select 1': Error during planning: Nested EXPLAINs are not supported",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+          "line_number": 4,
+          "sql": "explain format 123 select * from values (1);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'explain format 123 select * from values (1);': SQL error: ParserError(\"Expected: an explain format such as TREE, found: 123 at Line: 1, Column: 16\")",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+          "line_number": 7,
+          "sql": "explain verbose format tree select * from values (1);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'explain verbose format tree select * from values (1);': Error during planning: EXPLAIN VERBOSE with FORMAT is not supported",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+          "line_number": 10,
+          "sql": "set datafusion.explain.format = \"xxx\";",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'set datafusion.explain.format = \"xxx\";': Invalid or Unsupported Configuration: Invalid explain format. Expected 'indent', 'tree', 'pgjson' or 'graphviz'. Got 'xxx'",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+          "line_number": 13,
+          "sql": "explain format json select * from values (1);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'explain format json select * from values (1);': Invalid or Unsupported Configuration: Invalid explain format. Expected 'indent', 'tree', 'pgjson' or 'graphviz'. Got 'json'",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:16",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_209/query_error_error_explain_full.slt",
+          "line_number": 16,
+          "sql": "explain format foo select * from values (1);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'explain format foo select * from values (1);': Invalid or Unsupported Configuration: Invalid explain format. Expected 'indent', 'tree', 'pgjson' or 'graphviz'. Got 'foo'",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

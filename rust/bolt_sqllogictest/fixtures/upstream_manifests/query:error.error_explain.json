@@ -1,0 +1,43 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:explain",
+  "total_cases": 6,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_209",
+    "eligible_cases": 6,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "explain.slt:98",
+    "explain.slt:525",
+    "explain.slt:529",
+    "explain.slt:533",
+    "explain.slt:634",
+    "explain.slt:637"
+  ],
+  "broad_cases": [
+    "explain.slt:98",
+    "explain.slt:525",
+    "explain.slt:529",
+    "explain.slt:533",
+    "explain.slt:634",
+    "explain.slt:637"
+  ],
+  "representative_files": [
+    {
+      "file": "explain.slt",
+      "query_error_cases": 6,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
