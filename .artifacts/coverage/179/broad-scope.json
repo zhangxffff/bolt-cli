@@ -1,0 +1,31 @@
+{
+  "scope": "broad",
+  "cases": 8,
+  "runnable_cases": 8,
+  "passed_cases": 2,
+  "failed_cases": 6,
+  "skipped_cases": 0,
+  "classified_failures": [
+    {
+      "reason": "invalid_json_contract",
+      "count": 5
+    },
+    {
+      "reason": "result_mismatch",
+      "count": 1
+    }
+  ],
+  "top_failure_reasons": [
+    {
+      "reason": "invalid_json_contract",
+      "count": 5
+    },
+    {
+      "reason": "result_mismatch",
+      "count": 1
+    }
+  ],
+  "artifacts": [
+    ".artifacts/coverage/179/broad-report.json"
+  ]
+}

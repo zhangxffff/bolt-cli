@@ -1,0 +1,64 @@
+query I
+SELECT NVL2(int_field, 2, 3) FROM test ORDER BY more_ints;;
+----
+2
+2
+2
+3
+2
+3
+
+query B
+SELECT NVL2(bool_field, false, true) FROM test ORDER BY more_ints;;
+----
+false
+false
+true
+true
+false
+false
+
+query T
+SELECT NVL2(text_field, 'zxb', 'xyz') FROM test ORDER BY more_ints;;
+----
+zxb
+zxb
+zxb
+xyz
+zxb
+xyz
+
+query I
+SELECT NVL2(int_field, more_ints, 10) FROM test ORDER BY more_ints;;
+----
+2
+2
+3
+10
+5
+10
+
+query I
+SELECT NVL2(3, int_field, more_ints) FROM test ORDER BY more_ints;;
+----
+1
+2
+3
+NULL
+4
+NULL
+
+query I
+SELECT NVL2(1, 2, 3);
+----
+2
+
+query I
+SELECT NVL2(NULL, 2, 3);
+----
+3
+
+query ?
+SELECT NVL2(NULL, NULL, NULL);
+----
+NULL

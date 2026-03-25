@@ -1,0 +1,47 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:nvl2",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_179",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "nvl2.slt:51",
+    "nvl2.slt:62",
+    "nvl2.slt:73",
+    "nvl2.slt:84",
+    "nvl2.slt:95",
+    "nvl2.slt:107",
+    "nvl2.slt:112",
+    "nvl2.slt:117"
+  ],
+  "broad_cases": [
+    "nvl2.slt:51",
+    "nvl2.slt:62",
+    "nvl2.slt:73",
+    "nvl2.slt:84",
+    "nvl2.slt:95",
+    "nvl2.slt:107",
+    "nvl2.slt:112",
+    "nvl2.slt:117"
+  ],
+  "representative_files": [
+    {
+      "file": "nvl2.slt",
+      "query_basic_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

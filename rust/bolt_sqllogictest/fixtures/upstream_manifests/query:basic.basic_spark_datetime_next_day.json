@@ -1,0 +1,43 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:datetime:next_day",
+  "total_cases": 6,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_180",
+    "eligible_cases": 6,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/datetime/next_day.slt:24",
+    "spark/datetime/next_day.slt:29",
+    "spark/datetime/next_day.slt:34",
+    "spark/datetime/next_day.slt:57",
+    "spark/datetime/next_day.slt:62",
+    "spark/datetime/next_day.slt:70"
+  ],
+  "broad_cases": [
+    "spark/datetime/next_day.slt:24",
+    "spark/datetime/next_day.slt:29",
+    "spark/datetime/next_day.slt:34",
+    "spark/datetime/next_day.slt:57",
+    "spark/datetime/next_day.slt:62",
+    "spark/datetime/next_day.slt:70"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/datetime/next_day.slt",
+      "query_basic_cases": 6,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

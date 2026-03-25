@@ -1,0 +1,39 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:datetime:arith_date_interval",
+  "total_cases": 4,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_181",
+    "eligible_cases": 4,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/arith_date_interval.slt:13",
+    "datetime/arith_date_interval.slt:18",
+    "datetime/arith_date_interval.slt:29",
+    "datetime/arith_date_interval.slt:34"
+  ],
+  "broad_cases": [
+    "datetime/arith_date_interval.slt:13",
+    "datetime/arith_date_interval.slt:18",
+    "datetime/arith_date_interval.slt:29",
+    "datetime/arith_date_interval.slt:34"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/arith_date_interval.slt",
+      "query_basic_cases": 4,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
