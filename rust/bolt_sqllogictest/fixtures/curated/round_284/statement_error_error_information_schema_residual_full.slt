@@ -1,0 +1,56 @@
+statement error DataFusion error: Error during planning: table 'datafusion.information_schema.tables' not found
+SELECT * from information_schema.tables
+
+statement error DataFusion error: Error during planning: table 'datafusion.information_schema.schemata' not found
+SELECT * from information_schema.schemata
+
+statement error DataFusion error: Error during planning: SHOW \[VARIABLE\] is not supported unless information_schema is enabled
+show all
+
+statement error DataFusion error: Error during planning: table 'datafusion.information_schema.tables' not found
+SELECT * from information_schema.tables
+
+statement error Error during planning: table 'datafusion.information_schema.columns' not found
+SELECT * from information_schema.columns;
+
+statement error DataFusion error: Error during planning: '' is not a variable which can be viewed with 'SHOW'
+SHOW VERBOSE
+
+statement error DataFusion error: Error during planning: 'nonsense' is not a variable which can be viewed with 'SHOW'
+SHOW NONSENSE VERBOSE
+
+statement error Error during planning: table 'datafusion.public.table' not found
+describe table;
+
+statement error Error during planning: SHOW TABLES is not supported unless information_schema is enabled
+SHOW TABLES
+
+statement error DataFusion error: This feature is not implemented: SHOW COLUMNS with WHERE or LIKE is not supported
+SHOW COLUMNS FROM t LIKE 'f';
+
+statement error DataFusion error: This feature is not implemented: SHOW COLUMNS with WHERE or LIKE is not supported
+SHOW COLUMNS FROM t WHERE column_name = 'bar';
+
+statement error Error during planning: table 'datafusion.public.T' not found
+SHOW columns from "T"
+
+statement error Error during planning: SHOW COLUMNS is not supported unless information_schema is enabled
+SHOW COLUMNS FROM t
+
+statement error Error during planning: table 'datafusion.public.t2' not found
+SHOW columns from t2
+
+statement error Error during planning: table 'datafusion.public.t2' not found
+SHOW columns from datafusion.public.t2
+
+statement error DataFusion error: Error during planning: 'something_unknown' is not a variable which can be viewed with 'SHOW'
+SHOW SOMETHING_UNKNOWN;
+
+statement error Error during planning: SHOW \[VARIABLE\] is not supported unless information_schema is enabled
+SHOW SOMETHING
+
+statement error Error during planning: SHOW \[VARIABLE\] is not supported unless information_schema is enabled
+SHOW SOMETHING VERBOSE
+
+statement error DataFusion error: Execution error: Cannot drop schema test because other tables depend on it: xyz
+DROP SCHEMA test;

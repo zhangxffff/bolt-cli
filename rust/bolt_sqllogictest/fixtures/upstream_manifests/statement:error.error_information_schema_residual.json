@@ -1,0 +1,69 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:information_schema_residual",
+  "total_cases": 19,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_284",
+    "eligible_cases": 19,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "information_schema.slt:20",
+    "information_schema.slt:24",
+    "information_schema.slt:27",
+    "information_schema.slt:64",
+    "information_schema.slt:67",
+    "information_schema.slt:530",
+    "information_schema.slt:534",
+    "information_schema.slt:582",
+    "information_schema.slt:604",
+    "information_schema.slt:615",
+    "information_schema.slt:618",
+    "information_schema.slt:627",
+    "information_schema.slt:647",
+    "information_schema.slt:665",
+    "information_schema.slt:668",
+    "information_schema.slt:673",
+    "information_schema.slt:684",
+    "information_schema.slt:687",
+    "information_schema.slt:728"
+  ],
+  "broad_cases": [
+    "information_schema.slt:20",
+    "information_schema.slt:24",
+    "information_schema.slt:27",
+    "information_schema.slt:64",
+    "information_schema.slt:67",
+    "information_schema.slt:530",
+    "information_schema.slt:534",
+    "information_schema.slt:582",
+    "information_schema.slt:604",
+    "information_schema.slt:615",
+    "information_schema.slt:618",
+    "information_schema.slt:627",
+    "information_schema.slt:647",
+    "information_schema.slt:665",
+    "information_schema.slt:668",
+    "information_schema.slt:673",
+    "information_schema.slt:684",
+    "information_schema.slt:687",
+    "information_schema.slt:728"
+  ],
+  "representative_files": [
+    {
+      "file": "information_schema.slt",
+      "statement_error_cases": 19,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

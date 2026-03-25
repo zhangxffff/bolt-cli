@@ -1,0 +1,121 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_285/statement_error_error_union_by_name_residual_full.slt",
+  "summary": {
+    "total_cases": 3,
+    "passed_cases": 3,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 3,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "statement:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_285/statement_error_error_union_by_name_residual_full.slt",
+      "line_number": 1,
+      "sql": "SELECT x AS a FROM t1 UNION BY NAME SELECT x AS b FROM t1 ORDER BY x;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT x AS a FROM t1 UNION BY NAME SELECT x AS b FROM t1 ORDER BY x;': Error during planning: table 'datafusion.public.t1' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_285/statement_error_error_union_by_name_residual_full.slt",
+      "line_number": 4,
+      "sql": "SELECT x, y FROM t1 UNION BY NAME SELECT y, z FROM t2 ORDER BY 4;\n----\nDataFusion error: Error during planning: Order by column out of bounds, specified: 4, max: 3",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT x, y FROM t1 UNION BY NAME SELECT y, z FROM t2 ORDER BY 4;\n----\nDataFusion error: Error during planning: Order by column out of bounds, specified: 4, max: 3': SQL error: ParserError(\"Expected: an SQL statement, found: DataFusion at Line: 3, Column: 1\")",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:9",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_285/statement_error_error_union_by_name_residual_full.slt",
+      "line_number": 9,
+      "sql": "SELECT x, y FROM t1 UNION ALL BY NAME SELECT y, z FROM t2 ORDER BY 4;\n----\nDataFusion error: Error during planning: Order by column out of bounds, specified: 4, max: 3",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT x, y FROM t1 UNION ALL BY NAME SELECT y, z FROM t2 ORDER BY 4;\n----\nDataFusion error: Error during planning: Order by column out of bounds, specified: 4, max: 3': SQL error: ParserError(\"Expected: an SQL statement, found: DataFusion at Line: 3, Column: 1\")",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_285/statement_error_error_union_by_name_residual_full.slt",
+      "summary": {
+        "total_cases": 3,
+        "passed_cases": 3,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 3,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "statement:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_285/statement_error_error_union_by_name_residual_full.slt",
+          "line_number": 1,
+          "sql": "SELECT x AS a FROM t1 UNION BY NAME SELECT x AS b FROM t1 ORDER BY x;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT x AS a FROM t1 UNION BY NAME SELECT x AS b FROM t1 ORDER BY x;': Error during planning: table 'datafusion.public.t1' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_285/statement_error_error_union_by_name_residual_full.slt",
+          "line_number": 4,
+          "sql": "SELECT x, y FROM t1 UNION BY NAME SELECT y, z FROM t2 ORDER BY 4;\n----\nDataFusion error: Error during planning: Order by column out of bounds, specified: 4, max: 3",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT x, y FROM t1 UNION BY NAME SELECT y, z FROM t2 ORDER BY 4;\n----\nDataFusion error: Error during planning: Order by column out of bounds, specified: 4, max: 3': SQL error: ParserError(\"Expected: an SQL statement, found: DataFusion at Line: 3, Column: 1\")",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:9",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_285/statement_error_error_union_by_name_residual_full.slt",
+          "line_number": 9,
+          "sql": "SELECT x, y FROM t1 UNION ALL BY NAME SELECT y, z FROM t2 ORDER BY 4;\n----\nDataFusion error: Error during planning: Order by column out of bounds, specified: 4, max: 3",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT x, y FROM t1 UNION ALL BY NAME SELECT y, z FROM t2 ORDER BY 4;\n----\nDataFusion error: Error during planning: Order by column out of bounds, specified: 4, max: 3': SQL error: ParserError(\"Expected: an SQL statement, found: DataFusion at Line: 3, Column: 1\")",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

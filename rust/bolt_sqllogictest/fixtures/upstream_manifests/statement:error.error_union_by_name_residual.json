@@ -1,0 +1,37 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:union_by_name_residual",
+  "total_cases": 3,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_285",
+    "eligible_cases": 3,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "union_by_name.slt:127",
+    "union_by_name.slt:208",
+    "union_by_name.slt:214"
+  ],
+  "broad_cases": [
+    "union_by_name.slt:127",
+    "union_by_name.slt:208",
+    "union_by_name.slt:214"
+  ],
+  "representative_files": [
+    {
+      "file": "union_by_name.slt",
+      "statement_error_cases": 3,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:window_residual",
+  "total_cases": 22,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_283",
+    "eligible_cases": 22,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "window.slt:966",
+    "window.slt:1065",
+    "window.slt:1073",
+    "window.slt:1080",
+    "window.slt:1085",
+    "window.slt:1090",
+    "window.slt:2469",
+    "window.slt:2473",
+    "window.slt:2477",
+    "window.slt:2481",
+    "window.slt:2485",
+    "window.slt:2489",
+    "window.slt:3178",
+    "window.slt:3184",
+    "window.slt:3257",
+    "window.slt:3461",
+    "window.slt:3471",
+    "window.slt:3834",
+    "window.slt:3839",
+    "window.slt:3844",
+    "window.slt:3849",
+    "window.slt:3994"
+  ],
+  "broad_cases": [
+    "window.slt:966",
+    "window.slt:1065",
+    "window.slt:1073",
+    "window.slt:1080",
+    "window.slt:1085",
+    "window.slt:1090",
+    "window.slt:2469",
+    "window.slt:2473",
+    "window.slt:2477",
+    "window.slt:2481",
+    "window.slt:2485",
+    "window.slt:2489",
+    "window.slt:3178",
+    "window.slt:3184",
+    "window.slt:3257",
+    "window.slt:3461",
+    "window.slt:3471",
+    "window.slt:3834",
+    "window.slt:3839",
+    "window.slt:3844",
+    "window.slt:3849",
+    "window.slt:3994"
+  ],
+  "representative_files": [
+    {
+      "file": "window.slt",
+      "statement_error_cases": 22,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}
