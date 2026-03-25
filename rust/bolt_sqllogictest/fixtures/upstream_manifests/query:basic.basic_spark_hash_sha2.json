@@ -1,0 +1,69 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:hash:sha2",
+  "total_cases": 19,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_146",
+    "eligible_cases": 19,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/hash/sha2.slt:18",
+    "spark/hash/sha2.slt:23",
+    "spark/hash/sha2.slt:28",
+    "spark/hash/sha2.slt:33",
+    "spark/hash/sha2.slt:38",
+    "spark/hash/sha2.slt:43",
+    "spark/hash/sha2.slt:48",
+    "spark/hash/sha2.slt:54",
+    "spark/hash/sha2.slt:60",
+    "spark/hash/sha2.slt:70",
+    "spark/hash/sha2.slt:80",
+    "spark/hash/sha2.slt:86",
+    "spark/hash/sha2.slt:92",
+    "spark/hash/sha2.slt:99",
+    "spark/hash/sha2.slt:105",
+    "spark/hash/sha2.slt:111",
+    "spark/hash/sha2.slt:119",
+    "spark/hash/sha2.slt:124",
+    "spark/hash/sha2.slt:129"
+  ],
+  "broad_cases": [
+    "spark/hash/sha2.slt:18",
+    "spark/hash/sha2.slt:23",
+    "spark/hash/sha2.slt:28",
+    "spark/hash/sha2.slt:33",
+    "spark/hash/sha2.slt:38",
+    "spark/hash/sha2.slt:43",
+    "spark/hash/sha2.slt:48",
+    "spark/hash/sha2.slt:54",
+    "spark/hash/sha2.slt:60",
+    "spark/hash/sha2.slt:70",
+    "spark/hash/sha2.slt:80",
+    "spark/hash/sha2.slt:86",
+    "spark/hash/sha2.slt:92",
+    "spark/hash/sha2.slt:99",
+    "spark/hash/sha2.slt:105",
+    "spark/hash/sha2.slt:111",
+    "spark/hash/sha2.slt:119",
+    "spark/hash/sha2.slt:124",
+    "spark/hash/sha2.slt:129"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/hash/sha2.slt",
+      "query_basic_cases": 19,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
