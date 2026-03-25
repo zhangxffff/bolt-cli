@@ -1,0 +1,121 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_221/query_error_error_case_full.slt",
+  "summary": {
+    "total_cases": 3,
+    "passed_cases": 3,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 3,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_221/query_error_error_case_full.slt",
+      "line_number": 1,
+      "sql": "SELECT CASE 1 WHEN 1 THEN [1,2,3] WHEN 2 THEN 'test' ELSE null END;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to optimize SQL 'SELECT CASE 1 WHEN 1 THEN [1,2,3] WHEN 2 THEN 'test' ELSE null END;': type_coercion\ncaused by\nError during planning: Failed to coerce then (List(Int64), Utf8) and else (Null) to common types in CASE WHEN expression",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_221/query_error_error_case_full.slt",
+      "line_number": 4,
+      "sql": "SELECT CASE [1,2,3] WHEN 'test' THEN 1 ELSE 0 END;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to optimize SQL 'SELECT CASE [1,2,3] WHEN 'test' THEN 1 ELSE 0 END;': type_coercion\ncaused by\nError during planning: Failed to coerce case (List(Int64)) and when (Utf8) to common types in CASE WHEN expression",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_221/query_error_error_case_full.slt",
+      "line_number": 7,
+      "sql": "SELECT\n  case\n    when column1 > 0 then column3\n    else column4\n  end\nFROM t;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT\n  case\n    when column1 > 0 then column3\n    else column4\n  end\nFROM t;': Error during planning: table 'datafusion.public.t' not found",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_221/query_error_error_case_full.slt",
+      "summary": {
+        "total_cases": 3,
+        "passed_cases": 3,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 3,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_221/query_error_error_case_full.slt",
+          "line_number": 1,
+          "sql": "SELECT CASE 1 WHEN 1 THEN [1,2,3] WHEN 2 THEN 'test' ELSE null END;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to optimize SQL 'SELECT CASE 1 WHEN 1 THEN [1,2,3] WHEN 2 THEN 'test' ELSE null END;': type_coercion\ncaused by\nError during planning: Failed to coerce then (List(Int64), Utf8) and else (Null) to common types in CASE WHEN expression",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_221/query_error_error_case_full.slt",
+          "line_number": 4,
+          "sql": "SELECT CASE [1,2,3] WHEN 'test' THEN 1 ELSE 0 END;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to optimize SQL 'SELECT CASE [1,2,3] WHEN 'test' THEN 1 ELSE 0 END;': type_coercion\ncaused by\nError during planning: Failed to coerce case (List(Int64)) and when (Utf8) to common types in CASE WHEN expression",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_221/query_error_error_case_full.slt",
+          "line_number": 7,
+          "sql": "SELECT\n  case\n    when column1 > 0 then column3\n    else column4\n  end\nFROM t;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT\n  case\n    when column1 > 0 then column3\n    else column4\n  end\nFROM t;': Error during planning: table 'datafusion.public.t' not found",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

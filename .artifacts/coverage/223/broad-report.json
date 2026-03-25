@@ -1,0 +1,127 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_223/query_error_error_options_full.slt",
+  "summary": {
+    "total_cases": 3,
+    "passed_cases": 0,
+    "failed_cases": 3,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 3,
+    "category_counts": {
+      "pass": 3,
+      "frontend_gap": 0,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_223/query_error_error_options_full.slt",
+      "line_number": 1,
+      "sql": "select -1e-77;",
+      "expected_category": "error",
+      "actual_category": "pass",
+      "matched": false,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0,
+      "failure_reason": "result_mismatch"
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_223/query_error_error_options_full.slt",
+      "line_number": 4,
+      "sql": "select 1.000000000000000000000000000000000000000000000000000000000000000000000000000001;",
+      "expected_category": "error",
+      "actual_category": "pass",
+      "matched": false,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0,
+      "failure_reason": "result_mismatch"
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_223/query_error_error_options_full.slt",
+      "line_number": 7,
+      "sql": "select 1e129",
+      "expected_category": "error",
+      "actual_category": "pass",
+      "matched": false,
+      "status": "ok",
+      "planner": "datafusion-substrait",
+      "message": "bolt_datafusion_frontend stage02 planner result",
+      "exit_code": 0,
+      "failure_reason": "result_mismatch"
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_223/query_error_error_options_full.slt",
+      "summary": {
+        "total_cases": 3,
+        "passed_cases": 0,
+        "failed_cases": 3,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 3,
+        "category_counts": {
+          "pass": 3,
+          "frontend_gap": 0,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_223/query_error_error_options_full.slt",
+          "line_number": 1,
+          "sql": "select -1e-77;",
+          "expected_category": "error",
+          "actual_category": "pass",
+          "matched": false,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0,
+          "failure_reason": "result_mismatch"
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_223/query_error_error_options_full.slt",
+          "line_number": 4,
+          "sql": "select 1.000000000000000000000000000000000000000000000000000000000000000000000000000001;",
+          "expected_category": "error",
+          "actual_category": "pass",
+          "matched": false,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0,
+          "failure_reason": "result_mismatch"
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_223/query_error_error_options_full.slt",
+          "line_number": 7,
+          "sql": "select 1e129",
+          "expected_category": "error",
+          "actual_category": "pass",
+          "matched": false,
+          "status": "ok",
+          "planner": "datafusion-substrait",
+          "message": "bolt_datafusion_frontend stage02 planner result",
+          "exit_code": 0,
+          "failure_reason": "result_mismatch"
+        }
+      ]
+    }
+  ]
+}

@@ -23,6 +23,23 @@ Patterns should be recorded here quickly instead of blocking additional coverage
 - What would unblock it:
 
 ## Current Entries
+### Pattern: `query:error:options.result_mismatch`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `3` cases in Round `223`
+- Representative files:
+  - `options.slt`
+- Representative cases:
+  - `SELECT 1 OPTION max_rows = 1;`
+  - remaining `query error` cases in `options.slt`
+- Stable failure category: `pass`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - Round `223` shows the queries execute, but all residuals collapse to stable result-shape/message mismatches rather than parser or planner gaps.
+  - Keeping this front in the active loop would not add new PASS quickly.
+- What would unblock it:
+  - Align error rendering and result normalization for SQL option-related failures with upstream sqllogictest expectations.
+
 ### Pattern: `query:error:type_coercion.invalid_json_contract_residual`
 - Status: `todo_optional_gap`
 - First recorded: `2026-03-25`

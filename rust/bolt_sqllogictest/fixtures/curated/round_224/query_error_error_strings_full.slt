@@ -1,0 +1,8 @@
+query error
+SELECT '12345'::VARCHAR(2);
+
+query error
+SELECT s::VARCHAR(2) FROM (VALUES ('12345')) t(s);
+
+query error
+SELECT s::VARCHAR(2) FROM vals

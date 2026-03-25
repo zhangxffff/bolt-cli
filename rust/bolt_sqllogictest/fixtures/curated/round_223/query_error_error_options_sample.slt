@@ -1,0 +1,8 @@
+query error Decimal precision 77 exceeds the maximum supported precision: 76
+select -1e-77;
+
+query error Decimal precision 79 exceeds the maximum supported precision: 76
+select 1.000000000000000000000000000000000000000000000000000000000000000000000000000001;
+
+query error Decimal scale \-129 exceeds the minimum supported scale: \-128
+select 1e129

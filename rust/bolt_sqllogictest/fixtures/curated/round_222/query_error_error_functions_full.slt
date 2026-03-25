@@ -1,0 +1,11 @@
+query error
+SELECT counter(*) from test;
+----
+DataFusion error: Error during planning: Invalid function 'counter'.
+Did you mean 'count'?
+
+query error Function 'greatest' user-defined coercion failed with: Error during planning: greatest was called without any arguments. It requires at least 1.
+SELECT greatest()
+
+query error Function 'least' user-defined coercion failed with: Error during planning: least was called without any arguments. It requires at least 1.
+SELECT least()

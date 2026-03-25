@@ -1,0 +1,33 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:coalesce",
+  "total_cases": 1,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_225",
+    "eligible_cases": 1,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "coalesce.slt:63"
+  ],
+  "broad_cases": [
+    "coalesce.slt:63"
+  ],
+  "representative_files": [
+    {
+      "file": "coalesce.slt",
+      "query_error_cases": 1,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

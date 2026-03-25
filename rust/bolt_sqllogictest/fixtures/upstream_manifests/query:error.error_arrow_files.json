@@ -1,0 +1,37 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:arrow_files",
+  "total_cases": 3,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_220",
+    "eligible_cases": 3,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "arrow_files.slt:129",
+    "arrow_files.slt:354",
+    "arrow_files.slt:389"
+  ],
+  "broad_cases": [
+    "arrow_files.slt:129",
+    "arrow_files.slt:354",
+    "arrow_files.slt:389"
+  ],
+  "representative_files": [
+    {
+      "file": "arrow_files.slt",
+      "query_error_cases": 3,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
