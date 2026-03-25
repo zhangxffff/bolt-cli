@@ -1,0 +1,54 @@
+query D
+SELECT date_sub('2016-07-30'::date, 1::int);
+----
+2016-07-29
+
+query D
+SELECT date_sub('2016-07-30'::date, arrow_cast(1, 'Int8'));
+----
+2016-07-29
+
+query D
+SELECT date_sub('2016-07-30'::date, arrow_cast(1, 'Int16'));
+----
+2016-07-29
+
+query D
+SELECT date_sub('2016-07-30'::date, 0::int);
+----
+2016-07-30
+
+query I
+SELECT date_sub('1969-01-01'::date, 2147483647::int)::int;
+----
+2147483284
+
+query D
+SELECT date_sub('2016-07-30'::date, 100000::int);
+----
+1742-10-15
+
+query D
+SELECT date_sub('2016-07-30'::date, -1::int);
+----
+2016-07-31
+
+query D
+SELECT date_sub('2016-07-30'::date, -5::int);
+----
+2016-08-04
+
+query D
+SELECT date_sub(NULL::date, 1::int);
+----
+NULL
+
+query D
+SELECT date_sub('2016-07-30'::date, NULL::int);
+----
+NULL
+
+query D
+SELECT date_sub(NULL::date, NULL::int);
+----
+NULL

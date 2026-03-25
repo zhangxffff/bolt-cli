@@ -1,0 +1,63 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:type_coercion",
+  "total_cases": 16,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_156",
+    "eligible_cases": 16,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "type_coercion.slt:23",
+    "type_coercion.slt:28",
+    "type_coercion.slt:34",
+    "type_coercion.slt:40",
+    "type_coercion.slt:54",
+    "type_coercion.slt:60",
+    "type_coercion.slt:71",
+    "type_coercion.slt:114",
+    "type_coercion.slt:125",
+    "type_coercion.slt:140",
+    "type_coercion.slt:151",
+    "type_coercion.slt:162",
+    "type_coercion.slt:173",
+    "type_coercion.slt:184",
+    "type_coercion.slt:204",
+    "type_coercion.slt:223"
+  ],
+  "broad_cases": [
+    "type_coercion.slt:23",
+    "type_coercion.slt:28",
+    "type_coercion.slt:34",
+    "type_coercion.slt:40",
+    "type_coercion.slt:54",
+    "type_coercion.slt:60",
+    "type_coercion.slt:71",
+    "type_coercion.slt:114",
+    "type_coercion.slt:125",
+    "type_coercion.slt:140",
+    "type_coercion.slt:151",
+    "type_coercion.slt:162",
+    "type_coercion.slt:173",
+    "type_coercion.slt:184",
+    "type_coercion.slt:204",
+    "type_coercion.slt:223"
+  ],
+  "representative_files": [
+    {
+      "file": "type_coercion.slt",
+      "query_basic_cases": 16,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
