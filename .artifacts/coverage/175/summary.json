@@ -1,0 +1,104 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/175/sample-report.json",
+    ".artifacts/coverage/175/broad-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/175/broad-report.json"
+    ],
+    "cases": 43,
+    "classified_failures": [
+      {
+        "count": 28,
+        "reason": "result_mismatch"
+      },
+      {
+        "count": 13,
+        "reason": "invalid_json_contract"
+      }
+    ],
+    "failed_cases": 41,
+    "passed_cases": 2,
+    "runnable_cases": 43,
+    "scope": "broad",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 28,
+        "reason": "result_mismatch"
+      },
+      {
+        "count": 13,
+        "reason": "invalid_json_contract"
+      }
+    ]
+  },
+  "broad_cases": 43,
+  "classified_failures": [
+    {
+      "count": 28,
+      "reason": "result_mismatch"
+    },
+    {
+      "count": 13,
+      "reason": "invalid_json_contract"
+    }
+  ],
+  "failed_cases": 41,
+  "new_supported_patterns": [
+    "query:basic:datetime:dates"
+  ],
+  "new_todo_patterns": [],
+  "passed_cases": 2,
+  "round_id": "175",
+  "runnable_cases": 43,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/175/sample-report.json"
+    ],
+    "cases": 43,
+    "classified_failures": [
+      {
+        "count": 28,
+        "reason": "result_mismatch"
+      },
+      {
+        "count": 13,
+        "reason": "invalid_json_contract"
+      }
+    ],
+    "failed_cases": 41,
+    "passed_cases": 2,
+    "runnable_cases": 43,
+    "scope": "sample",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 28,
+        "reason": "result_mismatch"
+      },
+      {
+        "count": 13,
+        "reason": "invalid_json_contract"
+      }
+    ]
+  },
+  "sample_cases": 43,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "query:basic",
+    "query:basic:datetime:dates"
+  ],
+  "top_failure_reasons": [
+    {
+      "count": 28,
+      "reason": "result_mismatch"
+    },
+    {
+      "count": 13,
+      "reason": "invalid_json_contract"
+    }
+  ]
+}

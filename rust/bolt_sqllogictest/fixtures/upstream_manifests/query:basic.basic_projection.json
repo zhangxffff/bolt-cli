@@ -1,0 +1,57 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:projection",
+  "total_cases": 13,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_177",
+    "eligible_cases": 13,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "projection.slt:99",
+    "projection.slt:148",
+    "projection.slt:157",
+    "projection.slt:169",
+    "projection.slt:182",
+    "projection.slt:188",
+    "projection.slt:197",
+    "projection.slt:203",
+    "projection.slt:209",
+    "projection.slt:215",
+    "projection.slt:243",
+    "projection.slt:259",
+    "projection.slt:269"
+  ],
+  "broad_cases": [
+    "projection.slt:99",
+    "projection.slt:148",
+    "projection.slt:157",
+    "projection.slt:169",
+    "projection.slt:182",
+    "projection.slt:188",
+    "projection.slt:197",
+    "projection.slt:203",
+    "projection.slt:209",
+    "projection.slt:215",
+    "projection.slt:243",
+    "projection.slt:259",
+    "projection.slt:269"
+  ],
+  "representative_files": [
+    {
+      "file": "projection.slt",
+      "query_basic_cases": 13,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
