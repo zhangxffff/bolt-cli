@@ -1,0 +1,53 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:bitmap:bitmap_count",
+  "total_cases": 11,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_166",
+    "eligible_cases": 11,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/bitmap/bitmap_count.slt:18",
+    "spark/bitmap/bitmap_count.slt:23",
+    "spark/bitmap/bitmap_count.slt:28",
+    "spark/bitmap/bitmap_count.slt:33",
+    "spark/bitmap/bitmap_count.slt:41",
+    "spark/bitmap/bitmap_count.slt:48",
+    "spark/bitmap/bitmap_count.slt:55",
+    "spark/bitmap/bitmap_count.slt:63",
+    "spark/bitmap/bitmap_count.slt:71",
+    "spark/bitmap/bitmap_count.slt:79",
+    "spark/bitmap/bitmap_count.slt:87"
+  ],
+  "broad_cases": [
+    "spark/bitmap/bitmap_count.slt:18",
+    "spark/bitmap/bitmap_count.slt:23",
+    "spark/bitmap/bitmap_count.slt:28",
+    "spark/bitmap/bitmap_count.slt:33",
+    "spark/bitmap/bitmap_count.slt:41",
+    "spark/bitmap/bitmap_count.slt:48",
+    "spark/bitmap/bitmap_count.slt:55",
+    "spark/bitmap/bitmap_count.slt:63",
+    "spark/bitmap/bitmap_count.slt:71",
+    "spark/bitmap/bitmap_count.slt:79",
+    "spark/bitmap/bitmap_count.slt:87"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/bitmap/bitmap_count.slt",
+      "query_basic_cases": 11,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

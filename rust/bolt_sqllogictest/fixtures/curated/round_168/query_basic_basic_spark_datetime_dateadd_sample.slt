@@ -1,0 +1,29 @@
+query D
+SELECT dateadd('2016-07-30'::date, 1::int);
+----
+2016-07-31
+
+query D
+SELECT dateadd('2016-07-30'::date, 0::int);
+----
+2016-07-30
+
+query D
+SELECT dateadd('2016-07-30'::date, -5::int);
+----
+2016-07-25
+
+query D
+SELECT dateadd(NULL::date, 1::int);
+----
+NULL
+
+query D
+SELECT dateadd('2016-07-30'::date, NULL::int);
+----
+NULL
+
+query D
+SELECT dateadd(NULL::date, NULL::int);
+----
+NULL

@@ -1,0 +1,43 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:datetime:dateadd",
+  "total_cases": 6,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_168",
+    "eligible_cases": 6,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/datetime/dateadd.slt:28",
+    "spark/datetime/dateadd.slt:33",
+    "spark/datetime/dateadd.slt:40",
+    "spark/datetime/dateadd.slt:46",
+    "spark/datetime/dateadd.slt:51",
+    "spark/datetime/dateadd.slt:56"
+  ],
+  "broad_cases": [
+    "spark/datetime/dateadd.slt:28",
+    "spark/datetime/dateadd.slt:33",
+    "spark/datetime/dateadd.slt:40",
+    "spark/datetime/dateadd.slt:46",
+    "spark/datetime/dateadd.slt:51",
+    "spark/datetime/dateadd.slt:56"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/datetime/dateadd.slt",
+      "query_basic_cases": 6,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

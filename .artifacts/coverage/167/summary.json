@@ -1,0 +1,104 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/167/sample-report.json",
+    ".artifacts/coverage/167/broad-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/167/broad-report.json"
+    ],
+    "cases": 9,
+    "classified_failures": [
+      {
+        "count": 3,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 3,
+        "reason": "result_mismatch"
+      }
+    ],
+    "failed_cases": 6,
+    "passed_cases": 3,
+    "runnable_cases": 9,
+    "scope": "broad",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 3,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 3,
+        "reason": "result_mismatch"
+      }
+    ]
+  },
+  "broad_cases": 9,
+  "classified_failures": [
+    {
+      "count": 3,
+      "reason": "invalid_json_contract"
+    },
+    {
+      "count": 3,
+      "reason": "result_mismatch"
+    }
+  ],
+  "failed_cases": 6,
+  "new_supported_patterns": [
+    "query:basic:spark:math:hex"
+  ],
+  "new_todo_patterns": [],
+  "passed_cases": 3,
+  "round_id": "167",
+  "runnable_cases": 9,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/167/sample-report.json"
+    ],
+    "cases": 9,
+    "classified_failures": [
+      {
+        "count": 3,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 3,
+        "reason": "result_mismatch"
+      }
+    ],
+    "failed_cases": 6,
+    "passed_cases": 3,
+    "runnable_cases": 9,
+    "scope": "sample",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 3,
+        "reason": "invalid_json_contract"
+      },
+      {
+        "count": 3,
+        "reason": "result_mismatch"
+      }
+    ]
+  },
+  "sample_cases": 9,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "query:basic",
+    "query:basic:spark:math:hex"
+  ],
+  "top_failure_reasons": [
+    {
+      "count": 3,
+      "reason": "invalid_json_contract"
+    },
+    {
+      "count": 3,
+      "reason": "result_mismatch"
+    }
+  ]
+}
