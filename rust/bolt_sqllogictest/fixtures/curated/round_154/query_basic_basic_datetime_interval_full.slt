@@ -1,0 +1,453 @@
+query TT
+select
+  arrow_typeof(interval '5 months'),
+  arrow_typeof(interval '5 days 3 nanoseconds')
+----
+Interval(MonthDayNano) Interval(MonthDayNano)
+
+query ?
+select interval '5' years
+----
+60 mons
+
+query ?
+select interval '5' year
+----
+60 mons
+
+query ?
+select interval '5' month
+----
+5 mons
+
+query ?
+select interval '5' months
+----
+5 mons
+
+query ?
+select interval '5' week
+----
+35 days
+
+query ?
+select interval '5' day
+----
+5 days
+
+query ?
+select interval '5' hour
+----
+5 hours
+
+query ?
+select interval '5' hours
+----
+5 hours
+
+query ?
+select interval '5' minute
+----
+5 mins
+
+query ?
+select interval '5' second
+----
+5.000000000 secs
+
+query ?
+select interval '5' millisecond
+----
+0.005000000 secs
+
+query ?
+select interval '5' milliseconds
+----
+0.005000000 secs
+
+query ?
+select interval '5' microsecond
+----
+0.000005000 secs
+
+query ?
+select interval '5' microseconds
+----
+0.000005000 secs
+
+query ?
+select interval '5' nanosecond
+----
+0.000000005 secs
+
+query ?
+select interval '5' nanoseconds
+----
+0.000000005 secs
+
+query ?
+select interval '5 YEAR'
+----
+60 mons
+
+query ?
+select interval '5 MONTH'
+----
+5 mons
+
+query ?
+select interval '5 WEEK'
+----
+35 days
+
+query ?
+select interval '5 DAY'
+----
+5 days
+
+query ?
+select interval '5 HOUR'
+----
+5 hours
+
+query ?
+select interval '5 HOURS'
+----
+5 hours
+
+query ?
+select interval '5 MINUTE'
+----
+5 mins
+
+query ?
+select interval '5 SECOND'
+----
+5.000000000 secs
+
+query ?
+select interval '5 SECONDS'
+----
+5.000000000 secs
+
+query ?
+select interval '5 MILLISECOND'
+----
+0.005000000 secs
+
+query ?
+select interval '5 MILLISECONDS'
+----
+0.005000000 secs
+
+query ?
+select interval '5 MICROSECOND'
+----
+0.000005000 secs
+
+query ?
+select interval '5 MICROSECONDS'
+----
+0.000005000 secs
+
+query ?
+select interval '5 NANOSECOND'
+----
+0.000000005 secs
+
+query ?
+select interval '5 NANOSECONDS'
+----
+0.000000005 secs
+
+query ?
+select interval '5 YEAR 5 MONTH 5 DAY 5 HOUR 5 MINUTE 5 SECOND 5 MILLISECOND 5 MICROSECOND 5 NANOSECOND'
+----
+65 mons 5 days 5 hours 5 mins 5.005005005 secs
+
+query ?
+select interval '1 year' + interval '1 month' + interval '1 day' + interval '1 hour' + interval '1 minute' + interval '1 second' + interval '1 millisecond' + interval '1 microsecond' + interval '1 nanosecond'
+----
+13 mons 1 days 1 hours 1 mins 1.001001001 secs
+
+query ?
+select interval '1 month' - interval '1 day';
+----
+1 mons -1 days
+
+query ?
+select interval '1 month' - interval '1 day' - interval '1 hour';
+----
+1 mons -1 days -1 hours
+
+query ?
+select interval '1 year' - interval '1 month' - interval '1 day' - interval '1 hour' - interval '1 minute' - interval '1 second' - interval '1 millisecond' - interval '1 microsecond' - interval '1 nanosecond'
+----
+11 mons -1 days -1 hours -1 mins -1.001001001 secs
+
+query ?
+select -interval '1 month' + interval '1 day' + interval '1 hour';
+----
+-1 mons 1 days 1 hours
+
+query ?
+select -interval '1 year' - interval '1 month' - interval '1 day' - interval '1 hour' - interval '1 minute' - interval '1 second' - interval '1 millisecond' - interval '1 microsecond' - interval '1 nanosecond'
+----
+-13 mons -1 days -1 hours -1 mins -1.001001001 secs
+
+query D
+select interval 1 month + interval 1 day + '2012-01-01'::date;
+----
+2012-02-02
+
+query D
+select interval 1 year +  interval 1 month + interval 1 day + '2012-01-01'::date
+----
+2013-02-02
+
+query D
+select interval 1 year - interval 1 month + interval 1 day + '2012-01-01'::date
+----
+2012-12-02
+
+query TT
+select
+  arrow_typeof('5 months'::interval),
+  arrow_typeof('5 days 3 nanoseconds'::interval)
+----
+Interval(MonthDayNano) Interval(MonthDayNano)
+
+query TT
+select
+  arrow_typeof(cast ('5 months' as interval)),
+  arrow_typeof(cast ('5 days 3 nanoseconds' as interval))
+----
+Interval(MonthDayNano) Interval(MonthDayNano)
+
+query D
+select '1980-01-01'::date + interval '1 day'
+----
+1980-01-02
+
+query P
+select '1980-01-01'::timestamp + interval '1 day'
+----
+1980-01-02T00:00:00
+
+query D
+select '1980-01-01'::date - interval '1 day'
+----
+1979-12-31
+
+query P
+select '1980-01-01'::timestamp - interval '1 day'
+----
+1979-12-31T00:00:00
+
+query D
+select d + interval '1 day' from t;
+----
+1980-01-02
+1990-10-02
+1980-01-03
+
+query P
+select ts + interval '1 day' from t;
+----
+2000-01-02T00:00:00
+2000-01-02T12:11:10
+2000-02-02T00:00:00
+
+query D
+select d - interval '1 day' from t;
+----
+1979-12-31
+1990-09-30
+1980-01-01
+
+query P
+select ts - interval '1 day' from t;
+----
+1999-12-31T00:00:00
+1999-12-31T12:11:10
+2000-01-31T00:00:00
+
+query D
+select '1980-01-01'::date + i from t;
+----
+1980-02-01
+1980-01-02
+1980-01-01
+
+query P
+select '1980-01-01T12:00:00'::timestamp + i from t;
+----
+1980-02-01T12:00:00
+1980-01-02T12:00:00
+1980-01-01T12:01:00
+
+query D
+select '1980-01-01'::date - i from t;
+----
+1979-12-01
+1979-12-31
+1980-01-01
+
+query P
+select '1980-01-01T12:00:00'::timestamp - i from t;
+----
+1979-12-01T12:00:00
+1979-12-31T12:00:00
+1980-01-01T11:59:00
+
+query D
+select d + i from t;
+----
+1980-02-01
+1990-10-02
+1980-01-02
+
+query P
+select ts + i from t;
+----
+2000-02-01T00:00:00
+2000-01-02T12:11:10
+2000-02-01T00:01:00
+
+query D
+select d - i from t;
+----
+1979-12-01
+1990-09-30
+1980-01-02
+
+query P
+select ts - i from t;
+----
+1999-12-01T00:00:00
+1999-12-31T12:11:10
+2000-01-31T23:59:00
+
+query D
+select '1 month'::interval + '1980-01-01'::date;
+----
+1980-02-01
+
+query P
+select '1 month'::interval + '1980-01-01T12:00:00'::timestamp;
+----
+1980-02-01T12:00:00
+
+query D
+select i + d from t;
+----
+1980-02-01
+1990-10-02
+1980-01-02
+
+query P
+select i + ts from t;
+----
+2000-02-01T00:00:00
+2000-01-02T12:11:10
+2000-02-01T00:01:00
+
+query ?
+select interval '1s'
+----
+1.000000000 secs
+
+query ?
+select '1s'::interval
+----
+1.000000000 secs
+
+query ?
+select interval'1sec'
+----
+1.000000000 secs
+
+query ?
+select interval '1ms'
+----
+0.001000000 secs
+
+query ?
+select interval '1 y' + interval '1 year'
+----
+24 mons
+
+query D
+select '1 month'::interval + d from t;
+----
+1980-02-01
+1990-11-01
+1980-02-02
+
+query P
+select '1 month'::interval + ts from t;
+----
+2000-02-01T00:00:00
+2000-02-01T12:11:10
+2000-03-01T00:00:00
+
+query ?
+select interval '5 day 1' hour
+----
+5 days 1 hours
+
+query ?
+select interval '5 day 0' hour
+----
+5 days
+
+query D
+select interval '1 month' + '2012-01-01'::date;
+----
+2012-02-01
+
+query BBBBBB
+select
+    i is distinct from null,
+    i is distinct from (interval '1 month'),
+    i is distinct from i,
+    i is not distinct from null,
+    i is not distinct from (interval '1 day'),
+    i is not distinct from i
+from t;
+----
+true false false false false true
+true true false false true true
+true true false false false true
+
+query BBBBBB
+select i = i, i != i, i < i, i <= i, i > i, i >= i from t;
+----
+true false false true false true
+true false false true false true
+true false false true false true
+
+query BBBBBB
+select
+    (interval '1 day') = i,
+    (interval '1 day') != i,
+    i < (interval '1 day'),
+    i <= (interval '1 day'),
+    i > (interval '1 day'),
+    i >= (interval '1 day')
+from t;
+----
+false true false false true true
+true false false true false true
+false true true true false false
+
+query BBBBBB
+select
+    (interval '1 day') = (interval '1 day'),
+    (interval '1 month') != (interval '1 day'),
+    (interval '1 minute') < (interval '1 day'),
+    (interval '1 hour') <= (interval '1 day'),
+    (interval '1 year') > (interval '1 day'),
+    (interval '1 day') >= (interval '1 day');
+----
+true true true true true true
