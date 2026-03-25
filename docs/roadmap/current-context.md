@@ -7,6 +7,8 @@ Captured at: 2026-03-24 UTC
 - Engine and Conan provider repo: `~/Workspace/bolt`
 - The DataFusion-to-Bolt-compatible Substrait rewrite/lowering layer belongs in `bolt-cli`, not in `bolt`.
 - If a rewritten plan is still unsupported by canonical `bolt`, that gap should be recorded as optional follow-up support instead of widening the mainline contract silently.
+- The latest completed full ClickBench ledger is `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json` with `20 pass`, `12 converter_gap`, and `11 runtime_gap`.
+- The current uncommitted ClickBench rewrite checkpoint already advances `q2` and `q18` to pass and shifts `q27/q28/q29/q37` into clearly Bolt-side residuals; `q39` is still a generic `-11` until it has its own minimal repro.
 - Stage `02` is closed as a Parquet-only MVP.
 - Stage `03A` is implemented locally: the ClickBench harness now supports both seed and full-corpus baseline generation.
 - Stage `03.6` is implemented locally: the ClickBench ledger now exposes a stable `repair_priority` queue that makes the aggregate and filter repair fronts explicit.
@@ -193,11 +195,15 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
   - `q2`
 - Verified full-corpus baseline:
   - total queries: `43`
-  - current bucket counts: `38 compatibility_gap`, `5 runtime_gap`
-  - no current passes yet
-  - current repair fronts:
-    - rank `1`: aggregate-driven `compatibility_gap` via `unsupported_rel.aggregate`
-    - rank `2`: `equal` / `not_equal` / `like` driven `runtime_gap`
+  - latest completed ledger artifact: `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json`
+  - completed bucket counts: `20 pass`, `12 converter_gap`, `11 runtime_gap`
+  - post-ledger targeted reruns after the current rewrite checkpoint now show:
+    - `q2`, `q18`: pass
+    - `q27`, `q28`: Bolt `HAVING COUNT(*) > const` execution crash
+    - `q29`: Bolt constant-wrapping crash
+    - `q37`: Bolt cast special-form crash
+    - `q9`, `q32`: Bolt aggregate residuals
+    - `q1`, `q7`, `q19`, `q20`, `q21`, `q22`, `q23`, `q34`, `q35`, `q36`, `q39`, `q40`, `q41`, `q42`: generic Bolt-side `-11` residuals pending per-query crash classification
   - explicit `frontend_gap` rule:
     - preserve `category=frontend_gap` when emitted directly
     - otherwise infer `frontend_gap` only when `status=error`, `planner=datafusion-substrait`, `category` is absent, and `message` starts with `failed to plan SQL `

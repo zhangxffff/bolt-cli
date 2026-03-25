@@ -5,6 +5,7 @@ add_library(
   cli/HelperClient.cpp
   cli/HelperResponse.cpp
   runtime/BoltRuntime.cpp
+  substrait_rewrite/PlanRewriter.cpp
   substrait_compat/Diagnostics.cpp
   substrait_compat/Validator.cpp
 )

@@ -1,8 +1,14 @@
 use std::path::Path;
+use std::sync::Arc;
 
-use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
-use datafusion::prelude::{ParquetReadOptions, SessionContext};
+use base64::Engine;
+use datafusion::execution::SessionStateBuilder;
+use datafusion::functions::datetime::date_part;
+use datafusion::logical_expr::expr::ScalarFunction;
+use datafusion::logical_expr::planner::{ExprPlanner, PlannerResult};
+use datafusion::logical_expr::Expr;
+use datafusion::prelude::{ParquetReadOptions, SessionConfig, SessionContext};
 use datafusion_substrait::logical_plan::producer::to_substrait_plan;
 use prost::Message;
 use serde::{Deserialize, Serialize};
@@ -31,6 +37,17 @@ pub struct HelperResponse<'a> {
     pub substrait_plan_base64: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub substrait_plan_json: Option<serde_json::Value>,
+}
+
+#[derive(Debug, Default)]
+struct SparkHelperPlanner;
+
+impl ExprPlanner for SparkHelperPlanner {
+    fn plan_extract(&self, args: Vec<Expr>) -> datafusion::error::Result<PlannerResult<Vec<Expr>>> {
+        Ok(PlannerResult::Planned(Expr::ScalarFunction(
+            ScalarFunction::new_udf(date_part(), args),
+        )))
+    }
 }
 
 fn detect_table_format(path: &str) -> Result<&str, String> {
@@ -77,7 +94,18 @@ async fn register_tables(ctx: &SessionContext, request: &HelperRequest) -> Resul
 }
 
 fn make_session_context() -> Result<SessionContext, String> {
-    let mut ctx = SessionContext::new();
+    let mut config = SessionConfig::new();
+    config.options_mut().execution.parquet.binary_as_string = true;
+
+    let mut state_builder = SessionStateBuilder::new()
+        .with_config(config)
+        .with_default_features();
+    state_builder
+        .expr_planners()
+        .get_or_insert_with(Vec::new)
+        .insert(0, Arc::new(SparkHelperPlanner));
+
+    let mut ctx = SessionContext::new_with_state(state_builder.build());
     datafusion_spark::register_all(&mut ctx)
         .map_err(|error| format!("failed to register spark functions: {error}"))?;
     Ok(ctx)
@@ -99,8 +127,12 @@ pub async fn handle_request_json(input: &str) -> Result<String, String> {
         .map_err(|error| format!("failed to optimize SQL '{}': {error}", request.sql))?;
     let logical_plan_text = format!("{logical_plan}");
 
-    let substrait_plan = to_substrait_plan(&logical_plan, &ctx.state())
-        .map_err(|error| format!("failed to convert SQL '{}' to Substrait: {error}", request.sql))?;
+    let substrait_plan = to_substrait_plan(&logical_plan, &ctx.state()).map_err(|error| {
+        format!(
+            "failed to convert SQL '{}' to Substrait: {error}",
+            request.sql
+        )
+    })?;
     let substrait_plan_base64 = STANDARD.encode(substrait_plan.as_ref().encode_to_vec());
     let substrait_plan_json = if request.dump_substrait {
         Some(
@@ -135,24 +167,43 @@ mod tests {
     use serde_json::Value;
     use tempfile::TempDir;
 
-    use super::handle_request_json;
+    use super::{handle_request_json, make_session_context};
 
     async fn make_test_parquet() -> (TempDir, String) {
         let temp_dir = TempDir::new().expect("temp dir should be created");
         let path = temp_dir.path().join("data.parquet");
-        let schema = Arc::new(Schema::new(vec![Field::new("value", DataType::Int32, true)]));
-        let batch = RecordBatch::try_new(
-            schema,
-            vec![Arc::new(Int32Array::from(vec![1, 2, 3]))],
-        )
-        .expect("record batch should be built");
+        let schema = Arc::new(Schema::new(vec![Field::new(
+            "value",
+            DataType::Int32,
+            true,
+        )]));
+        let batch = RecordBatch::try_new(schema, vec![Arc::new(Int32Array::from(vec![1, 2, 3]))])
+            .expect("record batch should be built");
         let ctx = SessionContext::new();
-        let dataframe = ctx.read_batch(batch).expect("batch dataframe should be created");
+        let dataframe = ctx
+            .read_batch(batch)
+            .expect("batch dataframe should be created");
         dataframe
-            .write_parquet(path.to_str().expect("utf8 path"), DataFrameWriteOptions::new(), None)
+            .write_parquet(
+                path.to_str().expect("utf8 path"),
+                DataFrameWriteOptions::new(),
+                None,
+            )
             .await
             .expect("parquet should be written");
         (temp_dir, path.to_str().expect("utf8 path").to_string())
+    }
+
+    #[test]
+    fn enables_binary_as_string_for_clickbench_hits() {
+        let ctx = make_session_context().expect("session context should be built");
+        assert!(ctx
+            .state()
+            .config()
+            .options()
+            .execution
+            .parquet
+            .binary_as_string);
     }
 
     #[tokio::test]
@@ -168,8 +219,7 @@ mod tests {
         .await
         .expect("structured request should succeed");
 
-        let json: Value =
-            serde_json::from_str(&response).expect("response should be valid json");
+        let json: Value = serde_json::from_str(&response).expect("response should be valid json");
         assert_eq!("ok", json["status"]);
         assert_eq!("datafusion-substrait", json["planner"]);
         assert_eq!("SELECT 1", json["request"]["sql"]);
@@ -202,8 +252,7 @@ mod tests {
         .await
         .expect("parquet query should be planned");
 
-        let json: Value =
-            serde_json::from_str(&response).expect("response should be valid json");
+        let json: Value = serde_json::from_str(&response).expect("response should be valid json");
         assert!(json["logical_plan"]
             .as_str()
             .expect("logical_plan should be a string")
@@ -242,8 +291,7 @@ mod tests {
         .await
         .expect("bit_count should be available in the helper planner");
 
-        let json: Value =
-            serde_json::from_str(&response).expect("response should be valid json");
+        let json: Value = serde_json::from_str(&response).expect("response should be valid json");
         assert_eq!("ok", json["status"]);
         assert!(json["logical_plan"]
             .as_str()
@@ -264,8 +312,7 @@ mod tests {
         .await
         .expect("shiftright should be available in the helper planner");
 
-        let json: Value =
-            serde_json::from_str(&response).expect("response should be valid json");
+        let json: Value = serde_json::from_str(&response).expect("response should be valid json");
         assert_eq!("ok", json["status"]);
         assert!(json["logical_plan"]
             .as_str()
@@ -286,8 +333,7 @@ mod tests {
         .await
         .expect("sha2 should be available in the helper planner");
 
-        let json: Value =
-            serde_json::from_str(&response).expect("response should be valid json");
+        let json: Value = serde_json::from_str(&response).expect("response should be valid json");
         assert_eq!("ok", json["status"]);
         assert!(json["logical_plan"]
             .as_str()
@@ -308,8 +354,7 @@ mod tests {
         .await
         .expect("rint should be available in the helper planner");
 
-        let json: Value =
-            serde_json::from_str(&response).expect("response should be valid json");
+        let json: Value = serde_json::from_str(&response).expect("response should be valid json");
         assert_eq!("ok", json["status"]);
         assert!(json["logical_plan"]
             .as_str()
@@ -317,4 +362,24 @@ mod tests {
             .contains("rint"));
     }
 
+    #[tokio::test]
+    async fn plans_spark_extract_queries() {
+        let response = handle_request_json(
+            r#"{
+                "version": 1,
+                "sql": "SELECT extract(minute FROM timestamp '2000-01-01T01:02:03Z')",
+                "dump_substrait": false,
+                "tables": []
+            }"#,
+        )
+        .await
+        .expect("extract should be available in the helper planner");
+
+        let json: Value = serde_json::from_str(&response).expect("response should be valid json");
+        assert_eq!("ok", json["status"]);
+        assert!(json["logical_plan"]
+            .as_str()
+            .expect("logical_plan should be a string")
+            .contains("date_part"));
+    }
 }

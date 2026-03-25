@@ -118,8 +118,10 @@ void validateRel(
       validateRel(rel.sort().input(), fmt::format("{}.sort.input", path), diagnostics);
       return;
     case ::substrait::Rel::kAggregate:
-      diagnostics.emplace_back(
-          unsupportedRelDiagnostic("aggregate", fmt::format("{}.aggregate", path)));
+      validateRel(
+          rel.aggregate().input(),
+          fmt::format("{}.aggregate.input", path),
+          diagnostics);
       return;
     case ::substrait::Rel::REL_TYPE_NOT_SET:
       diagnostics.emplace_back(

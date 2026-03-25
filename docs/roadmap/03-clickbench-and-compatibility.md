@@ -28,13 +28,13 @@ The repair strategy for this stage is now rewrite-first: DataFusion-specific Sub
 | Write Scope | `docs/roadmap/03-clickbench-and-compatibility.md`; `benchmarks/clickbench/*` |
 | Dependencies | `02`; parallel with `04` |
 | Started At | 2026-03-24 UTC |
-| Last Updated At | 2026-03-24 UTC |
+| Last Updated At | 2026-03-25 UTC |
 | Completed At | TBD |
 | Changed Files | `benchmarks/clickbench/clickbench.py`; `benchmarks/clickbench/tests/test_clickbench.py`; `docs/roadmap/03-clickbench-and-compatibility.md` |
-| Commands Run | `python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'`; `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`; `python3 benchmarks/clickbench/clickbench.py list`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries list`; `python3 benchmarks/clickbench/clickbench.py run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger-stage036.json`; `git diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md` |
-| Verification Result | passed for the Stage `03.1` / `03.5` contract freeze: the full-ledger payload now treats the current top-level and per-row JSON fields as a stable compatibility surface, and `frontend_gap` is only inferred for uncategorized DataFusion planner failures whose message starts with `failed to plan SQL `; the current full baseline remains `38 compatibility_gap`, `5 runtime_gap`, and `0 pass` |
+| Commands Run | `python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'`; `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`; `python3 benchmarks/clickbench/clickbench.py list`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries list`; `python3 benchmarks/clickbench/clickbench.py run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /home/zhangxffff/Workspace/bolt-cli/.artifacts/clickbench/fresh-full-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger-stage036.json`; `git diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md` |
+| Verification Result | passed for the Stage `03.1` / `03.5` contract freeze: the full-ledger payload now treats the current top-level and per-row JSON fields as a stable compatibility surface, and `frontend_gap` is only inferred for uncategorized DataFusion planner failures whose message starts with `failed to plan SQL `; the latest completed full baseline at `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json` records `43` queries total with `20 pass`, `12 converter_gap`, and `11 runtime_gap` |
 | Review Result | self-reviewed |
-| Next Action | use `summary.repair_priority` from the full-corpus ledger to drive the post-Stage `03` burn-down order, starting with aggregate support and then the `equal` / `not_equal` / `like` filter runtime gaps |
+| Next Action | finish the current rewrite checkpoint, refresh the full ledger, and then split the remaining ClickBench failures into Bolt-side work fronts for `HAVING COUNT(*) > const`, constant wrapping, cast special forms, and mixed-integer `eq` |
 
 ## Evidence And Verification
 - Local references:
@@ -87,11 +87,22 @@ The repair strategy for this stage is now rewrite-first: DataFusion-specific Sub
 - Verified against the local `hits.parquet` dataset:
   - seed mode still emits a 3-row ledger for `q0`, `q19`, and `q2`
   - full mode emits a 43-row ledger with top-level `corpus_mode`, `corpus_source`, `reference_commit`, `dataset`, `bolt_cli`, `generated_at`, and `results`
-  - the refreshed full-ledger baseline remains `43` queries total with `38 compatibility_gap`, `5 runtime_gap`, and `0 pass`
-  - the current full-corpus baseline is still dominated by `compatibility_gap` rows with `unsupported_rel.aggregate`, which is expected at the current Stage `02` validator/runtime boundary
-  - the full-ledger `summary.repair_priority` front now records:
-    - rank `1`: aggregate-driven `compatibility_gap` with diagnostic `unsupported_rel.aggregate` across query ids `0-18`, `20-22`, and `27-42` (`38` queries)
-    - rank `2`: `equal` / `not_equal` / `like` driven `runtime_gap` across query ids `19`, `23`, `24`, `25`, and `26` (`5` queries total; split as `equal -> [19]`, `like -> [23]`, `not_equal -> [24, 25, 26]`)
+  - the latest completed full-ledger baseline is recorded at `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json`
+  - that completed artifact records `43` queries total with:
+    - `20 pass`
+    - `12 converter_gap`
+    - `11 runtime_gap`
+  - the completed artifact therefore proves the rewrite path is materially reducing ClickBench failures, but it is not the final residual classification
+  - after the current uncommitted rewrite checkpoint, targeted reruns show:
+    - `q2` and `q18` now pass
+    - `q27` and `q28` are no longer blocked by missing scalar function mapping; they now crash in Bolt execution when `HAVING COUNT(*) > const` is present
+    - `q29` is no longer blocked by `function id 0`; it now crashes in Bolt constant wrapping
+    - `q37` is no longer blocked by missing scalar function mapping; it now crashes in Bolt cast special-form construction
+    - `q39` still reruns as a generic Bolt-side `-11` and needs its own minimal repro before a narrower classification is safe to record
+  - the current dominant residual families are therefore:
+    - Bolt aggregate residuals: `q9`, `q32`
+    - Bolt execution/runtime crashes: `q27`, `q28`, `q29`, `q37`
+    - generic Bolt-side `-11` residuals that still need per-query crash classification: `q1`, `q7`, `q19`, `q20`, `q21`, `q22`, `q23`, `q34`, `q35`, `q36`, `q39`, `q40`, `q41`, `q42`
 
 ## Decision Log
 - Keep compatibility and benchmark work together so regressions are visible in one place.
@@ -151,8 +162,13 @@ Current decision:
   - `equal` / `not_equal` / `like` driven `runtime_gap`
 - Feed this queue into the post-Stage `03` implementation plan instead of relying on ad hoc query sampling.
 Current baseline:
-- `summary.repair_priority[0]` is the aggregate front with `38` queries and diagnostic `unsupported_rel.aggregate`.
-- `summary.repair_priority[1]` is the runtime filter front with `5` queries split as `equal -> [19]`, `like -> [23]`, and `not_equal -> [24, 25, 26]`.
+- the latest completed full ledger is the `20 pass / 23 fail` artifact at `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json`.
+- the current rewrite checkpoint has already shifted several former rewrite failures into canonical Bolt residuals, so the next repair queue is:
+  - priority `1`: Bolt `HAVING COUNT(*) > const` crash (`q27`, `q28`)
+  - priority `2`: Bolt constant wrapping crash (`q29`)
+  - priority `3`: Bolt cast special-form crash (`q37`)
+  - priority `4`: Bolt aggregate residuals (`q9`, `q32`)
+  - priority `5`: remaining generic Bolt-side `-11` residuals (`q1`, `q7`, `q19`, `q20`, `q21`, `q22`, `q23`, `q34`, `q35`, `q36`, `q39`, `q40`, `q41`, `q42`)
 
 ### 03.7 Record optional post-rewrite gaps
 - When a DataFusion-shaped query can be lowered into a Bolt-compatible Substrait candidate, try that rewrite in `bolt-cli` first.

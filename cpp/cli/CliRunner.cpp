@@ -33,6 +33,7 @@
 #include "runtime/BoltRuntime.h"
 #include "substrait_compat/Diagnostics.h"
 #include "substrait_compat/Validator.h"
+#include "substrait_rewrite/PlanRewriter.h"
 #include "bolt/common/base/Exceptions.h"
 #include "bolt/common/encode/Base64.h"
 #include "bolt/substrait/proto/substrait/plan.pb.h"
@@ -224,6 +225,7 @@ int CliRunner::run(const std::vector<std::string>& argv) const {
       }
 
       try {
+        substrait_rewrite::PlanRewriter::rewrite(plan);
         substrait_compat::CompatibilityValidator validator;
         const auto diagnostics = validator.validate(plan);
         if (!diagnostics.empty()) {
