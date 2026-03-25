@@ -1,0 +1,35 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:create_external_table",
+  "total_cases": 2,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_244",
+    "eligible_cases": 2,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "create_external_table.slt:106",
+    "create_external_table.slt:125"
+  ],
+  "broad_cases": [
+    "create_external_table.slt:106",
+    "create_external_table.slt:125"
+  ],
+  "representative_files": [
+    {
+      "file": "create_external_table.slt",
+      "query_error_cases": 2,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

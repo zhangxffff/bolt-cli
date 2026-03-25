@@ -56,6 +56,22 @@ Patterns should be recorded here quickly instead of blocking additional coverage
 - What would unblock it:
   - Align result rendering for create-function-related failures with upstream sqllogictest expectations.
 
+### Pattern: `query:error:create_external_table.invalid_json_contract_residual`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `1` remaining case in Round `244`
+- Representative files:
+  - `create_external_table.slt`
+- Representative cases:
+  - remaining `query error` case in `create_external_table.slt`
+- Stable failure category: `unknown_error`
+- Stable diagnostic or reason: `invalid_json_contract`
+- Why deferred:
+  - Round `244` already unlocked one of the two `query error` cases in this file.
+  - The remaining case still depends on setup or error-contract behavior outside the thin one-shot runner's high-yield path.
+- What would unblock it:
+  - Normalize CLI/helper error JSON for external-table setup failures, or add a more explicit setup-aware rewrite for this file family.
+
 ### Pattern: `query:error:type_coercion.invalid_json_contract_residual`
 - Status: `todo_optional_gap`
 - First recorded: `2026-03-25`

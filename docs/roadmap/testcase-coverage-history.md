@@ -4952,6 +4952,128 @@ Use this template for every new round:
   - `.artifacts/coverage/238/summary.json`
   - `.artifacts/coverage/238/sample-report.json`
   - `.artifacts/coverage/238/broad-report.json`
+### Round `239`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:spark:array:slice`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_spark_array_slice.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_spark_array_slice.json)
+- Sample cases: `3`
+- Broad cases: `3`
+- Runnable cases: `3`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:spark:array:slice within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 239-244 support query:error (+12 pass, +13 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/239/summary.json`
+  - `.artifacts/coverage/239/sample-report.json`
+  - `.artifacts/coverage/239/broad-report.json`
+### Round `240`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:ident_normalization`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_ident_normalization.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_ident_normalization.json)
+- Sample cases: `2`
+- Broad cases: `2`
+- Runnable cases: `2`
+- Passed cases: `2`
+- New passes this round: `2`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:ident_normalization within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 239-244 support query:error (+12 pass, +13 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/240/summary.json`
+  - `.artifacts/coverage/240/sample-report.json`
+  - `.artifacts/coverage/240/broad-report.json`
+### Round `241`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:spark:datetime:date_part`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_spark_datetime_date_part.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_spark_datetime_date_part.json)
+- Sample cases: `2`
+- Broad cases: `2`
+- Runnable cases: `2`
+- Passed cases: `2`
+- New passes this round: `2`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:spark:datetime:date_part within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 239-244 support query:error (+12 pass, +13 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/241/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/241/summary.json`
+  - `.artifacts/coverage/241/sample-report.json`
+  - `.artifacts/coverage/241/broad-report.json`
+### Round `242`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:spark:datetime:time_trunc`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_spark_datetime_time_trunc.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_spark_datetime_time_trunc.json)
+- Sample cases: `2`
+- Broad cases: `2`
+- Runnable cases: `2`
+- Passed cases: `2`
+- New passes this round: `2`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:spark:datetime:time_trunc within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 239-244 support query:error (+12 pass, +13 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/242/summary.json`
+  - `.artifacts/coverage/242/sample-report.json`
+  - `.artifacts/coverage/242/broad-report.json`
+### Round `243`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:spark:datetime:trunc`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_spark_datetime_trunc.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_spark_datetime_trunc.json)
+- Sample cases: `2`
+- Broad cases: `2`
+- Runnable cases: `2`
+- Passed cases: `2`
+- New passes this round: `2`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:spark:datetime:trunc within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 239-244 support query:error (+12 pass, +13 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/243/summary.json`
+  - `.artifacts/coverage/243/sample-report.json`
+  - `.artifacts/coverage/243/broad-report.json`
+### Round `244`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:create_external_table`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_create_external_table.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_create_external_table.json)
+- Sample cases: `2`
+- Broad cases: `2`
+- Runnable cases: `2`
+- Passed cases: `1`
+- New passes this round: `1`
+- Failed cases: `1`
+- Classified failures: `1`
+- Skipped cases: `0`
+- New supported patterns: `query:error:create_external_table within `query:error``
+- New TODO patterns: `query:error:create_external_table.invalid_json_contract_residual`
+- Top failure reasons: `invalid_json_contract (1)`
+- Related commit: `feat: coverage rounds 239-244 support query:error (+12 pass, +13 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/244/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/244/summary.json`
+  - `.artifacts/coverage/244/sample-report.json`
+  - `.artifacts/coverage/244/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

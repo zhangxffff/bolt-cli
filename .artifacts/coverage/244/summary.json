@@ -1,0 +1,82 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/244/sample-report.json",
+    ".artifacts/coverage/244/broad-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/244/broad-report.json"
+    ],
+    "cases": 2,
+    "classified_failures": [
+      {
+        "count": 1,
+        "reason": "invalid_json_contract"
+      }
+    ],
+    "failed_cases": 1,
+    "passed_cases": 1,
+    "runnable_cases": 2,
+    "scope": "broad",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 1,
+        "reason": "invalid_json_contract"
+      }
+    ]
+  },
+  "broad_cases": 2,
+  "classified_failures": [
+    {
+      "count": 1,
+      "reason": "invalid_json_contract"
+    }
+  ],
+  "failed_cases": 1,
+  "new_supported_patterns": [
+    "query:error:create_external_table"
+  ],
+  "new_todo_patterns": [
+    "query:error:create_external_table.invalid_json_contract_residual"
+  ],
+  "passed_cases": 1,
+  "round_id": "244",
+  "runnable_cases": 2,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/244/sample-report.json"
+    ],
+    "cases": 2,
+    "classified_failures": [
+      {
+        "count": 1,
+        "reason": "invalid_json_contract"
+      }
+    ],
+    "failed_cases": 1,
+    "passed_cases": 1,
+    "runnable_cases": 2,
+    "scope": "sample",
+    "skipped_cases": 0,
+    "top_failure_reasons": [
+      {
+        "count": 1,
+        "reason": "invalid_json_contract"
+      }
+    ]
+  },
+  "sample_cases": 2,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "query:error",
+    "query:error:create_external_table"
+  ],
+  "top_failure_reasons": [
+    {
+      "count": 1,
+      "reason": "invalid_json_contract"
+    }
+  ]
+}
