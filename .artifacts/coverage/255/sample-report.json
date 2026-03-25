@@ -1,0 +1,69 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_255/query_error_error_union_full.slt",
+  "summary": {
+    "total_cases": 1,
+    "passed_cases": 1,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 1,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_255/query_error_error_union_full.slt",
+      "line_number": 1,
+      "sql": "SELECT make_array(2) x UNION ALL SELECT make_array(now()) x;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to optimize SQL 'SELECT make_array(2) x UNION ALL SELECT make_array(now()) x;': type_coercion\ncaused by\nError during planning: Incompatible inputs for Union: Previous inputs were of type List(Int64), but got incompatible type List(Timestamp(ns)) on column 'x'",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_255/query_error_error_union_full.slt",
+      "summary": {
+        "total_cases": 1,
+        "passed_cases": 1,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 1,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_255/query_error_error_union_full.slt",
+          "line_number": 1,
+          "sql": "SELECT make_array(2) x UNION ALL SELECT make_array(now()) x;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to optimize SQL 'SELECT make_array(2) x UNION ALL SELECT make_array(now()) x;': type_coercion\ncaused by\nError during planning: Incompatible inputs for Union: Previous inputs were of type List(Int64), but got incompatible type List(Timestamp(ns)) on column 'x'",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+query error Error during planning: Failed to coerce arguments to satisfy a call to 'factorial' function
+SELECT factorial(5::BIGINT);

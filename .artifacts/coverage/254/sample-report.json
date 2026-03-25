@@ -1,0 +1,69 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_254/query_error_error_spark_math_factorial_full.slt",
+  "summary": {
+    "total_cases": 1,
+    "passed_cases": 1,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 1,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_254/query_error_error_spark_math_factorial_full.slt",
+      "line_number": 1,
+      "sql": "SELECT factorial(5::BIGINT);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT factorial(5::BIGINT);': Error during planning: Failed to coerce arguments to satisfy a call to 'factorial' function: coercion from Int64 to the signature Exact([Int32]) failed No function matches the given name and argument types 'factorial(Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tfactorial(Int32)",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_254/query_error_error_spark_math_factorial_full.slt",
+      "summary": {
+        "total_cases": 1,
+        "passed_cases": 1,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 1,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_254/query_error_error_spark_math_factorial_full.slt",
+          "line_number": 1,
+          "sql": "SELECT factorial(5::BIGINT);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT factorial(5::BIGINT);': Error during planning: Failed to coerce arguments to satisfy a call to 'factorial' function: coercion from Int64 to the signature Exact([Int32]) failed No function matches the given name and argument types 'factorial(Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tfactorial(Int32)",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}
