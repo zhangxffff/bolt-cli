@@ -1,0 +1,69 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:window",
+  "total_cases": 19,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_196",
+    "eligible_cases": 19,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "window.slt:2583",
+    "window.slt:2592",
+    "window.slt:3728",
+    "window.slt:3731",
+    "window.slt:3819",
+    "window.slt:3824",
+    "window.slt:3829",
+    "window.slt:3858",
+    "window.slt:3871",
+    "window.slt:4960",
+    "window.slt:4963",
+    "window.slt:4966",
+    "window.slt:4969",
+    "window.slt:4984",
+    "window.slt:4997",
+    "window.slt:5847",
+    "window.slt:5855",
+    "window.slt:5863",
+    "window.slt:5872"
+  ],
+  "broad_cases": [
+    "window.slt:2583",
+    "window.slt:2592",
+    "window.slt:3728",
+    "window.slt:3731",
+    "window.slt:3819",
+    "window.slt:3824",
+    "window.slt:3829",
+    "window.slt:3858",
+    "window.slt:3871",
+    "window.slt:4960",
+    "window.slt:4963",
+    "window.slt:4966",
+    "window.slt:4969",
+    "window.slt:4984",
+    "window.slt:4997",
+    "window.slt:5847",
+    "window.slt:5855",
+    "window.slt:5863",
+    "window.slt:5872"
+  ],
+  "representative_files": [
+    {
+      "file": "window.slt",
+      "query_error_cases": 19,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "pattern_id": "query:rowsort",
+  "subpattern_id": "query:rowsort:select",
+  "total_cases": 11,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_full_round_201",
+    "eligible_cases": 11,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "select.slt:92",
+    "select.slt:465",
+    "select.slt:472",
+    "select.slt:824",
+    "select.slt:834",
+    "select.slt:886",
+    "select.slt:1007",
+    "select.slt:1014",
+    "select.slt:1021",
+    "select.slt:1028",
+    "select.slt:1057"
+  ],
+  "broad_cases": [
+    "select.slt:92",
+    "select.slt:465",
+    "select.slt:472",
+    "select.slt:824",
+    "select.slt:834",
+    "select.slt:886",
+    "select.slt:1007",
+    "select.slt:1014",
+    "select.slt:1021",
+    "select.slt:1028",
+    "select.slt:1057"
+  ],
+  "representative_files": [
+    {
+      "file": "select.slt",
+      "rowsort_cases": 11,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first rowsort round using full-file sample/broad parity for rapid looping."
+  }
+}

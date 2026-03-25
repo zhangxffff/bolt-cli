@@ -1,0 +1,63 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:type_coercion",
+  "total_cases": 16,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_198",
+    "eligible_cases": 16,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "type_coercion.slt:46",
+    "type_coercion.slt:50",
+    "type_coercion.slt:106",
+    "type_coercion.slt:110",
+    "type_coercion.slt:136",
+    "type_coercion.slt:242",
+    "type_coercion.slt:267",
+    "type_coercion.slt:270",
+    "type_coercion.slt:273",
+    "type_coercion.slt:276",
+    "type_coercion.slt:279",
+    "type_coercion.slt:291",
+    "type_coercion.slt:294",
+    "type_coercion.slt:297",
+    "type_coercion.slt:300",
+    "type_coercion.slt:303"
+  ],
+  "broad_cases": [
+    "type_coercion.slt:46",
+    "type_coercion.slt:50",
+    "type_coercion.slt:106",
+    "type_coercion.slt:110",
+    "type_coercion.slt:136",
+    "type_coercion.slt:242",
+    "type_coercion.slt:267",
+    "type_coercion.slt:270",
+    "type_coercion.slt:273",
+    "type_coercion.slt:276",
+    "type_coercion.slt:279",
+    "type_coercion.slt:291",
+    "type_coercion.slt:294",
+    "type_coercion.slt:297",
+    "type_coercion.slt:300",
+    "type_coercion.slt:303"
+  ],
+  "representative_files": [
+    {
+      "file": "type_coercion.slt",
+      "query_error_cases": 16,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

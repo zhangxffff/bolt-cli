@@ -23,6 +23,28 @@ Patterns should be recorded here quickly instead of blocking additional coverage
 - What would unblock it:
 
 ## Current Entries
+### Pattern: `query:error.invalid_json_contract_cluster`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `52` cases across the Round `196-198` fronts
+- Representative files:
+  - `window.slt`
+  - `unnest.slt`
+  - `type_coercion.slt`
+- Representative cases:
+  - `query error Cannot cast 1 DAY to Int8`
+  - `query error DataFusion error: Execution error: NTILE requires a positive integer`
+  - `query error ...` cases from `unnest.slt`
+  - `query error ...` cases from `type_coercion.slt`
+- Stable failure category: `unknown_error`
+- Stable diagnostic or reason: `invalid_json_contract`
+- Why deferred:
+  - Rounds `196-198` all produced `0` new passes.
+  - The failures collapse to the same helper/CLI contract break instead of more parser coverage work.
+  - Continuing to harvest more `query:error` files before fixing that contract would just repeat the same zero-gain loop.
+- What would unblock it:
+  - Normalize helper non-zero exit handling so planner errors still arrive as valid JSON payloads to the sqllogictest runner.
+
 ### Pattern: `spark:array:array_repeat.empty_or_null_literals`
 - Status: `todo_optional_gap`
 - First recorded: `2026-03-24`

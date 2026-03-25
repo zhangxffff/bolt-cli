@@ -1,0 +1,65 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:unnest",
+  "total_cases": 17,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_197",
+    "eligible_cases": 17,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "unnest.slt:99",
+    "unnest.slt:103",
+    "unnest.slt:238",
+    "unnest.slt:256",
+    "unnest.slt:299",
+    "unnest.slt:303",
+    "unnest.slt:308",
+    "unnest.slt:312",
+    "unnest.slt:317",
+    "unnest.slt:426",
+    "unnest.slt:429",
+    "unnest.slt:525",
+    "unnest.slt:528",
+    "unnest.slt:550",
+    "unnest.slt:812",
+    "unnest.slt:892",
+    "unnest.slt:896"
+  ],
+  "broad_cases": [
+    "unnest.slt:99",
+    "unnest.slt:103",
+    "unnest.slt:238",
+    "unnest.slt:256",
+    "unnest.slt:299",
+    "unnest.slt:303",
+    "unnest.slt:308",
+    "unnest.slt:312",
+    "unnest.slt:317",
+    "unnest.slt:426",
+    "unnest.slt:429",
+    "unnest.slt:525",
+    "unnest.slt:528",
+    "unnest.slt:550",
+    "unnest.slt:812",
+    "unnest.slt:892",
+    "unnest.slt:896"
+  ],
+  "representative_files": [
+    {
+      "file": "unnest.slt",
+      "query_error_cases": 17,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

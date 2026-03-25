@@ -4018,6 +4018,128 @@ Use this template for every new round:
   - `.artifacts/coverage/195/summary.json`
   - `.artifacts/coverage/195/sample-report.json`
   - `.artifacts/coverage/195/broad-report.json`
+### Round `197`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:unnest`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_unnest.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_unnest.json)
+- Sample cases: `17`
+- Broad cases: `17`
+- Runnable cases: `17`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `17`
+- Classified failures: `17`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (17)`
+- Related commit: `probe`
+- Artifacts:
+  - `.artifacts/coverage/197/summary.json`
+  - `.artifacts/coverage/197/sample-report.json`
+  - `.artifacts/coverage/197/broad-report.json`
+### Round `196`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:window`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_window.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_window.json)
+- Sample cases: `19`
+- Broad cases: `19`
+- Runnable cases: `19`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `19`
+- Classified failures: `19`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (19)`
+- Related commit: `probe`
+- Artifacts:
+  - `.artifacts/coverage/196/summary.json`
+  - `.artifacts/coverage/196/sample-report.json`
+  - `.artifacts/coverage/196/broad-report.json`
+### Round `198`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:type_coercion`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_type_coercion.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_type_coercion.json)
+- Sample cases: `16`
+- Broad cases: `16`
+- Runnable cases: `16`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `16`
+- Classified failures: `16`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (16)`
+- Related commit: `probe`
+- Global snapshot: `.artifacts/coverage/snapshots/198/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/198/summary.json`
+  - `.artifacts/coverage/198/sample-report.json`
+  - `.artifacts/coverage/198/broad-report.json`
+### Round `199`
+- Date: `2026-03-24`
+- Target patterns: `query:rowsort`, `query:rowsort:joins`
+- Corpus scope: upstream-derived rowsort slice from [query:rowsort.rowsort_joins.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:rowsort.rowsort_joins.json)
+- Sample cases: `41`
+- Broad cases: `41`
+- Runnable cases: `41`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `41`
+- Classified failures: `41`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `query:error:window.invalid_json_contract`
+- Top failure reasons: `invalid_json_contract (39), result_mismatch (2)`
+- Related commit: `feat: coverage round 201 support query:rowsort (+2 pass, +11 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/199/summary.json`
+  - `.artifacts/coverage/199/sample-report.json`
+  - `.artifacts/coverage/199/broad-report.json`
+### Round `200`
+- Date: `2026-03-24`
+- Target patterns: `query:rowsort`, `query:rowsort:subquery`
+- Corpus scope: upstream-derived rowsort slice from [query:rowsort.rowsort_subquery.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:rowsort.rowsort_subquery.json)
+- Sample cases: `41`
+- Broad cases: `41`
+- Runnable cases: `41`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `41`
+- Classified failures: `41`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `query:error:unnest.invalid_json_contract`
+- Top failure reasons: `invalid_json_contract (40), result_mismatch (1)`
+- Related commit: `probe`
+- Artifacts:
+  - `.artifacts/coverage/200/summary.json`
+  - `.artifacts/coverage/200/sample-report.json`
+  - `.artifacts/coverage/200/broad-report.json`
+### Round `201`
+- Date: `2026-03-24`
+- Target patterns: `query:rowsort`, `query:rowsort:select`
+- Corpus scope: upstream-derived rowsort slice from [query:rowsort.rowsort_select.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:rowsort.rowsort_select.json)
+- Sample cases: `11`
+- Broad cases: `11`
+- Runnable cases: `11`
+- Passed cases: `2`
+- New passes this round: `2`
+- Failed cases: `9`
+- Classified failures: `9`
+- Skipped cases: `0`
+- New supported patterns: `query:rowsort:select within `query:rowsort``
+- New TODO patterns: `query:error:type_coercion.invalid_json_contract`
+- Top failure reasons: `invalid_json_contract (8), result_mismatch (1)`
+- Related commit: `probe`
+- Global snapshot: `.artifacts/coverage/snapshots/201/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/201/summary.json`
+  - `.artifacts/coverage/201/sample-report.json`
+  - `.artifacts/coverage/201/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

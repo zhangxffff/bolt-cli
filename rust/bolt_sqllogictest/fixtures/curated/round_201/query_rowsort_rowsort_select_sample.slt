@@ -1,0 +1,88 @@
+query TI rowsort
+SELECT d3, row_number() OVER (partition by d3) as rn1 FROM window_null_string_table;
+----
+NULL 1
+One 1
+Three 1
+
+query I rowsort
+VALUES (1),(2)
+----
+1
+2
+
+query IT rowsort
+VALUES (1,'a'),(2,'b')
+----
+1 a
+2 b
+
+query RRB rowsort
+SELECT DISTINCT * FROM aggregate_simple
+----
+0.00001 0.000000000001 true
+0.00002 0.000000000002 false
+0.00003 0.000000000003 true
+0.00004 0.000000000004 false
+0.00005 0.000000000005 true
+
+query RRB rowsort
+SELECT ALL * FROM aggregate_simple;
+----
+0.00001 0.000000000001 true
+0.00002 0.000000000002 false
+0.00002 0.000000000002 false
+0.00003 0.000000000003 true
+0.00003 0.000000000003 true
+0.00003 0.000000000003 true
+0.00004 0.000000000004 false
+0.00004 0.000000000004 false
+0.00004 0.000000000004 false
+0.00004 0.000000000004 false
+0.00005 0.000000000005 true
+0.00005 0.000000000005 true
+0.00005 0.000000000005 true
+0.00005 0.000000000005 true
+0.00005 0.000000000005 true
+
+query R rowsort
+SELECT DISTINCT c1 + c2 AS a FROM aggregate_simple
+----
+0.000010000001
+0.000020000001
+0.000030000002
+0.000040000003
+0.000050000004
+
+query I rowsort
+SELECT value FROM time32_s WHERE time = '01:23:20'
+----
+2436
+2505
+
+query I rowsort
+SELECT value FROM time32_millis WHERE time = '01:23:20'
+----
+2436
+2505
+
+query I rowsort
+SELECT value FROM time64_micros WHERE time = '01:23:20'
+----
+2436
+2505
+
+query I rowsort
+SELECT value FROM time64_nanos WHERE time = '01:23:20'
+----
+2436
+2505
+
+query I rowsort
+WITH t AS (SELECT 1 AS a), u AS (SELECT 2 AS a)
+SELECT * FROM t
+UNION ALL
+SELECT * FROM u
+----
+1
+2
