@@ -1,0 +1,53 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:pg_compat:pg_compat_simple",
+  "total_cases": 11,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_165",
+    "eligible_cases": 11,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "pg_compat/pg_compat_simple.slt:76",
+    "pg_compat/pg_compat_simple.slt:87",
+    "pg_compat/pg_compat_simple.slt:93",
+    "pg_compat/pg_compat_simple.slt:99",
+    "pg_compat/pg_compat_simple.slt:209",
+    "pg_compat/pg_compat_simple.slt:328",
+    "pg_compat/pg_compat_simple.slt:344",
+    "pg_compat/pg_compat_simple.slt:366",
+    "pg_compat/pg_compat_simple.slt:476",
+    "pg_compat/pg_compat_simple.slt:582",
+    "pg_compat/pg_compat_simple.slt:613"
+  ],
+  "broad_cases": [
+    "pg_compat/pg_compat_simple.slt:76",
+    "pg_compat/pg_compat_simple.slt:87",
+    "pg_compat/pg_compat_simple.slt:93",
+    "pg_compat/pg_compat_simple.slt:99",
+    "pg_compat/pg_compat_simple.slt:209",
+    "pg_compat/pg_compat_simple.slt:328",
+    "pg_compat/pg_compat_simple.slt:344",
+    "pg_compat/pg_compat_simple.slt:366",
+    "pg_compat/pg_compat_simple.slt:476",
+    "pg_compat/pg_compat_simple.slt:582",
+    "pg_compat/pg_compat_simple.slt:613"
+  ],
+  "representative_files": [
+    {
+      "file": "pg_compat/pg_compat_simple.slt",
+      "query_basic_cases": 11,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

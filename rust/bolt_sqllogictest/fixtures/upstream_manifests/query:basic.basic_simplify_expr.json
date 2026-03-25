@@ -1,0 +1,61 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:simplify_expr",
+  "total_cases": 15,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_162",
+    "eligible_cases": 15,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "simplify_expr.slt:22",
+    "simplify_expr.slt:33",
+    "simplify_expr.slt:43",
+    "simplify_expr.slt:53",
+    "simplify_expr.slt:68",
+    "simplify_expr.slt:74",
+    "simplify_expr.slt:78",
+    "simplify_expr.slt:92",
+    "simplify_expr.slt:97",
+    "simplify_expr.slt:102",
+    "simplify_expr.slt:107",
+    "simplify_expr.slt:112",
+    "simplify_expr.slt:117",
+    "simplify_expr.slt:122",
+    "simplify_expr.slt:133"
+  ],
+  "broad_cases": [
+    "simplify_expr.slt:22",
+    "simplify_expr.slt:33",
+    "simplify_expr.slt:43",
+    "simplify_expr.slt:53",
+    "simplify_expr.slt:68",
+    "simplify_expr.slt:74",
+    "simplify_expr.slt:78",
+    "simplify_expr.slt:92",
+    "simplify_expr.slt:97",
+    "simplify_expr.slt:102",
+    "simplify_expr.slt:107",
+    "simplify_expr.slt:112",
+    "simplify_expr.slt:117",
+    "simplify_expr.slt:122",
+    "simplify_expr.slt:133"
+  ],
+  "representative_files": [
+    {
+      "file": "simplify_expr.slt",
+      "query_basic_cases": 15,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

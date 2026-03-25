@@ -1,0 +1,56 @@
+query TTTT
+show create table table_with_normalization
+----
+datafusion public table_with_normalization NULL
+
+query TTT
+describe table_with_normalization
+----
+field1 Int64 YES
+field2 Int64 YES
+
+query TTTT
+show create table TABLE_WITHOUT_NORMALIZATION
+----
+datafusion public TABLE_WITHOUT_NORMALIZATION NULL
+
+query TTT
+describe TABLE_WITHOUT_NORMALIZATION
+----
+FIELD1 Int64 YES
+FIELD2 Int64 YES
+
+query TTT
+describe x
+----
+A Int64 NO
+
+query I
+select A from x;
+----
+1
+
+query TTT
+describe Y
+----
+a Int64 NO
+
+query I
+select * from Y;
+----
+1
+
+query I
+SELECT length('str');
+----
+3
+
+query I
+SELECT LENGTH('str');
+----
+3
+
+query T
+SELECT CONCAT('Hello', 'World')
+----
+HelloWorld

@@ -3335,6 +3335,87 @@ Use this template for every new round:
   - `.artifacts/coverage/161/summary.json`
   - `.artifacts/coverage/161/sample-report.json`
   - `.artifacts/coverage/161/broad-report.json`
+### Round `162`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:simplify_expr`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_simplify_expr.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_simplify_expr.json)
+- Sample cases: `15`
+- Broad cases: `15`
+- Runnable cases: `15`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `12`
+- Classified failures: `12`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:simplify_expr within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (8), result_mismatch (4)`
+- Related commit: `feat: coverage rounds 162-165 support query:basic (+12 pass, +51 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/162/summary.json`
+  - `.artifacts/coverage/162/sample-report.json`
+  - `.artifacts/coverage/162/broad-report.json`
+### Round `163`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:datetime:arith_date_integer`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_datetime_arith_date_integer.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_datetime_arith_date_integer.json)
+- Sample cases: `14`
+- Broad cases: `14`
+- Runnable cases: `14`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `11`
+- Classified failures: `11`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:datetime:arith_date_integer within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (8), invalid_json_contract (3)`
+- Related commit: `feat: coverage rounds 162-165 support query:basic (+12 pass, +51 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/163/summary.json`
+  - `.artifacts/coverage/163/sample-report.json`
+  - `.artifacts/coverage/163/broad-report.json`
+### Round `164`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:ident_normalization`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_ident_normalization.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_ident_normalization.json)
+- Sample cases: `11`
+- Broad cases: `11`
+- Runnable cases: `11`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `8`
+- Classified failures: `8`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:ident_normalization within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (8)`
+- Related commit: `feat: coverage rounds 162-165 support query:basic (+12 pass, +51 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/164/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/164/summary.json`
+  - `.artifacts/coverage/164/sample-report.json`
+  - `.artifacts/coverage/164/broad-report.json`
+### Round `165`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:pg_compat:pg_compat_simple`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_pg_compat_pg_compat_simple.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_pg_compat_pg_compat_simple.json)
+- Sample cases: `11`
+- Broad cases: `11`
+- Runnable cases: `11`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `8`
+- Classified failures: `8`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:pg_compat:pg_compat_simple within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (7), result_mismatch (1)`
+- Related commit: `feat: coverage rounds 162-165 support query:basic (+12 pass, +51 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/165/summary.json`
+  - `.artifacts/coverage/165/sample-report.json`
+  - `.artifacts/coverage/165/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

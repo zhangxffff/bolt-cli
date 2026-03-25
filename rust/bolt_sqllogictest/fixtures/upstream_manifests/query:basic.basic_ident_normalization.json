@@ -1,0 +1,53 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:ident_normalization",
+  "total_cases": 11,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_164",
+    "eligible_cases": 11,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "ident_normalization.slt:28",
+    "ident_normalization.slt:34",
+    "ident_normalization.slt:48",
+    "ident_normalization.slt:54",
+    "ident_normalization.slt:71",
+    "ident_normalization.slt:82",
+    "ident_normalization.slt:98",
+    "ident_normalization.slt:108",
+    "ident_normalization.slt:121",
+    "ident_normalization.slt:126",
+    "ident_normalization.slt:131"
+  ],
+  "broad_cases": [
+    "ident_normalization.slt:28",
+    "ident_normalization.slt:34",
+    "ident_normalization.slt:48",
+    "ident_normalization.slt:54",
+    "ident_normalization.slt:71",
+    "ident_normalization.slt:82",
+    "ident_normalization.slt:98",
+    "ident_normalization.slt:108",
+    "ident_normalization.slt:121",
+    "ident_normalization.slt:126",
+    "ident_normalization.slt:131"
+  ],
+  "representative_files": [
+    {
+      "file": "ident_normalization.slt",
+      "query_basic_cases": 11,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
