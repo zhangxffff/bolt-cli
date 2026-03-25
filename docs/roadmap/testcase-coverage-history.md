@@ -3051,6 +3051,87 @@ Use this template for every new round:
   - `.artifacts/coverage/147/summary.json`
   - `.artifacts/coverage/147/sample-report.json`
   - `.artifacts/coverage/147/broad-report.json`
+### Round `148`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `query:basic:encoding`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_encoding.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_encoding.json)
+- Sample cases: `22`
+- Broad cases: `22`
+- Runnable cases: `22`
+- Passed cases: `5`
+- New passes this round: `5`
+- Failed cases: `17`
+- Classified failures: `17`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:encoding within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `invalid_json_contract (11), result_mismatch (6)`
+- Related commit: `feat: coverage rounds 148-151 support query:basic (+20 pass, +49 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/148/summary.json`
+  - `.artifacts/coverage/148/sample-report.json`
+  - `.artifacts/coverage/148/broad-report.json`
+### Round `149`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `query:basic:spark:datetime:date_add`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_spark_datetime_date_add.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_spark_datetime_date_add.json)
+- Sample cases: `11`
+- Broad cases: `11`
+- Runnable cases: `11`
+- Passed cases: `5`
+- New passes this round: `5`
+- Failed cases: `6`
+- Classified failures: `6`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:spark:datetime:date_add within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (6)`
+- Related commit: `feat: coverage rounds 148-151 support query:basic (+20 pass, +49 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/149/summary.json`
+  - `.artifacts/coverage/149/sample-report.json`
+  - `.artifacts/coverage/149/broad-report.json`
+### Round `150`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `query:basic:spark:string:concat`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_spark_string_concat.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_spark_string_concat.json)
+- Sample cases: `10`
+- Broad cases: `10`
+- Runnable cases: `10`
+- Passed cases: `5`
+- New passes this round: `5`
+- Failed cases: `5`
+- Classified failures: `5`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:spark:string:concat within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (5)`
+- Related commit: `feat: coverage rounds 148-151 support query:basic (+20 pass, +49 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/150/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/150/summary.json`
+  - `.artifacts/coverage/150/sample-report.json`
+  - `.artifacts/coverage/150/broad-report.json`
+### Round `151`
+- Date: `2026-03-24`
+- Target patterns: `query:basic`, `query:basic:spark:string:ascii`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_spark_string_ascii.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_spark_string_ascii.json)
+- Sample cases: `6`
+- Broad cases: `6`
+- Runnable cases: `6`
+- Passed cases: `5`
+- New passes this round: `5`
+- Failed cases: `1`
+- Classified failures: `1`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:spark:string:ascii within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (1)`
+- Related commit: `feat: coverage rounds 148-151 support query:basic (+20 pass, +49 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/151/summary.json`
+  - `.artifacts/coverage/151/sample-report.json`
+  - `.artifacts/coverage/151/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

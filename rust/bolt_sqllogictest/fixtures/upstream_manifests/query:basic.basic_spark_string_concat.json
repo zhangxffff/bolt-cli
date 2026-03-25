@@ -1,0 +1,51 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:string:concat",
+  "total_cases": 10,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_150",
+    "eligible_cases": 10,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/string/concat.slt:18",
+    "spark/string/concat.slt:24",
+    "spark/string/concat.slt:29",
+    "spark/string/concat.slt:34",
+    "spark/string/concat.slt:39",
+    "spark/string/concat.slt:44",
+    "spark/string/concat.slt:50",
+    "spark/string/concat.slt:57",
+    "spark/string/concat.slt:63",
+    "spark/string/concat.slt:69"
+  ],
+  "broad_cases": [
+    "spark/string/concat.slt:18",
+    "spark/string/concat.slt:24",
+    "spark/string/concat.slt:29",
+    "spark/string/concat.slt:34",
+    "spark/string/concat.slt:39",
+    "spark/string/concat.slt:44",
+    "spark/string/concat.slt:50",
+    "spark/string/concat.slt:57",
+    "spark/string/concat.slt:63",
+    "spark/string/concat.slt:69"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/string/concat.slt",
+      "query_basic_cases": 10,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:encoding",
+  "total_cases": 22,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_148",
+    "eligible_cases": 22,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "encoding.slt:18",
+    "encoding.slt:23",
+    "encoding.slt:28",
+    "encoding.slt:33",
+    "encoding.slt:38",
+    "encoding.slt:43",
+    "encoding.slt:48",
+    "encoding.slt:53",
+    "encoding.slt:59",
+    "encoding.slt:103",
+    "encoding.slt:111",
+    "encoding.slt:126",
+    "encoding.slt:134",
+    "encoding.slt:142",
+    "encoding.slt:147",
+    "encoding.slt:152",
+    "encoding.slt:157",
+    "encoding.slt:177",
+    "encoding.slt:192",
+    "encoding.slt:208",
+    "encoding.slt:231",
+    "encoding.slt:239"
+  ],
+  "broad_cases": [
+    "encoding.slt:18",
+    "encoding.slt:23",
+    "encoding.slt:28",
+    "encoding.slt:33",
+    "encoding.slt:38",
+    "encoding.slt:43",
+    "encoding.slt:48",
+    "encoding.slt:53",
+    "encoding.slt:59",
+    "encoding.slt:103",
+    "encoding.slt:111",
+    "encoding.slt:126",
+    "encoding.slt:134",
+    "encoding.slt:142",
+    "encoding.slt:147",
+    "encoding.slt:152",
+    "encoding.slt:157",
+    "encoding.slt:177",
+    "encoding.slt:192",
+    "encoding.slt:208",
+    "encoding.slt:231",
+    "encoding.slt:239"
+  ],
+  "representative_files": [
+    {
+      "file": "encoding.slt",
+      "query_basic_cases": 22,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}

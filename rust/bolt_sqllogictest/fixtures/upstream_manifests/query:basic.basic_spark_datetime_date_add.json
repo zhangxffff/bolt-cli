@@ -1,0 +1,53 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:datetime:date_add",
+  "total_cases": 11,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_149",
+    "eligible_cases": 11,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/datetime/date_add.slt:28",
+    "spark/datetime/date_add.slt:33",
+    "spark/datetime/date_add.slt:38",
+    "spark/datetime/date_add.slt:43",
+    "spark/datetime/date_add.slt:48",
+    "spark/datetime/date_add.slt:53",
+    "spark/datetime/date_add.slt:58",
+    "spark/datetime/date_add.slt:64",
+    "spark/datetime/date_add.slt:70",
+    "spark/datetime/date_add.slt:75",
+    "spark/datetime/date_add.slt:80"
+  ],
+  "broad_cases": [
+    "spark/datetime/date_add.slt:28",
+    "spark/datetime/date_add.slt:33",
+    "spark/datetime/date_add.slt:38",
+    "spark/datetime/date_add.slt:43",
+    "spark/datetime/date_add.slt:48",
+    "spark/datetime/date_add.slt:53",
+    "spark/datetime/date_add.slt:58",
+    "spark/datetime/date_add.slt:64",
+    "spark/datetime/date_add.slt:70",
+    "spark/datetime/date_add.slt:75",
+    "spark/datetime/date_add.slt:80"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/datetime/date_add.slt",
+      "query_basic_cases": 11,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
