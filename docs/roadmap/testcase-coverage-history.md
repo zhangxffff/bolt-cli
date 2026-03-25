@@ -5743,6 +5743,88 @@ Use this template for every new round:
   - `.artifacts/coverage/279/summary.json`
   - `.artifacts/coverage/279/sample-report.json`
   - `.artifacts/coverage/279/broad-report.json`
+### Round `280`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:describe_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_describe_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_describe_residual.json)
+- Sample cases: `3`
+- Broad cases: `3`
+- Runnable cases: `3`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:describe_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 280-282 support statement:error residual (+9 pass, +9 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/280/summary.json`
+  - `.artifacts/coverage/280/sample-report.json`
+  - `.artifacts/coverage/280/broad-report.json`
+### Round `281`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:grouping_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_grouping_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_grouping_residual.json)
+- Sample cases: `3`
+- Broad cases: `3`
+- Runnable cases: `3`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:grouping_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 280-282 support statement:error residual (+9 pass, +9 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/281/summary.json`
+  - `.artifacts/coverage/281/sample-report.json`
+  - `.artifacts/coverage/281/broad-report.json`
+### Round `282`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:regexp_count_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_regexp_count_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_regexp_count_residual.json)
+- Sample cases: `3`
+- Broad cases: `3`
+- Runnable cases: `3`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:regexp_count_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 280-282 support statement:error residual (+9 pass, +9 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/282/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/282/summary.json`
+  - `.artifacts/coverage/282/sample-report.json`
+  - `.artifacts/coverage/282/broad-report.json`
+### Round `282`
+- Date: `2026-03-24`
+- Target patterns: `statement:error`, `statement:error:regexp_count_residual`
+- Corpus scope: upstream-derived statement:error slice from [statement:error.error_regexp_count_residual.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/statement:error.error_regexp_count_residual.json)
+- Sample cases: `3`
+- Broad cases: `3`
+- Runnable cases: `3`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `statement:error:regexp_count_residual within `statement:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 280-282 support statement:error residual (+TBD pass, +TBD runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/282/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/282/summary.json`
+  - `.artifacts/coverage/282/sample-report.json`
+  - `.artifacts/coverage/282/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

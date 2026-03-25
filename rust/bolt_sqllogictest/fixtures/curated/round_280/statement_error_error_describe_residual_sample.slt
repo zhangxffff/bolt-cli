@@ -1,0 +1,8 @@
+statement error Error during planning: table 'datafusion.public.../core/tests/data/aggregate_simple.csv' not found
+DESCRIBE '../core/tests/data/aggregate_simple.csv';
+
+statement error
+DESC nonexistent_table;
+
+statement error Describing statements other than SELECT not supported
+DESCRIBE CREATE TABLE test_desc_table (id INT, name VARCHAR);
