@@ -3254,6 +3254,87 @@ Use this template for every new round:
   - `.artifacts/coverage/157/summary.json`
   - `.artifacts/coverage/157/sample-report.json`
   - `.artifacts/coverage/157/broad-report.json`
+### Round `158`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:pg_compat:pg_compat_type_coercion`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_pg_compat_pg_compat_type_coercion.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_pg_compat_pg_compat_type_coercion.json)
+- Sample cases: `7`
+- Broad cases: `7`
+- Runnable cases: `7`
+- Passed cases: `4`
+- New passes this round: `4`
+- Failed cases: `3`
+- Classified failures: `3`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:pg_compat:pg_compat_type_coercion within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (3)`
+- Related commit: `feat: coverage rounds 158-161 support query:basic (+16 pass, +19 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/158/summary.json`
+  - `.artifacts/coverage/158/sample-report.json`
+  - `.artifacts/coverage/158/broad-report.json`
+### Round `159`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:spark:datetime:hour`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_spark_datetime_hour.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_spark_datetime_hour.json)
+- Sample cases: `4`
+- Broad cases: `4`
+- Runnable cases: `4`
+- Passed cases: `4`
+- New passes this round: `4`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:spark:datetime:hour within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 158-161 support query:basic (+16 pass, +19 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/159/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/159/summary.json`
+  - `.artifacts/coverage/159/sample-report.json`
+  - `.artifacts/coverage/159/broad-report.json`
+### Round `160`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:spark:datetime:minute`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_spark_datetime_minute.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_spark_datetime_minute.json)
+- Sample cases: `4`
+- Broad cases: `4`
+- Runnable cases: `4`
+- Passed cases: `4`
+- New passes this round: `4`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:spark:datetime:minute within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 158-161 support query:basic (+16 pass, +19 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/160/summary.json`
+  - `.artifacts/coverage/160/sample-report.json`
+  - `.artifacts/coverage/160/broad-report.json`
+### Round `161`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:spark:datetime:second`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_spark_datetime_second.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_spark_datetime_second.json)
+- Sample cases: `4`
+- Broad cases: `4`
+- Runnable cases: `4`
+- Passed cases: `4`
+- New passes this round: `4`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:spark:datetime:second within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 158-161 support query:basic (+16 pass, +19 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/161/summary.json`
+  - `.artifacts/coverage/161/sample-report.json`
+  - `.artifacts/coverage/161/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

@@ -1,0 +1,19 @@
+query I
+SELECT hour('2009-07-30 12:58:59'::timestamp);
+----
+12
+
+query I
+SELECT hour('2009-07-30 00:00:00'::timestamp);
+----
+0
+
+query I
+SELECT hour('2009-07-30 23:59:59'::timestamp);
+----
+23
+
+query I
+SELECT hour(NULL::timestamp);
+----
+NULL

@@ -1,0 +1,39 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:datetime:minute",
+  "total_cases": 4,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_160",
+    "eligible_cases": 4,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/datetime/minute.slt:26",
+    "spark/datetime/minute.slt:32",
+    "spark/datetime/minute.slt:37",
+    "spark/datetime/minute.slt:43"
+  ],
+  "broad_cases": [
+    "spark/datetime/minute.slt:26",
+    "spark/datetime/minute.slt:32",
+    "spark/datetime/minute.slt:37",
+    "spark/datetime/minute.slt:43"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/datetime/minute.slt",
+      "query_basic_cases": 4,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
