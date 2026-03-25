@@ -40,6 +40,22 @@ Patterns should be recorded here quickly instead of blocking additional coverage
 - What would unblock it:
   - Align error rendering and result normalization for SQL option-related failures with upstream sqllogictest expectations.
 
+### Pattern: `query:error:create_function.result_mismatch`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `1` case in Round `226`
+- Representative files:
+  - `create_function.slt`
+- Representative cases:
+  - remaining `query error` case in `create_function.slt`
+- Stable failure category: `pass`
+- Stable diagnostic or reason: `result_mismatch`
+- Why deferred:
+  - The query executes, but the only residual case is a stable mismatch in rendered error/result semantics.
+  - This is too small to keep in the active growth loop.
+- What would unblock it:
+  - Align result rendering for create-function-related failures with upstream sqllogictest expectations.
+
 ### Pattern: `query:error:type_coercion.invalid_json_contract_residual`
 - Status: `todo_optional_gap`
 - First recorded: `2026-03-25`

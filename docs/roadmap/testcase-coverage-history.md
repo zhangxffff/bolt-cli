@@ -44,7 +44,7 @@ Use this template for every new round:
 - Classified failures: `57`
 - Skipped cases: `0`
 - New supported patterns: `query:basic`
-- New TODO patterns: `none`
+- New TODO patterns: `query:error:create_function.result_mismatch`
 - Top failure reasons: `invalid_json_contract (55)`, `result_mismatch (2)`
 - Related commit: `feat: coverage round 001 support query:basic (+3 pass, +5 runnable)`
 - Artifacts:
@@ -4668,6 +4668,107 @@ Use this template for every new round:
   - `.artifacts/coverage/225/summary.json`
   - `.artifacts/coverage/225/sample-report.json`
   - `.artifacts/coverage/225/broad-report.json`
+### Round `226`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:create_function`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_create_function.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_create_function.json)
+- Sample cases: `1`
+- Broad cases: `1`
+- Runnable cases: `1`
+- Passed cases: `0`
+- New passes this round: `0`
+- Failed cases: `1`
+- Classified failures: `1`
+- Skipped cases: `0`
+- New supported patterns: `none`
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (1)`
+- Related commit: `feat: coverage rounds 226-229 support query:error (+3 pass, +4 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/226/summary.json`
+  - `.artifacts/coverage/226/sample-report.json`
+  - `.artifacts/coverage/226/broad-report.json`
+### Round `227`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:group_by`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_group_by.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_group_by.json)
+- Sample cases: `1`
+- Broad cases: `1`
+- Runnable cases: `1`
+- Passed cases: `1`
+- New passes this round: `1`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:group_by within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 226-229 support query:error (+3 pass, +4 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/227/summary.json`
+  - `.artifacts/coverage/227/sample-report.json`
+  - `.artifacts/coverage/227/broad-report.json`
+### Round `228`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:misc`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_misc.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_misc.json)
+- Sample cases: `1`
+- Broad cases: `1`
+- Runnable cases: `1`
+- Passed cases: `1`
+- New passes this round: `1`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:misc within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 226-229 support query:error (+3 pass, +4 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/228/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/228/summary.json`
+  - `.artifacts/coverage/228/sample-report.json`
+  - `.artifacts/coverage/228/broad-report.json`
+### Round `229`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:nullif`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_nullif.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_nullif.json)
+- Sample cases: `1`
+- Broad cases: `1`
+- Runnable cases: `1`
+- Passed cases: `1`
+- New passes this round: `1`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:nullif within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 226-229 support query:error (+3 pass, +4 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/229/summary.json`
+  - `.artifacts/coverage/229/sample-report.json`
+  - `.artifacts/coverage/229/broad-report.json`
+### Round `229`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:nullif`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_nullif.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_nullif.json)
+- Sample cases: `1`
+- Broad cases: `1`
+- Runnable cases: `1`
+- Passed cases: `1`
+- New passes this round: `1`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:nullif within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `probe`
+- Artifacts:
+  - `.artifacts/coverage/229/summary.json`
+  - `.artifacts/coverage/229/sample-report.json`
+  - `.artifacts/coverage/229/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

@@ -1,0 +1,2 @@
+query error Invalid function 'abs'.
+select abs(-1);
