@@ -1,0 +1,4 @@
+query I
+select abs(-1);
+----
+1

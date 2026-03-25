@@ -3978,6 +3978,46 @@ Use this template for every new round:
   - `.artifacts/coverage/193/summary.json`
   - `.artifacts/coverage/193/sample-report.json`
   - `.artifacts/coverage/193/broad-report.json`
+### Round `194`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:spark:math:factorial`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_spark_math_factorial.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_spark_math_factorial.json)
+- Sample cases: `2`
+- Broad cases: `2`
+- Runnable cases: `2`
+- Passed cases: `1`
+- New passes this round: `1`
+- Failed cases: `1`
+- Classified failures: `1`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:spark:math:factorial within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (1)`
+- Related commit: `feat: coverage round 194 support query:basic (+1 pass, +2 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/194/summary.json`
+  - `.artifacts/coverage/194/sample-report.json`
+  - `.artifacts/coverage/194/broad-report.json`
+### Round `195`
+- Date: `2026-03-25`
+- Target patterns: `query:basic`, `query:basic:create_function`
+- Corpus scope: upstream-derived query:basic slice from [query:basic.basic_create_function.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:basic.basic_create_function.json)
+- Sample cases: `1`
+- Broad cases: `1`
+- Runnable cases: `1`
+- Passed cases: `1`
+- New passes this round: `1`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:basic:create_function within `query:basic``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage round 195 support query:basic (+1 pass, +1 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/195/summary.json`
+  - `.artifacts/coverage/195/sample-report.json`
+  - `.artifacts/coverage/195/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

@@ -1,0 +1,33 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:create_function",
+  "total_cases": 1,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_195",
+    "eligible_cases": 1,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "create_function.slt:36"
+  ],
+  "broad_cases": [
+    "create_function.slt:36"
+  ],
+  "representative_files": [
+    {
+      "file": "create_function.slt",
+      "query_basic_cases": 1,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
