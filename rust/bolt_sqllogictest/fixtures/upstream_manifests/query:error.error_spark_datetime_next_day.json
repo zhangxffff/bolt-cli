@@ -1,0 +1,45 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:spark:datetime:next_day",
+  "total_cases": 7,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_215",
+    "eligible_cases": 7,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/datetime/next_day.slt:39",
+    "spark/datetime/next_day.slt:42",
+    "spark/datetime/next_day.slt:45",
+    "spark/datetime/next_day.slt:48",
+    "spark/datetime/next_day.slt:51",
+    "spark/datetime/next_day.slt:54",
+    "spark/datetime/next_day.slt:67"
+  ],
+  "broad_cases": [
+    "spark/datetime/next_day.slt:39",
+    "spark/datetime/next_day.slt:42",
+    "spark/datetime/next_day.slt:45",
+    "spark/datetime/next_day.slt:48",
+    "spark/datetime/next_day.slt:51",
+    "spark/datetime/next_day.slt:54",
+    "spark/datetime/next_day.slt:67"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/datetime/next_day.slt",
+      "query_error_cases": 7,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

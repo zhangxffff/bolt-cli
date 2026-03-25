@@ -1,0 +1,225 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+  "summary": {
+    "total_cases": 7,
+    "passed_cases": 7,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 7,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+      "line_number": 1,
+      "sql": "SELECT next_day('2015-07-27'::DATE);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT next_day('2015-07-27'::DATE);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Date32 to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Date32)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+      "line_number": 4,
+      "sql": "SELECT next_day('Sun'::string);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT next_day('Sun'::string);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Utf8View to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Utf8View)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+      "line_number": 7,
+      "sql": "SELECT next_day();",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT next_day();': Error during planning: 'next_day' does not support zero arguments No function matches the given name and argument types 'next_day()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+      "line_number": 10,
+      "sql": "SELECT next_day(1::int, 'Sun'::string);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT next_day(1::int, 'Sun'::string);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Int32, Utf8View to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Int32, Utf8View)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+      "line_number": 13,
+      "sql": "SELECT next_day('2015-07-27'::DATE, 'Sat'::string, 'Sun'::string);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT next_day('2015-07-27'::DATE, 'Sat'::string, 'Sun'::string);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Date32, Utf8View, Utf8View to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Date32, Utf8View, Utf8View)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:16",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+      "line_number": 16,
+      "sql": "SELECT next_day('invalid_date'::string, 'Mon'::string);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT next_day('invalid_date'::string, 'Mon'::string);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Utf8View, Utf8View to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Utf8View, Utf8View)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:19",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+      "line_number": 19,
+      "sql": "SELECT next_day('2015-13-32'::DATE, 'Sun'::string);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to optimize SQL 'SELECT next_day('2015-13-32'::DATE, 'Sun'::string);': Optimizer rule 'simplify_expressions' failed\ncaused by\nArrow error: Cast error: Cannot cast string '2015-13-32' to value of Date32 type",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+      "summary": {
+        "total_cases": 7,
+        "passed_cases": 7,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 7,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+          "line_number": 1,
+          "sql": "SELECT next_day('2015-07-27'::DATE);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT next_day('2015-07-27'::DATE);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Date32 to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Date32)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+          "line_number": 4,
+          "sql": "SELECT next_day('Sun'::string);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT next_day('Sun'::string);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Utf8View to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Utf8View)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+          "line_number": 7,
+          "sql": "SELECT next_day();",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT next_day();': Error during planning: 'next_day' does not support zero arguments No function matches the given name and argument types 'next_day()'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+          "line_number": 10,
+          "sql": "SELECT next_day(1::int, 'Sun'::string);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT next_day(1::int, 'Sun'::string);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Int32, Utf8View to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Int32, Utf8View)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+          "line_number": 13,
+          "sql": "SELECT next_day('2015-07-27'::DATE, 'Sat'::string, 'Sun'::string);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT next_day('2015-07-27'::DATE, 'Sat'::string, 'Sun'::string);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Date32, Utf8View, Utf8View to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Date32, Utf8View, Utf8View)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:16",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+          "line_number": 16,
+          "sql": "SELECT next_day('invalid_date'::string, 'Mon'::string);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT next_day('invalid_date'::string, 'Mon'::string);': Error during planning: Failed to coerce arguments to satisfy a call to 'next_day' function: coercion from Utf8View, Utf8View to the signature Exact([Date32, Utf8]) failed No function matches the given name and argument types 'next_day(Utf8View, Utf8View)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tnext_day(Date32, Utf8)",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:19",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_215/query_error_error_spark_datetime_next_day_full.slt",
+          "line_number": 19,
+          "sql": "SELECT next_day('2015-13-32'::DATE, 'Sun'::string);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to optimize SQL 'SELECT next_day('2015-13-32'::DATE, 'Sun'::string);': Optimizer rule 'simplify_expressions' failed\ncaused by\nArrow error: Cast error: Cannot cast string '2015-13-32' to value of Date32 type",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

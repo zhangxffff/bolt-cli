@@ -1,0 +1,199 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+  "summary": {
+    "total_cases": 6,
+    "passed_cases": 6,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 6,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+      "line_number": 1,
+      "sql": "EXPLAIN COPY source_table to 'test_files/scratch/copy/table/'",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'EXPLAIN COPY source_table to 'test_files/scratch/copy/table/'': Error during planning: table 'datafusion.public.source_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+      "line_number": 4,
+      "sql": "COPY source_table to 'test_files/scratch/copy/format_table2.csv'\nOPTIONS (\n    unknown_option  false,\n);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'COPY source_table to 'test_files/scratch/copy/format_table2.csv'\nOPTIONS (\n    unknown_option  false,\n);': Error during planning: table 'datafusion.public.source_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+      "line_number": 10,
+      "sql": "COPY source_table  to 'test_files/scratch/copy/table.json' STORED AS JSON OPTIONS ('format.row_group_size' 55);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'COPY source_table  to 'test_files/scratch/copy/table.json' STORED AS JSON OPTIONS ('format.row_group_size' 55);': Error during planning: table 'datafusion.public.source_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+      "line_number": 13,
+      "sql": "COPY (select col2, sum(col1) from source_table",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'COPY (select col2, sum(col1) from source_table': SQL error: ParserError(\"Expected: ), found: EOF\")",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:16",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+      "line_number": 16,
+      "sql": "COPY source_table  to '/tmp/table.parquet' (row_group_size 55 + 102);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'COPY source_table  to '/tmp/table.parquet' (row_group_size 55 + 102);': SQL error: ParserError(\"Expected: end of statement or ;, found: ( at Line: 1, Column: 44\")",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:19",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+      "line_number": 19,
+      "sql": "COPY source_table  to '/tmp/table.parquet' OPTIONS (execution.keep_partition_by_columns invalid_value);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'COPY source_table  to '/tmp/table.parquet' OPTIONS (execution.keep_partition_by_columns invalid_value);': Error during planning: table 'datafusion.public.source_table' not found",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+      "summary": {
+        "total_cases": 6,
+        "passed_cases": 6,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 6,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+          "line_number": 1,
+          "sql": "EXPLAIN COPY source_table to 'test_files/scratch/copy/table/'",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'EXPLAIN COPY source_table to 'test_files/scratch/copy/table/'': Error during planning: table 'datafusion.public.source_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+          "line_number": 4,
+          "sql": "COPY source_table to 'test_files/scratch/copy/format_table2.csv'\nOPTIONS (\n    unknown_option  false,\n);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'COPY source_table to 'test_files/scratch/copy/format_table2.csv'\nOPTIONS (\n    unknown_option  false,\n);': Error during planning: table 'datafusion.public.source_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+          "line_number": 10,
+          "sql": "COPY source_table  to 'test_files/scratch/copy/table.json' STORED AS JSON OPTIONS ('format.row_group_size' 55);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'COPY source_table  to 'test_files/scratch/copy/table.json' STORED AS JSON OPTIONS ('format.row_group_size' 55);': Error during planning: table 'datafusion.public.source_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+          "line_number": 13,
+          "sql": "COPY (select col2, sum(col1) from source_table",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'COPY (select col2, sum(col1) from source_table': SQL error: ParserError(\"Expected: ), found: EOF\")",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:16",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+          "line_number": 16,
+          "sql": "COPY source_table  to '/tmp/table.parquet' (row_group_size 55 + 102);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'COPY source_table  to '/tmp/table.parquet' (row_group_size 55 + 102);': SQL error: ParserError(\"Expected: end of statement or ;, found: ( at Line: 1, Column: 44\")",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:19",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_216/query_error_error_copy_full.slt",
+          "line_number": 19,
+          "sql": "COPY source_table  to '/tmp/table.parquet' OPTIONS (execution.keep_partition_by_columns invalid_value);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'COPY source_table  to '/tmp/table.parquet' OPTIONS (execution.keep_partition_by_columns invalid_value);': Error during planning: table 'datafusion.public.source_table' not found",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:copy",
+  "total_cases": 6,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_216",
+    "eligible_cases": 6,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "copy.slt:190",
+    "copy.slt:647",
+    "copy.slt:657",
+    "copy.slt:661",
+    "copy.slt:665",
+    "copy.slt:669"
+  ],
+  "broad_cases": [
+    "copy.slt:190",
+    "copy.slt:647",
+    "copy.slt:657",
+    "copy.slt:661",
+    "copy.slt:665",
+    "copy.slt:669"
+  ],
+  "representative_files": [
+    {
+      "file": "copy.slt",
+      "query_error_cases": 6,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

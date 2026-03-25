@@ -1,0 +1,47 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:datetime:arith_interval_double",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_213",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/arith_interval_double.slt:9",
+    "datetime/arith_interval_double.slt:13",
+    "datetime/arith_interval_double.slt:17",
+    "datetime/arith_interval_double.slt:21",
+    "datetime/arith_interval_double.slt:25",
+    "datetime/arith_interval_double.slt:29",
+    "datetime/arith_interval_double.slt:36",
+    "datetime/arith_interval_double.slt:40"
+  ],
+  "broad_cases": [
+    "datetime/arith_interval_double.slt:9",
+    "datetime/arith_interval_double.slt:13",
+    "datetime/arith_interval_double.slt:17",
+    "datetime/arith_interval_double.slt:21",
+    "datetime/arith_interval_double.slt:25",
+    "datetime/arith_interval_double.slt:29",
+    "datetime/arith_interval_double.slt:36",
+    "datetime/arith_interval_double.slt:40"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/arith_interval_double.slt",
+      "query_error_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+  "summary": {
+    "total_cases": 10,
+    "passed_cases": 10,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 10,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 1,
+      "sql": "select union_extract(union_column, 'bool') from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_extract(union_column, 'bool') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 4,
+      "sql": "select union_extract() from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_extract() from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 7,
+      "sql": "select union_extract(union_column) from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_extract(union_column) from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 10,
+      "sql": "select union_extract('a') from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_extract('a') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 13,
+      "sql": "select union_extract('a', union_column) from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_extract('a', union_column) from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:16",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 16,
+      "sql": "select union_extract(union_column, 1) from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_extract(union_column, 1) from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:19",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 19,
+      "sql": "select union_extract(union_column, 'a', 'b') from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_extract(union_column, 'a', 'b') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:22",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 22,
+      "sql": "select union_tag() from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_tag() from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:25",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 25,
+      "sql": "select union_tag(union_column, 'int') from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_tag(union_column, 'int') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:28",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "line_number": 28,
+      "sql": "select union_tag('int') from union_table;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select union_tag('int') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+      "summary": {
+        "total_cases": 10,
+        "passed_cases": 10,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 10,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 1,
+          "sql": "select union_extract(union_column, 'bool') from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_extract(union_column, 'bool') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 4,
+          "sql": "select union_extract() from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_extract() from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 7,
+          "sql": "select union_extract(union_column) from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_extract(union_column) from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 10,
+          "sql": "select union_extract('a') from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_extract('a') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 13,
+          "sql": "select union_extract('a', union_column) from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_extract('a', union_column) from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:16",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 16,
+          "sql": "select union_extract(union_column, 1) from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_extract(union_column, 1) from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:19",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 19,
+          "sql": "select union_extract(union_column, 'a', 'b') from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_extract(union_column, 'a', 'b') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:22",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 22,
+          "sql": "select union_tag() from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_tag() from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:25",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 25,
+          "sql": "select union_tag(union_column, 'int') from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_tag(union_column, 'int') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:28",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_211/query_error_error_union_function_full.slt",
+          "line_number": 28,
+          "sql": "select union_tag('int') from union_table;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select union_tag('int') from union_table;': Error during planning: table 'datafusion.public.union_table' not found",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

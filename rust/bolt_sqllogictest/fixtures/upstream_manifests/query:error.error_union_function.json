@@ -1,0 +1,51 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:union_function",
+  "total_cases": 10,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_211",
+    "eligible_cases": 10,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "union_function.slt:32",
+    "union_function.slt:35",
+    "union_function.slt:38",
+    "union_function.slt:41",
+    "union_function.slt:44",
+    "union_function.slt:47",
+    "union_function.slt:50",
+    "union_function.slt:60",
+    "union_function.slt:63",
+    "union_function.slt:66"
+  ],
+  "broad_cases": [
+    "union_function.slt:32",
+    "union_function.slt:35",
+    "union_function.slt:38",
+    "union_function.slt:41",
+    "union_function.slt:44",
+    "union_function.slt:47",
+    "union_function.slt:50",
+    "union_function.slt:60",
+    "union_function.slt:63",
+    "union_function.slt:66"
+  ],
+  "representative_files": [
+    {
+      "file": "union_function.slt",
+      "query_error_cases": 10,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

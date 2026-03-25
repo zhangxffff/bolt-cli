@@ -1,0 +1,45 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:datetime:interval",
+  "total_cases": 7,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_214",
+    "eligible_cases": 7,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/interval.slt:444",
+    "datetime/interval.slt:447",
+    "datetime/interval.slt:466",
+    "datetime/interval.slt:469",
+    "datetime/interval.slt:526",
+    "datetime/interval.slt:530",
+    "datetime/interval.slt:533"
+  ],
+  "broad_cases": [
+    "datetime/interval.slt:444",
+    "datetime/interval.slt:447",
+    "datetime/interval.slt:466",
+    "datetime/interval.slt:469",
+    "datetime/interval.slt:526",
+    "datetime/interval.slt:530",
+    "datetime/interval.slt:533"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/interval.slt",
+      "query_error_cases": 7,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
