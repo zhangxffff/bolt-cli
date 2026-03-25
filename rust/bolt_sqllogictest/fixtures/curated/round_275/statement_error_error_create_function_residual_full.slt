@@ -1,0 +1,11 @@
+statement error DataFusion error: Invalid or Unsupported Configuration: Function factory has not been configured
+CREATE FUNCTION foo (DOUBLE) RETURNS DOUBLE RETURN $1 + $2;
+
+statement error DataFusion error: This feature is not implemented: Qualified functions are not supported
+CREATE FUNCTION foo.bar (DOUBLE) RETURNS DOUBLE RETURN $1 + $2;
+
+statement error DataFusion error: This feature is not implemented: Qualified functions are not supported
+DROP FUNCTION foo.bar;
+
+statement error DataFusion error: Execution error: Function does not exist
+DROP FUNCTION abs;

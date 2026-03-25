@@ -577,3 +577,19 @@ Patterns should be recorded here quickly instead of blocking additional coverage
   - Round `090` was used as the new zero-gain confirmation round, and all `701` aggregate cases remained failing without adding any new pass coverage.
 - What would unblock it:
   - Stabilize aggregate result/error handling for the `bolt-cli` query contract, then split the remaining failures into rewrite-driven aggregate lowering versus canonical post-rewrite optional gaps.
+
+### Pattern: `statement:error:create_function_residual.invalid_json_contract_residual`
+- Status: `todo_optional_gap`
+- First recorded: `2026-03-25`
+- Corpus weight: `1` residual case in the Round `275` create_function statement:error slice
+- Representative files:
+  - `create_function.slt`
+- Representative cases:
+  - `CREATE FUNCTION answer() RETURNS INT RETURN SELECT 42;`
+- Stable failure category: `protocol_error`
+- Stable diagnostic or reason: `invalid_json_contract`
+- Why deferred:
+  - Round `275` still produced positive coverage, but one residual case remained pinned to the same invalid JSON contract family.
+  - Keeping this single residual in the active fast-growth loop would not materially improve coverage growth compared with harvesting the remaining higher-yield `statement:error` fronts.
+- What would unblock it:
+  - Stabilize the helper/runner error-path JSON contract for DDL-style statement errors, then reevaluate the remaining `create_function` residual case.
