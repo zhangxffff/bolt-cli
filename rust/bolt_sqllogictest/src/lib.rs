@@ -602,7 +602,7 @@ fn build_case_report(
     stderr: &str,
     known_failure: Option<&KnownFailureCase>,
 ) -> CaseReport {
-    match serde_json::from_str::<RawCliOutcome>(stdout) {
+    match parse_raw_cli_outcome(stdout, stderr) {
         Ok(outcome) => {
             let actual_category = Some(classify_raw_outcome(&outcome));
             let matched = match case {
@@ -657,6 +657,20 @@ fn build_case_report(
             failure_reason: Some("invalid_json_contract".to_string()),
         },
     }
+}
+
+fn parse_raw_cli_outcome(stdout: &str, stderr: &str) -> Result<RawCliOutcome, serde_json::Error> {
+    parse_raw_cli_outcome_payload(stdout).or_else(|stdout_error| {
+        if stderr.trim().is_empty() {
+            return Err(stdout_error);
+        }
+        parse_raw_cli_outcome_payload(stderr)
+    })
+}
+
+fn parse_raw_cli_outcome_payload(payload: &str) -> Result<RawCliOutcome, serde_json::Error> {
+    let mut deserializer = serde_json::Deserializer::from_str(payload);
+    RawCliOutcome::deserialize(&mut deserializer)
 }
 
 fn build_known_failure_report(
@@ -1239,6 +1253,56 @@ SELECT slice([1, 2, 3, 4], 2, -2);
         );
 
         assert_eq!(report.actual_category, Some(OutcomeCategory::RuntimeError));
+        assert!(report.matched);
+        assert_eq!(report.failure_reason, None);
+    }
+
+    #[test]
+    fn query_error_cases_salvage_json_prefix_before_crash_text() {
+        let case = FixtureCase::Query(QueryCase {
+            line_number: 9,
+            sql: "SELECT missing_table();".to_string(),
+            output_spec: "error".to_string(),
+            sort_mode: QuerySortMode::None,
+            expected_outcome: OutcomeExpectation::Error,
+            expected_rows: Vec::new(),
+        });
+
+        let report = build_case_report(
+            "fixture.slt",
+            &case,
+            Some(1),
+            "{\"status\":\"error\",\"planner\":\"datafusion-substrait\",\"message\":\"failed to plan SQL 'SELECT missing_table()': table not found\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n",
+            "",
+            None,
+        );
+
+        assert_eq!(report.actual_category, Some(OutcomeCategory::FrontendGap));
+        assert!(report.matched);
+        assert_eq!(report.failure_reason, None);
+    }
+
+    #[test]
+    fn query_error_cases_salvage_json_prefix_from_stderr_before_crash_text() {
+        let case = FixtureCase::Query(QueryCase {
+            line_number: 10,
+            sql: "SELECT unsupported_feature();".to_string(),
+            output_spec: "error".to_string(),
+            sort_mode: QuerySortMode::None,
+            expected_outcome: OutcomeExpectation::Error,
+            expected_rows: Vec::new(),
+        });
+
+        let report = build_case_report(
+            "fixture.slt",
+            &case,
+            Some(1),
+            "",
+            "{\"status\":\"error\",\"planner\":\"datafusion-substrait\",\"message\":\"failed to plan SQL 'SELECT unsupported_feature()': unsupported feature\"}\nterminate called after throwing an instance of 'bytedance::bolt::BoltUserError'\n",
+            None,
+        );
+
+        assert_eq!(report.actual_category, Some(OutcomeCategory::FrontendGap));
         assert!(report.matched);
         assert_eq!(report.failure_reason, None);
     }

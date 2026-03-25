@@ -23,27 +23,22 @@ Patterns should be recorded here quickly instead of blocking additional coverage
 - What would unblock it:
 
 ## Current Entries
-### Pattern: `query:error.invalid_json_contract_cluster`
+### Pattern: `query:error:type_coercion.invalid_json_contract_residual`
 - Status: `todo_optional_gap`
 - First recorded: `2026-03-25`
-- Corpus weight: `52` cases across the Round `196-198` fronts
+- Corpus weight: `5` cases remaining in Round `204`
 - Representative files:
-  - `window.slt`
-  - `unnest.slt`
   - `type_coercion.slt`
 - Representative cases:
-  - `query error Cannot cast 1 DAY to Int8`
-  - `query error DataFusion error: Execution error: NTILE requires a positive integer`
-  - `query error ...` cases from `unnest.slt`
-  - `query error ...` cases from `type_coercion.slt`
+  - `SELECT CASE WHEN true THEN [1,2,3] ELSE 'test' END;`
+  - remaining `query error` cases in `type_coercion.slt` that still surface non-JSON contract output
 - Stable failure category: `unknown_error`
 - Stable diagnostic or reason: `invalid_json_contract`
 - Why deferred:
-  - Rounds `196-198` all produced `0` new passes.
-  - The failures collapse to the same helper/CLI contract break instead of more parser coverage work.
-  - Continuing to harvest more `query:error` files before fixing that contract would just repeat the same zero-gain loop.
+  - The runner-side salvage fix in Rounds `202-204` unlocked all `window.slt` and `unnest.slt` query-error cases, but a smaller `type_coercion` residual still fails with the same contract family.
+  - The remaining failures no longer justify blocking the main coverage loop.
 - What would unblock it:
-  - Normalize helper non-zero exit handling so planner errors still arrive as valid JSON payloads to the sqllogictest runner.
+  - Normalize the remaining planner/runtime non-zero exit paths so the leading JSON error payload reaches the runner without being truncated or displaced.
 
 ### Pattern: `spark:array:array_repeat.empty_or_null_literals`
 - Status: `todo_optional_gap`
