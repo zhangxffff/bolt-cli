@@ -1,0 +1,73 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:struct",
+  "total_cases": 21,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_205",
+    "eligible_cases": 21,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "struct.slt:130",
+    "struct.slt:134",
+    "struct.slt:138",
+    "struct.slt:142",
+    "struct.slt:146",
+    "struct.slt:150",
+    "struct.slt:154",
+    "struct.slt:158",
+    "struct.slt:162",
+    "struct.slt:166",
+    "struct.slt:256",
+    "struct.slt:404",
+    "struct.slt:652",
+    "struct.slt:713",
+    "struct.slt:717",
+    "struct.slt:747",
+    "struct.slt:751",
+    "struct.slt:755",
+    "struct.slt:759",
+    "struct.slt:1413",
+    "struct.slt:1417"
+  ],
+  "broad_cases": [
+    "struct.slt:130",
+    "struct.slt:134",
+    "struct.slt:138",
+    "struct.slt:142",
+    "struct.slt:146",
+    "struct.slt:150",
+    "struct.slt:154",
+    "struct.slt:158",
+    "struct.slt:162",
+    "struct.slt:166",
+    "struct.slt:256",
+    "struct.slt:404",
+    "struct.slt:652",
+    "struct.slt:713",
+    "struct.slt:717",
+    "struct.slt:747",
+    "struct.slt:751",
+    "struct.slt:755",
+    "struct.slt:759",
+    "struct.slt:1413",
+    "struct.slt:1417"
+  ],
+  "representative_files": [
+    {
+      "file": "struct.slt",
+      "query_error_cases": 21,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

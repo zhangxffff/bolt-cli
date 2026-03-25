@@ -1,0 +1,47 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:errors",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_206",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "errors.slt:49",
+    "errors.slt:112",
+    "errors.slt:153",
+    "errors.slt:156",
+    "errors.slt:160",
+    "errors.slt:183",
+    "errors.slt:186",
+    "errors.slt:189"
+  ],
+  "broad_cases": [
+    "errors.slt:49",
+    "errors.slt:112",
+    "errors.slt:153",
+    "errors.slt:156",
+    "errors.slt:160",
+    "errors.slt:183",
+    "errors.slt:186",
+    "errors.slt:189"
+  ],
+  "representative_files": [
+    {
+      "file": "errors.slt",
+      "query_error_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

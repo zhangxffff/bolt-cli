@@ -1,0 +1,62 @@
+query error
+select named_struct();
+
+query error
+select named_struct('c0': 1, 'c1': 2, 'c1': 3);
+
+query error DataFusion error: Execution error: named_struct requires an even number of arguments, got 1 instead
+select named_struct('a');
+
+query error DataFusion error: Execution error: named_struct requires an even number of arguments, got 1 instead
+select named_struct(1);
+
+query error DataFusion error: Execution error: named_struct requires an even number of arguments, got 1 instead
+select named_struct(values.a) from values;
+
+query error DataFusion error: Execution error: named_struct requires an even number of arguments, got 3 instead
+select named_struct('a', 1, 'b');
+
+query error DataFusion error: Execution error: named_struct requires 0\-th \(0\-indexed\) field name as non\-empty constant string
+select named_struct(1, 'a');
+
+query error DataFusion error: Execution error: named_struct requires 2\-th \(0\-indexed\) field name as non\-empty constant string
+select named_struct('corret', 1, 0, 'wrong');
+
+query error DataFusion error: Execution error: named_struct requires 0\-th \(0\-indexed\) field name as non\-empty constant string
+select named_struct(values.a, 'a') from values;
+
+query error DataFusion error: Execution error: named_struct requires 0\-th \(0\-indexed\) field name as non\-empty constant string
+select named_struct(values.c, 'c') from values;
+
+query error DataFusion error: Error during planning: Cannot infer common argument type for comparison operation Struct.*
+select ('x', 'y') = ('x', 'y', 'z');
+
+query error
+select [a, b] from t;
+
+query error Cannot access field at argument 2: type Int64 is not Struct, Map, or Null
+select get_field({'a': 1}, 'a', 'b');
+
+query error get_field requires at least 2 arguments, got 0
+select get_field();
+
+query error get_field requires at least 2 arguments, got 1
+select get_field({'a': 1});
+
+query error Cannot access field at argument 3: type Int64 is not Struct, Map, or Null
+select get_field({'a': {'b': 2}}, 'a', 'b', 'c');
+
+query error Cannot access field at argument 4: type Int64 is not Struct, Map, or Null
+select get_field({'a': {'b': {'c': 3}}}, 'a', 'b', 'c', 'd');
+
+query error Field x not found in struct
+select get_field({'a': 1}, 'x');
+
+query error Field x not found in struct
+select get_field({'a': {'b': 1}}, 'a', 'x');
+
+query error DataFusion error: Error during planning: Inconsistent data type across values list
+select column1 from (values ({a: 1, b: 2}), ({b: 3, c: 4})) order by column1['a'];
+
+query error DataFusion error: .*
+select [{a: 1}, {a: 2, b: 3}];

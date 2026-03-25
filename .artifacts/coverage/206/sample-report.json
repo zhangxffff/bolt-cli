@@ -1,0 +1,251 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+  "summary": {
+    "total_cases": 8,
+    "passed_cases": 8,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 8,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+      "line_number": 1,
+      "sql": "SELECT COUNT(DISTINCT) FROM aggregate_test_100",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT COUNT(DISTINCT) FROM aggregate_test_100': SQL error: ParserError(\"Expected: an expression, found: ) at Line: 1, Column: 22\")",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+      "line_number": 4,
+      "sql": "select avg(c1, c12) from aggregate_test_100;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select avg(c1, c12) from aggregate_test_100;': Error during planning: table 'datafusion.public.aggregate_test_100' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+      "line_number": 7,
+      "sql": "create table foo as values (1), ('foo');",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'create table foo as values (1), ('foo');': Optimizer rule 'simplify_expressions' failed\ncaused by\nArrow error: Cast error: Cannot cast string 'foo' to value of Int64 type",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+      "line_number": 10,
+      "sql": "select 1 group by substr('');",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select 1 group by substr('');': Error during planning: Substring without for/from is not valid Substring { expr: Value(ValueWithSpan { value: SingleQuotedString(\"\"), span: Span(Location(1,26)..Location(1,28)) }), substring_from: None, substring_for: None, special: false, shorthand: false }",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+      "line_number": 13,
+      "sql": "SELECT c2 from aggregate_test_100 where CASE WHEN true THEN 1 / 0 ELSE 0 END = 1;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT c2 from aggregate_test_100 where CASE WHEN true THEN 1 / 0 ELSE 0 END = 1;': Error during planning: table 'datafusion.public.aggregate_test_100' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:16",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+      "line_number": 16,
+      "sql": "select timetamp from a;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select timetamp from a;': Error during planning: table 'datafusion.public.a' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:19",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+      "line_number": 19,
+      "sql": "select dadsada from a;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select dadsada from a;': Error during planning: table 'datafusion.public.a' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:22",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+      "line_number": 22,
+      "sql": "select ammp from a;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'select ammp from a;': Error during planning: table 'datafusion.public.a' not found",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+      "summary": {
+        "total_cases": 8,
+        "passed_cases": 8,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 8,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+          "line_number": 1,
+          "sql": "SELECT COUNT(DISTINCT) FROM aggregate_test_100",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT COUNT(DISTINCT) FROM aggregate_test_100': SQL error: ParserError(\"Expected: an expression, found: ) at Line: 1, Column: 22\")",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+          "line_number": 4,
+          "sql": "select avg(c1, c12) from aggregate_test_100;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select avg(c1, c12) from aggregate_test_100;': Error during planning: table 'datafusion.public.aggregate_test_100' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+          "line_number": 7,
+          "sql": "create table foo as values (1), ('foo');",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'create table foo as values (1), ('foo');': Optimizer rule 'simplify_expressions' failed\ncaused by\nArrow error: Cast error: Cannot cast string 'foo' to value of Int64 type",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+          "line_number": 10,
+          "sql": "select 1 group by substr('');",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select 1 group by substr('');': Error during planning: Substring without for/from is not valid Substring { expr: Value(ValueWithSpan { value: SingleQuotedString(\"\"), span: Span(Location(1,26)..Location(1,28)) }), substring_from: None, substring_for: None, special: false, shorthand: false }",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+          "line_number": 13,
+          "sql": "SELECT c2 from aggregate_test_100 where CASE WHEN true THEN 1 / 0 ELSE 0 END = 1;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT c2 from aggregate_test_100 where CASE WHEN true THEN 1 / 0 ELSE 0 END = 1;': Error during planning: table 'datafusion.public.aggregate_test_100' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:16",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+          "line_number": 16,
+          "sql": "select timetamp from a;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select timetamp from a;': Error during planning: table 'datafusion.public.a' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:19",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+          "line_number": 19,
+          "sql": "select dadsada from a;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select dadsada from a;': Error during planning: table 'datafusion.public.a' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:22",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_206/query_error_error_errors_full.slt",
+          "line_number": 22,
+          "sql": "select ammp from a;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'select ammp from a;': Error during planning: table 'datafusion.public.a' not found",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

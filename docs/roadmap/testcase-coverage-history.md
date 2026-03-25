@@ -4114,7 +4114,7 @@ Use this template for every new round:
 - New supported patterns: `none`
 - New TODO patterns: `query:error:unnest.invalid_json_contract`
 - Top failure reasons: `invalid_json_contract (40), result_mismatch (1)`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 205-207 support query:error (+36 pass, +37 runnable)`
 - Artifacts:
   - `.artifacts/coverage/200/summary.json`
   - `.artifacts/coverage/200/sample-report.json`
@@ -4134,7 +4134,7 @@ Use this template for every new round:
 - New supported patterns: `query:rowsort:select within `query:rowsort``
 - New TODO patterns: `query:error:type_coercion.invalid_json_contract`
 - Top failure reasons: `invalid_json_contract (8), result_mismatch (1)`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 205-207 support query:error (+36 pass, +37 runnable)`
 - Global snapshot: `.artifacts/coverage/snapshots/201/global-summary.json`
 - Artifacts:
   - `.artifacts/coverage/201/summary.json`
@@ -4155,7 +4155,7 @@ Use this template for every new round:
 - New supported patterns: `none`
 - New TODO patterns: `none`
 - Top failure reasons: `invalid_json_contract (19)`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 205-207 support query:error (+36 pass, +37 runnable)`
 - Artifacts:
   - `.artifacts/coverage/202/summary.json`
   - `.artifacts/coverage/202/sample-report.json`
@@ -4262,6 +4262,67 @@ Use this template for every new round:
   - `.artifacts/coverage/204/summary.json`
   - `.artifacts/coverage/204/sample-report.json`
   - `.artifacts/coverage/204/broad-report.json`
+### Round `206`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:errors`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_errors.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_errors.json)
+- Sample cases: `8`
+- Broad cases: `8`
+- Runnable cases: `8`
+- Passed cases: `8`
+- New passes this round: `8`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:errors within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `probe`
+- Artifacts:
+  - `.artifacts/coverage/206/summary.json`
+  - `.artifacts/coverage/206/sample-report.json`
+  - `.artifacts/coverage/206/broad-report.json`
+### Round `205`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:struct`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_struct.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_struct.json)
+- Sample cases: `21`
+- Broad cases: `21`
+- Runnable cases: `21`
+- Passed cases: `21`
+- New passes this round: `21`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:struct within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `probe`
+- Artifacts:
+  - `.artifacts/coverage/205/summary.json`
+  - `.artifacts/coverage/205/sample-report.json`
+  - `.artifacts/coverage/205/broad-report.json`
+### Round `207`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:named_arguments`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_named_arguments.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_named_arguments.json)
+- Sample cases: `8`
+- Broad cases: `8`
+- Runnable cases: `8`
+- Passed cases: `7`
+- New passes this round: `7`
+- Failed cases: `1`
+- Classified failures: `1`
+- Skipped cases: `0`
+- New supported patterns: `query:error:named_arguments within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `result_mismatch (1)`
+- Related commit: `probe`
+- Global snapshot: `.artifacts/coverage/snapshots/207/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/207/summary.json`
+  - `.artifacts/coverage/207/sample-report.json`
+  - `.artifacts/coverage/207/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.
