@@ -1,0 +1,67 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:spark:math:abs",
+  "total_cases": 18,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_187",
+    "eligible_cases": 18,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/math/abs.slt:29",
+    "spark/math/abs.slt:36",
+    "spark/math/abs.slt:61",
+    "spark/math/abs.slt:67",
+    "spark/math/abs.slt:73",
+    "spark/math/abs.slt:78",
+    "spark/math/abs.slt:84",
+    "spark/math/abs.slt:89",
+    "spark/math/abs.slt:97",
+    "spark/math/abs.slt:104",
+    "spark/math/abs.slt:111",
+    "spark/math/abs.slt:118",
+    "spark/math/abs.slt:145",
+    "spark/math/abs.slt:163",
+    "spark/math/abs.slt:180",
+    "spark/math/abs.slt:187",
+    "spark/math/abs.slt:195",
+    "spark/math/abs.slt:202"
+  ],
+  "broad_cases": [
+    "spark/math/abs.slt:29",
+    "spark/math/abs.slt:36",
+    "spark/math/abs.slt:61",
+    "spark/math/abs.slt:67",
+    "spark/math/abs.slt:73",
+    "spark/math/abs.slt:78",
+    "spark/math/abs.slt:84",
+    "spark/math/abs.slt:89",
+    "spark/math/abs.slt:97",
+    "spark/math/abs.slt:104",
+    "spark/math/abs.slt:111",
+    "spark/math/abs.slt:118",
+    "spark/math/abs.slt:145",
+    "spark/math/abs.slt:163",
+    "spark/math/abs.slt:180",
+    "spark/math/abs.slt:187",
+    "spark/math/abs.slt:195",
+    "spark/math/abs.slt:202"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/math/abs.slt",
+      "query_basic_cases": 18,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
