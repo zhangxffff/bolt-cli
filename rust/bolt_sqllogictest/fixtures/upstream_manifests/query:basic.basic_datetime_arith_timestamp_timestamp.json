@@ -1,0 +1,35 @@
+{
+  "pattern_id": "query:basic",
+  "subpattern_id": "query:basic:datetime:arith_timestamp_timestamp",
+  "total_cases": 2,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_basic_round_193",
+    "eligible_cases": 2,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/arith_timestamp_timestamp.slt:5",
+    "datetime/arith_timestamp_timestamp.slt:10"
+  ],
+  "broad_cases": [
+    "datetime/arith_timestamp_timestamp.slt:5",
+    "datetime/arith_timestamp_timestamp.slt:10"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/arith_timestamp_timestamp.slt",
+      "query_basic_cases": 2,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:basic round using extracted unsorted query blocks only."
+  }
+}
