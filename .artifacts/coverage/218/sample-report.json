@@ -1,0 +1,173 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+  "summary": {
+    "total_cases": 5,
+    "passed_cases": 5,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 5,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+      "line_number": 1,
+      "sql": "SELECT * FROM generate_series(-6, 6, 0)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT * FROM generate_series(-6, 6, 0)': Error during planning: Step cannot be zero",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+      "line_number": 4,
+      "sql": "SELECT * FROM range(-6, 6, 0)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT * FROM range(-6, 6, 0)': Error during planning: Step cannot be zero",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+      "line_number": 7,
+      "sql": "SELECT * FROM range(TIMESTAMP '2023-01-03T00:00:00', TIMESTAMP '2023-01-01T00:00:00')",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT * FROM range(TIMESTAMP '2023-01-03T00:00:00', TIMESTAMP '2023-01-01T00:00:00')': Error during planning: range function with timestamps requires exactly 3 arguments",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+      "line_number": 10,
+      "sql": "SELECT * FROM range(TIMESTAMP '2023-01-01T00:00:00', TIMESTAMP '2023-01-03T00:00:00', INTERVAL '0' DAY)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT * FROM range(TIMESTAMP '2023-01-01T00:00:00', TIMESTAMP '2023-01-03T00:00:00', INTERVAL '0' DAY)': Error during planning: Step interval cannot be zero",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+      "line_number": 13,
+      "sql": "SELECT * FROM range(DATE '2023-01-01', DATE '2023-01-03')",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT * FROM range(DATE '2023-01-01', DATE '2023-01-03')': Error during planning: range function with dates requires exactly 3 arguments",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+      "summary": {
+        "total_cases": 5,
+        "passed_cases": 5,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 5,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+          "line_number": 1,
+          "sql": "SELECT * FROM generate_series(-6, 6, 0)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT * FROM generate_series(-6, 6, 0)': Error during planning: Step cannot be zero",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+          "line_number": 4,
+          "sql": "SELECT * FROM range(-6, 6, 0)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT * FROM range(-6, 6, 0)': Error during planning: Step cannot be zero",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+          "line_number": 7,
+          "sql": "SELECT * FROM range(TIMESTAMP '2023-01-03T00:00:00', TIMESTAMP '2023-01-01T00:00:00')",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT * FROM range(TIMESTAMP '2023-01-03T00:00:00', TIMESTAMP '2023-01-01T00:00:00')': Error during planning: range function with timestamps requires exactly 3 arguments",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+          "line_number": 10,
+          "sql": "SELECT * FROM range(TIMESTAMP '2023-01-01T00:00:00', TIMESTAMP '2023-01-03T00:00:00', INTERVAL '0' DAY)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT * FROM range(TIMESTAMP '2023-01-01T00:00:00', TIMESTAMP '2023-01-03T00:00:00', INTERVAL '0' DAY)': Error during planning: Step interval cannot be zero",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_218/query_error_error_table_functions_full.slt",
+          "line_number": 13,
+          "sql": "SELECT * FROM range(DATE '2023-01-01', DATE '2023-01-03')",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT * FROM range(DATE '2023-01-01', DATE '2023-01-03')': Error during planning: range function with dates requires exactly 3 arguments",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

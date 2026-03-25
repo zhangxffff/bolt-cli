@@ -1,0 +1,41 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:spark:math:negative",
+  "total_cases": 5,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_217",
+    "eligible_cases": 5,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "spark/math/negative.slt:286",
+    "spark/math/negative.slt:289",
+    "spark/math/negative.slt:292",
+    "spark/math/negative.slt:295",
+    "spark/math/negative.slt:323"
+  ],
+  "broad_cases": [
+    "spark/math/negative.slt:286",
+    "spark/math/negative.slt:289",
+    "spark/math/negative.slt:292",
+    "spark/math/negative.slt:295",
+    "spark/math/negative.slt:323"
+  ],
+  "representative_files": [
+    {
+      "file": "spark/math/negative.slt",
+      "query_error_cases": 5,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}

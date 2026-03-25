@@ -1,0 +1,39 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:joins",
+  "total_cases": 4,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_219",
+    "eligible_cases": 4,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "joins.slt:2636",
+    "joins.slt:4035",
+    "joins.slt:4060",
+    "joins.slt:4064"
+  ],
+  "broad_cases": [
+    "joins.slt:2636",
+    "joins.slt:4035",
+    "joins.slt:4060",
+    "joins.slt:4064"
+  ],
+  "representative_files": [
+    {
+      "file": "joins.slt",
+      "query_error_cases": 4,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
