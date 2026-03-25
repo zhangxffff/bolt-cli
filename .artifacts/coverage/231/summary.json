@@ -1,0 +1,50 @@
+{
+  "artifacts": [
+    ".artifacts/coverage/231/sample-report.json",
+    ".artifacts/coverage/231/broad-report.json"
+  ],
+  "broad": {
+    "artifacts": [
+      ".artifacts/coverage/231/broad-report.json"
+    ],
+    "cases": 4,
+    "classified_failures": [],
+    "failed_cases": 0,
+    "passed_cases": 4,
+    "runnable_cases": 4,
+    "scope": "broad",
+    "skipped_cases": 0,
+    "top_failure_reasons": []
+  },
+  "broad_cases": 4,
+  "classified_failures": [],
+  "failed_cases": 0,
+  "new_supported_patterns": [
+    "query:error:datetime:arith_date_time"
+  ],
+  "new_todo_patterns": [],
+  "passed_cases": 4,
+  "round_id": "231",
+  "runnable_cases": 4,
+  "sample": {
+    "artifacts": [
+      ".artifacts/coverage/231/sample-report.json"
+    ],
+    "cases": 4,
+    "classified_failures": [],
+    "failed_cases": 0,
+    "passed_cases": 4,
+    "runnable_cases": 4,
+    "scope": "sample",
+    "skipped_cases": 0,
+    "top_failure_reasons": []
+  },
+  "sample_cases": 4,
+  "schema_version": 1,
+  "skipped_cases": 0,
+  "target_patterns": [
+    "query:error",
+    "query:error:datetime:arith_date_time"
+  ],
+  "top_failure_reasons": []
+}

@@ -1,0 +1,147 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+  "summary": {
+    "total_cases": 4,
+    "passed_cases": 4,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 4,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+      "line_number": 1,
+      "sql": "SELECT '03:00'::time - '2001-09-28'::date",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT '03:00'::time - '2001-09-28'::date': Error during planning: Cannot get result type for temporal operation Time64(ns) - Date32: Invalid argument error: Invalid arithmetic operation: Duration(ns) - Timestamp(ns)",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+      "line_number": 4,
+      "sql": "SELECT '2001-09-28'::date * '03:00'::time",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT '2001-09-28'::date * '03:00'::time': Error during planning: Cannot get result type for temporal operation Date32 * Time64(ns): Invalid argument error: Invalid timestamp arithmetic operation: Timestamp(ns) * Duration(ns)",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+      "line_number": 7,
+      "sql": "SELECT '2001-09-28'::date / '03:00'::time",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT '2001-09-28'::date / '03:00'::time': Error during planning: Cannot get result type for temporal operation Date32 / Time64(ns): Invalid argument error: Invalid timestamp arithmetic operation: Timestamp(ns) / Duration(ns)",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+      "line_number": 10,
+      "sql": "SELECT '2001-09-28'::date % '03:00'::time",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT '2001-09-28'::date % '03:00'::time': Error during planning: Cannot get result type for temporal operation Date32 % Time64(ns): Invalid argument error: Invalid timestamp arithmetic operation: Timestamp(ns) % Duration(ns)",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+      "summary": {
+        "total_cases": 4,
+        "passed_cases": 4,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 4,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+          "line_number": 1,
+          "sql": "SELECT '03:00'::time - '2001-09-28'::date",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT '03:00'::time - '2001-09-28'::date': Error during planning: Cannot get result type for temporal operation Time64(ns) - Date32: Invalid argument error: Invalid arithmetic operation: Duration(ns) - Timestamp(ns)",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+          "line_number": 4,
+          "sql": "SELECT '2001-09-28'::date * '03:00'::time",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT '2001-09-28'::date * '03:00'::time': Error during planning: Cannot get result type for temporal operation Date32 * Time64(ns): Invalid argument error: Invalid timestamp arithmetic operation: Timestamp(ns) * Duration(ns)",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+          "line_number": 7,
+          "sql": "SELECT '2001-09-28'::date / '03:00'::time",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT '2001-09-28'::date / '03:00'::time': Error during planning: Cannot get result type for temporal operation Date32 / Time64(ns): Invalid argument error: Invalid timestamp arithmetic operation: Timestamp(ns) / Duration(ns)",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_231/query_error_error_datetime_arith_date_time_full.slt",
+          "line_number": 10,
+          "sql": "SELECT '2001-09-28'::date % '03:00'::time",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT '2001-09-28'::date % '03:00'::time': Error during planning: Cannot get result type for temporal operation Date32 % Time64(ns): Invalid argument error: Invalid timestamp arithmetic operation: Timestamp(ns) % Duration(ns)",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

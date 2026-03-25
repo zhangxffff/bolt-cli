@@ -1,0 +1,39 @@
+{
+  "pattern_id": "query:error",
+  "subpattern_id": "query:error:datetime:arith_timestamp_duration",
+  "total_cases": 4,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_query_error_round_232",
+    "eligible_cases": 4,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "datetime/arith_timestamp_duration.slt:137",
+    "datetime/arith_timestamp_duration.slt:140",
+    "datetime/arith_timestamp_duration.slt:143",
+    "datetime/arith_timestamp_duration.slt:146"
+  ],
+  "broad_cases": [
+    "datetime/arith_timestamp_duration.slt:137",
+    "datetime/arith_timestamp_duration.slt:140",
+    "datetime/arith_timestamp_duration.slt:143",
+    "datetime/arith_timestamp_duration.slt:146"
+  ],
+  "representative_files": [
+    {
+      "file": "datetime/arith_timestamp_duration.slt",
+      "query_error_cases": 4,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first query:error round using extracted query error blocks only."
+  }
+}
