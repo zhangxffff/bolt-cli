@@ -1,0 +1,47 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:insert_residual",
+  "total_cases": 8,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_267",
+    "eligible_cases": 8,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "insert.slt:246",
+    "insert.slt:249",
+    "insert.slt:252",
+    "insert.slt:293",
+    "insert.slt:299",
+    "insert.slt:302",
+    "insert.slt:368",
+    "insert.slt:434"
+  ],
+  "broad_cases": [
+    "insert.slt:246",
+    "insert.slt:249",
+    "insert.slt:252",
+    "insert.slt:293",
+    "insert.slt:299",
+    "insert.slt:302",
+    "insert.slt:368",
+    "insert.slt:434"
+  ],
+  "representative_files": [
+    {
+      "file": "insert.slt",
+      "statement_error_cases": 8,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

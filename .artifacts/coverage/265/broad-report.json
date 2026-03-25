@@ -1,0 +1,277 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+  "summary": {
+    "total_cases": 9,
+    "passed_cases": 9,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 9,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "statement:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "line_number": 1,
+      "sql": "SELECT substr(1, 3)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT substr(1, 3)': Error during planning: Internal error: Function 'substr' failed to match any signature, errors: Internal error: Expect TypeSignatureClass::Native(LogicalType(Native(String), String)) but received NativeType::Int64, DataType: Int64.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues,Error during planning: Function 'substr' expects 3 arguments but received 2.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues No function matches the given name and argument types 'substr(Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsubstr(str: Coercion(TypeSignatureClass::Native(LogicalType(Native(String), String))), start_pos: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64))\n\tsubstr(str: Coercion(TypeSignatureClass::Native(LogicalType(Native(String), String))), start_pos: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64), length: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64))",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "line_number": 4,
+      "sql": "SELECT substr(1, 3, 4)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT substr(1, 3, 4)': Error during planning: Internal error: Function 'substr' failed to match any signature, errors: Error during planning: Function 'substr' expects 2 arguments but received 3,Internal error: Expect TypeSignatureClass::Native(LogicalType(Native(String), String)) but received NativeType::Int64, DataType: Int64.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues No function matches the given name and argument types 'substr(Int64, Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsubstr(str: Coercion(TypeSignatureClass::Native(LogicalType(Native(String), String))), start_pos: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64))\n\tsubstr(str: Coercion(TypeSignatureClass::Native(LogicalType(Native(String), String))), start_pos: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64), length: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64))",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "line_number": 7,
+      "sql": "SELECT arrowtypeof(v1) from test;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT arrowtypeof(v1) from test;': Error during planning: table 'datafusion.public.test' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "line_number": 10,
+      "sql": "SELECT to_TIMESTAMPS_second(v2) from test;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT to_TIMESTAMPS_second(v2) from test;': Error during planning: table 'datafusion.public.test' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:13",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "line_number": 13,
+      "sql": "SELECT STDEV(v1) from test;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT STDEV(v1) from test;': Error during planning: table 'datafusion.public.test' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:16",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "line_number": 16,
+      "sql": "SELECT COVARIA(1,1);\n----\nDataFusion error: Error during planning: Invalid function 'covaria'.\nDid you mean 'covar'?",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT COVARIA(1,1);\n----\nDataFusion error: Error during planning: Invalid function 'covaria'.\nDid you mean 'covar'?': SQL error: ParserError(\"Expected: an SQL statement, found: DataFusion at Line: 3, Column: 1\")",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:22",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "line_number": 22,
+      "sql": "SELECT v1, v2, SUMM(v2) OVER(ORDER BY v1) from test;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT v1, v2, SUMM(v2) OVER(ORDER BY v1) from test;': Error during planning: table 'datafusion.public.test' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:25",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "line_number": 25,
+      "sql": "SELECT v1, v2, ROWNUMBER() OVER(ORDER BY v1) from test;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT v1, v2, ROWNUMBER() OVER(ORDER BY v1) from test;': Error during planning: table 'datafusion.public.test' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:28",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "line_number": 28,
+      "sql": "SELECT \"SQRT\"(column1) FROM t",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT \"SQRT\"(column1) FROM t': Error during planning: table 'datafusion.public.t' not found",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+      "summary": {
+        "total_cases": 9,
+        "passed_cases": 9,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 9,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "statement:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+          "line_number": 1,
+          "sql": "SELECT substr(1, 3)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT substr(1, 3)': Error during planning: Internal error: Function 'substr' failed to match any signature, errors: Internal error: Expect TypeSignatureClass::Native(LogicalType(Native(String), String)) but received NativeType::Int64, DataType: Int64.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues,Error during planning: Function 'substr' expects 3 arguments but received 2.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues No function matches the given name and argument types 'substr(Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsubstr(str: Coercion(TypeSignatureClass::Native(LogicalType(Native(String), String))), start_pos: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64))\n\tsubstr(str: Coercion(TypeSignatureClass::Native(LogicalType(Native(String), String))), start_pos: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64), length: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64))",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+          "line_number": 4,
+          "sql": "SELECT substr(1, 3, 4)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT substr(1, 3, 4)': Error during planning: Internal error: Function 'substr' failed to match any signature, errors: Error during planning: Function 'substr' expects 2 arguments but received 3,Internal error: Expect TypeSignatureClass::Native(LogicalType(Native(String), String)) but received NativeType::Int64, DataType: Int64.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues.\nThis issue was likely caused by a bug in DataFusion's code. Please help us to resolve this by filing a bug report in our issue tracker: https://github.com/apache/datafusion/issues No function matches the given name and argument types 'substr(Int64, Int64, Int64)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tsubstr(str: Coercion(TypeSignatureClass::Native(LogicalType(Native(String), String))), start_pos: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64))\n\tsubstr(str: Coercion(TypeSignatureClass::Native(LogicalType(Native(String), String))), start_pos: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64), length: Coercion(TypeSignatureClass::Native(LogicalType(Native(Int64), Int64)), implicit_coercion=ImplicitCoercion([Native(LogicalType(Native(Int32), Int32))], default_type=Int64))",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+          "line_number": 7,
+          "sql": "SELECT arrowtypeof(v1) from test;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT arrowtypeof(v1) from test;': Error during planning: table 'datafusion.public.test' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+          "line_number": 10,
+          "sql": "SELECT to_TIMESTAMPS_second(v2) from test;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT to_TIMESTAMPS_second(v2) from test;': Error during planning: table 'datafusion.public.test' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:13",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+          "line_number": 13,
+          "sql": "SELECT STDEV(v1) from test;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT STDEV(v1) from test;': Error during planning: table 'datafusion.public.test' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:16",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+          "line_number": 16,
+          "sql": "SELECT COVARIA(1,1);\n----\nDataFusion error: Error during planning: Invalid function 'covaria'.\nDid you mean 'covar'?",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT COVARIA(1,1);\n----\nDataFusion error: Error during planning: Invalid function 'covaria'.\nDid you mean 'covar'?': SQL error: ParserError(\"Expected: an SQL statement, found: DataFusion at Line: 3, Column: 1\")",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:22",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+          "line_number": 22,
+          "sql": "SELECT v1, v2, SUMM(v2) OVER(ORDER BY v1) from test;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT v1, v2, SUMM(v2) OVER(ORDER BY v1) from test;': Error during planning: table 'datafusion.public.test' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:25",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+          "line_number": 25,
+          "sql": "SELECT v1, v2, ROWNUMBER() OVER(ORDER BY v1) from test;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT v1, v2, ROWNUMBER() OVER(ORDER BY v1) from test;': Error during planning: table 'datafusion.public.test' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:28",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_265/statement_error_error_functions_residual_full.slt",
+          "line_number": 28,
+          "sql": "SELECT \"SQRT\"(column1) FROM t",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT \"SQRT\"(column1) FROM t': Error during planning: table 'datafusion.public.t' not found",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

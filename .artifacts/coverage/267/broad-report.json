@@ -1,0 +1,251 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+  "summary": {
+    "total_cases": 8,
+    "passed_cases": 8,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 8,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "statement:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+      "line_number": 1,
+      "sql": "insert into table_without_values(id, id) values(3, 3);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'insert into table_without_values(id, id) values(3, 3);': Error during planning: table 'datafusion.public.table_without_values' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+      "line_number": 4,
+      "sql": "insert into table_without_values(name, id) values(4, 'zoo');",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'insert into table_without_values(name, id) values(4, 'zoo');': Error during planning: table 'datafusion.public.table_without_values' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+      "line_number": 7,
+      "sql": "insert into table_without_values(id) values(4, 'zoo');",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'insert into table_without_values(id) values(4, 'zoo');': Error during planning: table 'datafusion.public.table_without_values' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+      "line_number": 10,
+      "sql": "insert into table_without_values(field2) values(300);\n----\nDataFusion error: Execution error: Invalid batch column at '0' has null but schema specifies non-nullable",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'insert into table_without_values(field2) values(300);\n----\nDataFusion error: Execution error: Invalid batch column at '0' has null but schema specifies non-nullable': SQL error: ParserError(\"Expected: an SQL statement, found: DataFusion at Line: 3, Column: 1\")",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:15",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+      "line_number": 15,
+      "sql": "insert into table_without_values values(NULL, 300);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'insert into table_without_values values(NULL, 300);': Error during planning: table 'datafusion.public.table_without_values' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:18",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+      "line_number": 18,
+      "sql": "insert into table_without_values values(3, 300), (NULL, 400);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'insert into table_without_values values(3, 300), (NULL, 400);': Error during planning: table 'datafusion.public.table_without_values' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:21",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+      "line_number": 21,
+      "sql": "insert into test_column_defaults(a) values(2)\n----\nDataFusion error: Execution error: Invalid batch column at '1' has null but schema specifies non-nullable",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'insert into test_column_defaults(a) values(2)\n----\nDataFusion error: Execution error: Invalid batch column at '1' has null but schema specifies non-nullable': SQL error: ParserError(\"Expected: end of statement, found: DataFusion at Line: 3, Column: 1\")",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:26",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+      "line_number": 26,
+      "sql": "create table test_column_defaults(a int, b int default a+1)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'create table test_column_defaults(a int, b int default a+1)': Schema error: No field named a.",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+      "summary": {
+        "total_cases": 8,
+        "passed_cases": 8,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 8,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "statement:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+          "line_number": 1,
+          "sql": "insert into table_without_values(id, id) values(3, 3);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'insert into table_without_values(id, id) values(3, 3);': Error during planning: table 'datafusion.public.table_without_values' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+          "line_number": 4,
+          "sql": "insert into table_without_values(name, id) values(4, 'zoo');",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'insert into table_without_values(name, id) values(4, 'zoo');': Error during planning: table 'datafusion.public.table_without_values' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+          "line_number": 7,
+          "sql": "insert into table_without_values(id) values(4, 'zoo');",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'insert into table_without_values(id) values(4, 'zoo');': Error during planning: table 'datafusion.public.table_without_values' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+          "line_number": 10,
+          "sql": "insert into table_without_values(field2) values(300);\n----\nDataFusion error: Execution error: Invalid batch column at '0' has null but schema specifies non-nullable",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'insert into table_without_values(field2) values(300);\n----\nDataFusion error: Execution error: Invalid batch column at '0' has null but schema specifies non-nullable': SQL error: ParserError(\"Expected: an SQL statement, found: DataFusion at Line: 3, Column: 1\")",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:15",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+          "line_number": 15,
+          "sql": "insert into table_without_values values(NULL, 300);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'insert into table_without_values values(NULL, 300);': Error during planning: table 'datafusion.public.table_without_values' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:18",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+          "line_number": 18,
+          "sql": "insert into table_without_values values(3, 300), (NULL, 400);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'insert into table_without_values values(3, 300), (NULL, 400);': Error during planning: table 'datafusion.public.table_without_values' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:21",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+          "line_number": 21,
+          "sql": "insert into test_column_defaults(a) values(2)\n----\nDataFusion error: Execution error: Invalid batch column at '1' has null but schema specifies non-nullable",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'insert into test_column_defaults(a) values(2)\n----\nDataFusion error: Execution error: Invalid batch column at '1' has null but schema specifies non-nullable': SQL error: ParserError(\"Expected: end of statement, found: DataFusion at Line: 3, Column: 1\")",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:26",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_267/statement_error_error_insert_residual_full.slt",
+          "line_number": 26,
+          "sql": "create table test_column_defaults(a int, b int default a+1)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'create table test_column_defaults(a int, b int default a+1)': Schema error: No field named a.",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

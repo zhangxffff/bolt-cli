@@ -1,0 +1,277 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+  "summary": {
+    "total_cases": 9,
+    "passed_cases": 9,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 9,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "statement:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "line_number": 1,
+      "sql": "CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT references sales_global_with_pk_alternate(sn),\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT references sales_global_with_pk_alternate(sn),\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)': Error during planning: Foreign key constraints are not currently supported",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:15",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "line_number": 15,
+      "sql": "CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT REFERENCES sales_global_with_pk_alternate(sn),\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT REFERENCES sales_global_with_pk_alternate(sn),\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)': Error during planning: Foreign key constraints are not currently supported",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:29",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "line_number": 29,
+      "sql": "CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT,\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT,\n  FOREIGN KEY (sn)\n  REFERENCES sales_global_with_pk_alternate(sn)\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT,\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT,\n  FOREIGN KEY (sn)\n  REFERENCES sales_global_with_pk_alternate(sn)\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)': Error during planning: Foreign key constraints are not currently supported",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:45",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "line_number": 45,
+      "sql": "SELECT r.sn, SUM(l.amount), r.amount\n  FROM sales_global_with_composite_pk AS l\n  JOIN sales_global_with_composite_pk AS r\n  ON l.sn >= r.sn\n  GROUP BY r.sn\n  ORDER BY r.sn",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT r.sn, SUM(l.amount), r.amount\n  FROM sales_global_with_composite_pk AS l\n  JOIN sales_global_with_composite_pk AS r\n  ON l.sn >= r.sn\n  GROUP BY r.sn\n  ORDER BY r.sn': Error during planning: table 'datafusion.public.sales_global_with_composite_pk' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:53",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "line_number": 53,
+      "sql": "SELECT r.sn, r.amount, SUM(r.amount)\n  FROM (SELECT *\n    FROM sales_global_with_unique as l\n    LEFT JOIN sales_global_with_unique as r\n    ON l.amount >= r.amount + 10)\n  GROUP BY r.sn\nORDER BY r.sn",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT r.sn, r.amount, SUM(r.amount)\n  FROM (SELECT *\n    FROM sales_global_with_unique as l\n    LEFT JOIN sales_global_with_unique as r\n    ON l.amount >= r.amount + 10)\n  GROUP BY r.sn\nORDER BY r.sn': Error during planning: table 'datafusion.public.sales_global_with_unique' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:62",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "line_number": 62,
+      "sql": "SELECT l.sn, r.sn, SUM(l.amount), r.amount\n  FROM sales_global_with_pk AS l\n  JOIN sales_global_with_pk AS r\n  ON l.sn >= r.sn\n  GROUP BY l.sn\n  ORDER BY l.sn",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT l.sn, r.sn, SUM(l.amount), r.amount\n  FROM sales_global_with_pk AS l\n  JOIN sales_global_with_pk AS r\n  ON l.sn >= r.sn\n  GROUP BY l.sn\n  ORDER BY l.sn': Error during planning: table 'datafusion.public.sales_global_with_pk' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:70",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "line_number": 70,
+      "sql": "SELECT r.sn, SUM(r.amount), rn1\nFROM\n  (SELECT r.ts, r.sn, r.amount,\n          ROW_NUMBER() OVER() AS rn1\n   FROM\n     (SELECT *\n      FROM sales_global_with_pk AS l\n      JOIN sales_global_with_pk AS r ON l.sn >= r.sn))\nGROUP BY r.sn",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT r.sn, SUM(r.amount), rn1\nFROM\n  (SELECT r.ts, r.sn, r.amount,\n          ROW_NUMBER() OVER() AS rn1\n   FROM\n     (SELECT *\n      FROM sales_global_with_pk AS l\n      JOIN sales_global_with_pk AS r ON l.sn >= r.sn))\nGROUP BY r.sn': Error during planning: table 'datafusion.public.sales_global_with_pk' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:81",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "line_number": 81,
+      "sql": "SELECT a, b, NTH_VALUE(c, 2 ORDER BY c ASC), NTH_VALUE(c, 3 ORDER BY d ASC)\nFROM multiple_ordered_table\nGROUP BY a, b\nORDER BY a, b;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT a, b, NTH_VALUE(c, 2 ORDER BY c ASC), NTH_VALUE(c, 3 ORDER BY d ASC)\nFROM multiple_ordered_table\nGROUP BY a, b\nORDER BY a, b;': Error during planning: table 'datafusion.public.multiple_ordered_table' not found",
+      "exit_code": null
+    },
+    {
+      "case_id": "statement:87",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "line_number": 87,
+      "sql": "SELECT a, b, COUNT(1)\nFROM multiple_ordered_table\nGROUP BY 1, 2, 4, 5, 6;",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT a, b, COUNT(1)\nFROM multiple_ordered_table\nGROUP BY 1, 2, 4, 5, 6;': Error during planning: table 'datafusion.public.multiple_ordered_table' not found",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+      "summary": {
+        "total_cases": 9,
+        "passed_cases": 9,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 9,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "statement:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+          "line_number": 1,
+          "sql": "CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT references sales_global_with_pk_alternate(sn),\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT references sales_global_with_pk_alternate(sn),\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)': Error during planning: Foreign key constraints are not currently supported",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:15",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+          "line_number": 15,
+          "sql": "CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT REFERENCES sales_global_with_pk_alternate(sn),\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT REFERENCES sales_global_with_pk_alternate(sn),\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)': Error during planning: Foreign key constraints are not currently supported",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:29",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+          "line_number": 29,
+          "sql": "CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT,\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT,\n  FOREIGN KEY (sn)\n  REFERENCES sales_global_with_pk_alternate(sn)\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'CREATE TABLE sales_global_with_foreign_key (zip_code INT,\n  country VARCHAR(3),\n  sn INT,\n  ts TIMESTAMP,\n  currency VARCHAR(3),\n  amount FLOAT,\n  FOREIGN KEY (sn)\n  REFERENCES sales_global_with_pk_alternate(sn)\n) as VALUES\n  (0, 'GRC', 0, '2022-01-01 06:00:00'::timestamp, 'EUR', 30.0),\n  (1, 'FRA', 1, '2022-01-01 08:00:00'::timestamp, 'EUR', 50.0),\n  (1, 'TUR', 2, '2022-01-01 11:30:00'::timestamp, 'TRY', 75.0),\n  (1, 'FRA', 3, '2022-01-02 12:00:00'::timestamp, 'EUR', 200.0),\n  (1, 'TUR', 4, '2022-01-03 10:00:00'::timestamp, 'TRY', 100.0)': Error during planning: Foreign key constraints are not currently supported",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:45",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+          "line_number": 45,
+          "sql": "SELECT r.sn, SUM(l.amount), r.amount\n  FROM sales_global_with_composite_pk AS l\n  JOIN sales_global_with_composite_pk AS r\n  ON l.sn >= r.sn\n  GROUP BY r.sn\n  ORDER BY r.sn",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT r.sn, SUM(l.amount), r.amount\n  FROM sales_global_with_composite_pk AS l\n  JOIN sales_global_with_composite_pk AS r\n  ON l.sn >= r.sn\n  GROUP BY r.sn\n  ORDER BY r.sn': Error during planning: table 'datafusion.public.sales_global_with_composite_pk' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:53",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+          "line_number": 53,
+          "sql": "SELECT r.sn, r.amount, SUM(r.amount)\n  FROM (SELECT *\n    FROM sales_global_with_unique as l\n    LEFT JOIN sales_global_with_unique as r\n    ON l.amount >= r.amount + 10)\n  GROUP BY r.sn\nORDER BY r.sn",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT r.sn, r.amount, SUM(r.amount)\n  FROM (SELECT *\n    FROM sales_global_with_unique as l\n    LEFT JOIN sales_global_with_unique as r\n    ON l.amount >= r.amount + 10)\n  GROUP BY r.sn\nORDER BY r.sn': Error during planning: table 'datafusion.public.sales_global_with_unique' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:62",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+          "line_number": 62,
+          "sql": "SELECT l.sn, r.sn, SUM(l.amount), r.amount\n  FROM sales_global_with_pk AS l\n  JOIN sales_global_with_pk AS r\n  ON l.sn >= r.sn\n  GROUP BY l.sn\n  ORDER BY l.sn",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT l.sn, r.sn, SUM(l.amount), r.amount\n  FROM sales_global_with_pk AS l\n  JOIN sales_global_with_pk AS r\n  ON l.sn >= r.sn\n  GROUP BY l.sn\n  ORDER BY l.sn': Error during planning: table 'datafusion.public.sales_global_with_pk' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:70",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+          "line_number": 70,
+          "sql": "SELECT r.sn, SUM(r.amount), rn1\nFROM\n  (SELECT r.ts, r.sn, r.amount,\n          ROW_NUMBER() OVER() AS rn1\n   FROM\n     (SELECT *\n      FROM sales_global_with_pk AS l\n      JOIN sales_global_with_pk AS r ON l.sn >= r.sn))\nGROUP BY r.sn",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT r.sn, SUM(r.amount), rn1\nFROM\n  (SELECT r.ts, r.sn, r.amount,\n          ROW_NUMBER() OVER() AS rn1\n   FROM\n     (SELECT *\n      FROM sales_global_with_pk AS l\n      JOIN sales_global_with_pk AS r ON l.sn >= r.sn))\nGROUP BY r.sn': Error during planning: table 'datafusion.public.sales_global_with_pk' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:81",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+          "line_number": 81,
+          "sql": "SELECT a, b, NTH_VALUE(c, 2 ORDER BY c ASC), NTH_VALUE(c, 3 ORDER BY d ASC)\nFROM multiple_ordered_table\nGROUP BY a, b\nORDER BY a, b;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT a, b, NTH_VALUE(c, 2 ORDER BY c ASC), NTH_VALUE(c, 3 ORDER BY d ASC)\nFROM multiple_ordered_table\nGROUP BY a, b\nORDER BY a, b;': Error during planning: table 'datafusion.public.multiple_ordered_table' not found",
+          "exit_code": null
+        },
+        {
+          "case_id": "statement:87",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_266/statement_error_error_group_by_residual_full.slt",
+          "line_number": 87,
+          "sql": "SELECT a, b, COUNT(1)\nFROM multiple_ordered_table\nGROUP BY 1, 2, 4, 5, 6;",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT a, b, COUNT(1)\nFROM multiple_ordered_table\nGROUP BY 1, 2, 4, 5, 6;': Error during planning: table 'datafusion.public.multiple_ordered_table' not found",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "pattern_id": "statement:error",
+  "subpattern_id": "statement:error:functions_residual",
+  "total_cases": 9,
+  "slice_source": {
+    "source_root": "test_files",
+    "selection_policy": "single_file_statement_error_round_265",
+    "eligible_cases": 9,
+    "eligible_files": 1
+  },
+  "setup_flags": {
+    "catalog": false,
+    "multi_statement": false,
+    "external_setup": false
+  },
+  "sample_cases": [
+    "functions.slt:211",
+    "functions.slt:214",
+    "functions.slt:282",
+    "functions.slt:286",
+    "functions.slt:298",
+    "functions.slt:302",
+    "functions.slt:310",
+    "functions.slt:314",
+    "functions.slt:410"
+  ],
+  "broad_cases": [
+    "functions.slt:211",
+    "functions.slt:214",
+    "functions.slt:282",
+    "functions.slt:286",
+    "functions.slt:298",
+    "functions.slt:302",
+    "functions.slt:310",
+    "functions.slt:314",
+    "functions.slt:410"
+  ],
+  "representative_files": [
+    {
+      "file": "functions.slt",
+      "statement_error_cases": 9,
+      "setup_free": true
+    }
+  ],
+  "estimated_risk": {
+    "level": "medium",
+    "reason": "Auto-generated coverage-first statement:error round using extracted statement error blocks only."
+  }
+}

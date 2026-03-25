@@ -1,0 +1,29 @@
+statement error Function 'substr' failed to match any signature
+SELECT substr(1, 3)
+
+statement error Function 'substr' failed to match any signature
+SELECT substr(1, 3, 4)
+
+statement error Did you mean 'arrow_typeof'?
+SELECT arrowtypeof(v1) from test;
+
+statement error Did you mean 'to_timestamp_seconds'?
+SELECT to_TIMESTAMPS_second(v2) from test;
+
+statement error Did you mean 'stddev'?
+SELECT STDEV(v1) from test;
+
+statement error
+SELECT COVARIA(1,1);
+----
+DataFusion error: Error during planning: Invalid function 'covaria'.
+Did you mean 'covar'?
+
+statement error
+SELECT v1, v2, SUMM(v2) OVER(ORDER BY v1) from test;
+
+statement error Did you mean 'row_number'?
+SELECT v1, v2, ROWNUMBER() OVER(ORDER BY v1) from test;
+
+statement error Error during planning: Invalid function 'SQRT'
+SELECT "SQRT"(column1) FROM t
