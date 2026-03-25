@@ -1,0 +1,14 @@
+query I
+SELECT CHAR_LENGTH('Spark SQL ');
+----
+10
+
+query I
+SELECT char_length('Spark SQL ');
+----
+10
+
+query I
+SELECT char_length(x'537061726b2053514c');
+----
+9
