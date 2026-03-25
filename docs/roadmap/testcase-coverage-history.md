@@ -4824,12 +4824,134 @@ Use this template for every new round:
 - New supported patterns: `query:error:datetime:arith_timestamp_duration within `query:error``
 - New TODO patterns: `none`
 - Top failure reasons: `none`
-- Related commit: `probe`
+- Related commit: `feat: coverage rounds 233-238 support query:error (+17 pass, +17 runnable)`
 - Global snapshot: `.artifacts/coverage/snapshots/232/global-summary.json`
 - Artifacts:
   - `.artifacts/coverage/232/summary.json`
   - `.artifacts/coverage/232/sample-report.json`
   - `.artifacts/coverage/232/broad-report.json`
+### Round `233`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:spark:datetime:unix`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_spark_datetime_unix.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_spark_datetime_unix.json)
+- Sample cases: `4`
+- Broad cases: `4`
+- Runnable cases: `4`
+- Passed cases: `4`
+- New passes this round: `4`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:spark:datetime:unix within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 233-238 support query:error (+17 pass, +17 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/233/summary.json`
+  - `.artifacts/coverage/233/sample-report.json`
+  - `.artifacts/coverage/233/broad-report.json`
+### Round `234`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:spark:string:base64`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_spark_string_base64.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_spark_string_base64.json)
+- Sample cases: `4`
+- Broad cases: `4`
+- Runnable cases: `4`
+- Passed cases: `4`
+- New passes this round: `4`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:spark:string:base64 within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 233-238 support query:error (+17 pass, +17 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/234/summary.json`
+  - `.artifacts/coverage/234/sample-report.json`
+  - `.artifacts/coverage/234/broad-report.json`
+### Round `236`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:datetime:arith_timestamp_interval`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_datetime_arith_timestamp_interval.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_datetime_arith_timestamp_interval.json)
+- Sample cases: `3`
+- Broad cases: `3`
+- Runnable cases: `3`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:datetime:arith_timestamp_interval within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 233-238 support query:error (+17 pass, +17 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/236/summary.json`
+  - `.artifacts/coverage/236/sample-report.json`
+  - `.artifacts/coverage/236/broad-report.json`
+### Round `237`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:distinct_on`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_distinct_on.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_distinct_on.json)
+- Sample cases: `3`
+- Broad cases: `3`
+- Runnable cases: `3`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:distinct_on within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 233-238 support query:error (+17 pass, +17 runnable)`
+- Artifacts:
+  - `.artifacts/coverage/237/summary.json`
+  - `.artifacts/coverage/237/sample-report.json`
+  - `.artifacts/coverage/237/broad-report.json`
+### Round `235`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:datetime:arith_time_time`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_datetime_arith_time_time.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_datetime_arith_time_time.json)
+- Sample cases: `3`
+- Broad cases: `3`
+- Runnable cases: `3`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:datetime:arith_time_time within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `feat: coverage rounds 233-238 support query:error (+17 pass, +17 runnable)`
+- Global snapshot: `.artifacts/coverage/snapshots/235/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/235/summary.json`
+  - `.artifacts/coverage/235/sample-report.json`
+  - `.artifacts/coverage/235/broad-report.json`
+### Round `238`
+- Date: `2026-03-24`
+- Target patterns: `query:error`, `query:error:order`
+- Corpus scope: upstream-derived query:error slice from [query:error.error_order.json](../../rust/bolt_sqllogictest/fixtures/upstream_manifests/query:error.error_order.json)
+- Sample cases: `3`
+- Broad cases: `3`
+- Runnable cases: `3`
+- Passed cases: `3`
+- New passes this round: `3`
+- Failed cases: `0`
+- Classified failures: `0`
+- Skipped cases: `0`
+- New supported patterns: `query:error:order within `query:error``
+- New TODO patterns: `none`
+- Top failure reasons: `none`
+- Related commit: `probe`
+- Global snapshot: `.artifacts/coverage/snapshots/238/global-summary.json`
+- Artifacts:
+  - `.artifacts/coverage/238/summary.json`
+  - `.artifacts/coverage/238/sample-report.json`
+  - `.artifacts/coverage/238/broad-report.json`
 ## Commit Rule
 - If a round adds any newly passing testcase, that round must end with a dedicated git commit.
 - The corresponding commit message must include the round id and the coverage delta summary.

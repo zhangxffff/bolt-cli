@@ -1,0 +1,147 @@
+{
+  "bolt_cli": "/tmp/bolt-cli-with-dev-helper.sh",
+  "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+  "summary": {
+    "total_cases": 4,
+    "passed_cases": 4,
+    "failed_cases": 0,
+    "known_failure_cases": 0,
+    "unexpected_failure_cases": 0,
+    "category_counts": {
+      "pass": 0,
+      "frontend_gap": 4,
+      "compatibility_gap": 0,
+      "runtime_error": 0,
+      "protocol_error": 0,
+      "unknown_error": 0
+    }
+  },
+  "results": [
+    {
+      "case_id": "query:1",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+      "line_number": 1,
+      "sql": "SELECT unix_date('1970-01-02'::string);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT unix_date('1970-01-02'::string);': Error during planning: Invalid function 'unix_date'.\nDid you mean 'to_date'?",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:4",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+      "line_number": 4,
+      "sql": "SELECT unix_micros('1970-01-01 00:00:01Z'::string);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT unix_micros('1970-01-01 00:00:01Z'::string);': Error during planning: Invalid function 'unix_micros'.\nDid you mean 'cos'?",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:7",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+      "line_number": 7,
+      "sql": "SELECT unix_millis('1970-01-01 00:00:01Z'::string);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT unix_millis('1970-01-01 00:00:01Z'::string);': Error during planning: Invalid function 'unix_millis'.\nDid you mean 'nullif'?",
+      "exit_code": null
+    },
+    {
+      "case_id": "query:10",
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+      "line_number": 10,
+      "sql": "SELECT unix_seconds('1970-01-01 00:00:01Z'::string);",
+      "expected_category": "error",
+      "actual_category": "frontend_gap",
+      "matched": true,
+      "status": "error",
+      "planner": "datafusion-substrait",
+      "message": "failed to plan SQL 'SELECT unix_seconds('1970-01-01 00:00:01Z'::string);': Error during planning: Invalid function 'unix_seconds'.\nDid you mean 'url_decode'?",
+      "exit_code": null
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+      "summary": {
+        "total_cases": 4,
+        "passed_cases": 4,
+        "failed_cases": 0,
+        "known_failure_cases": 0,
+        "unexpected_failure_cases": 0,
+        "category_counts": {
+          "pass": 0,
+          "frontend_gap": 4,
+          "compatibility_gap": 0,
+          "runtime_error": 0,
+          "protocol_error": 0,
+          "unknown_error": 0
+        }
+      },
+      "results": [
+        {
+          "case_id": "query:1",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+          "line_number": 1,
+          "sql": "SELECT unix_date('1970-01-02'::string);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT unix_date('1970-01-02'::string);': Error during planning: Invalid function 'unix_date'.\nDid you mean 'to_date'?",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:4",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+          "line_number": 4,
+          "sql": "SELECT unix_micros('1970-01-01 00:00:01Z'::string);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT unix_micros('1970-01-01 00:00:01Z'::string);': Error during planning: Invalid function 'unix_micros'.\nDid you mean 'cos'?",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:7",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+          "line_number": 7,
+          "sql": "SELECT unix_millis('1970-01-01 00:00:01Z'::string);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT unix_millis('1970-01-01 00:00:01Z'::string);': Error during planning: Invalid function 'unix_millis'.\nDid you mean 'nullif'?",
+          "exit_code": null
+        },
+        {
+          "case_id": "query:10",
+          "fixture": "/home/zhangxffff/Workspace/bolt-cli/rust/bolt_sqllogictest/fixtures/curated/round_233/query_error_error_spark_datetime_unix_full.slt",
+          "line_number": 10,
+          "sql": "SELECT unix_seconds('1970-01-01 00:00:01Z'::string);",
+          "expected_category": "error",
+          "actual_category": "frontend_gap",
+          "matched": true,
+          "status": "error",
+          "planner": "datafusion-substrait",
+          "message": "failed to plan SQL 'SELECT unix_seconds('1970-01-01 00:00:01Z'::string);': Error during planning: Invalid function 'unix_seconds'.\nDid you mean 'url_decode'?",
+          "exit_code": null
+        }
+      ]
+    }
+  ]
+}
