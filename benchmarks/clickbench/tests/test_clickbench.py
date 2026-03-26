@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import stat
 import tempfile
 import unittest
 
@@ -16,6 +17,7 @@ from benchmarks.clickbench.clickbench import (
     load_query_definitions,
     load_upstream_query_definitions,
     render_query,
+    run_query,
     write_ledger,
 )
 
@@ -522,6 +524,48 @@ class ClickBenchHarnessTest(unittest.TestCase):
                 '{"status":"error","planner":"datafusion-substrait","message":"helper returned an uncategorized planner failure"}'
             ),
         )
+        self.assertEqual(
+            BenchmarkBucket.TIMEOUT,
+            classify_bolt_output(
+                '{"status":"error","category":"timeout","planner":"bolt-cli","message":"query timed out after 20.0s"}'
+            ),
+        )
+
+    def test_run_query_marks_timeout_bucket(self) -> None:
+        query = QueryDefinition(
+            query_id=23,
+            name="q23",
+            sql_file=Path("q23.sql"),
+            sql='SELECT * FROM hits WHERE "URL" LIKE \'%google%\';',
+            provenance="test",
+            requires_hits_view=True,
+            dataset_alias="hits_raw",
+            expected_bucket=BenchmarkBucket.RUNTIME_GAP,
+            dataset_format="parquet",
+            notes="timeout",
+        )
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            cli_path = Path(temp_dir) / "slow-bolt-cli"
+            cli_path.write_text(
+                "#!/usr/bin/env python3\n"
+                "import time\n"
+                "time.sleep(1)\n",
+                encoding="utf-8",
+            )
+            cli_path.chmod(cli_path.stat().st_mode | stat.S_IXUSR)
+
+            result = run_query(
+                cli_path,
+                self.dataset_path,
+                query,
+                timeout_seconds=0.05,
+            )
+
+        self.assertEqual(BenchmarkBucket.TIMEOUT, result.bucket)
+        self.assertEqual("timeout", result.category)
+        self.assertEqual(124, result.exit_code)
+        self.assertIn("timed out", result.message)
 
 
 if __name__ == "__main__":

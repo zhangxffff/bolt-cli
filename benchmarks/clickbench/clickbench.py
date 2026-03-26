@@ -66,6 +66,7 @@ class BenchmarkBucket(str, Enum):
     COMPATIBILITY_GAP = "compatibility_gap"
     CONVERTER_GAP = "converter_gap"
     RUNTIME_GAP = "runtime_gap"
+    TIMEOUT = "timeout"
 
 
 @dataclass(frozen=True)
@@ -216,6 +217,8 @@ def _classify_category(category: str | None) -> BenchmarkBucket | None:
         return BenchmarkBucket.CONVERTER_GAP
     if category == "frontend_gap":
         return BenchmarkBucket.FRONTEND_GAP
+    if category == "timeout":
+        return BenchmarkBucket.TIMEOUT
     return None
 
 
@@ -324,12 +327,45 @@ def _parse_response(stdout: str, stderr: str, exit_code: int) -> dict[str, Any]:
     }
 
 
-def run_query(cli_path: Path, dataset_path: Path, query: QueryDefinition) -> BenchmarkResult:
+def run_query(
+    cli_path: Path,
+    dataset_path: Path,
+    query: QueryDefinition,
+    *,
+    timeout_seconds: float | None = None,
+) -> BenchmarkResult:
     """Execute one ClickBench query through bolt-cli and collect a ledger row."""
 
     command = build_command(cli_path, dataset_path, query)
     started = time.perf_counter()
-    completed = subprocess.run(command, capture_output=True, text=True, check=False)
+    try:
+        completed = subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=timeout_seconds,
+        )
+    except subprocess.TimeoutExpired:
+        duration_ms = (time.perf_counter() - started) * 1000.0
+        timeout_label = (
+            f"{timeout_seconds:.3f}s" if timeout_seconds is not None else "configured timeout"
+        )
+        return BenchmarkResult(
+            query_id=query.query_id,
+            name=query.name,
+            sql_file=query.sql_file.name,
+            bucket=BenchmarkBucket.TIMEOUT,
+            status="error",
+            category="timeout",
+            planner="bolt-cli",
+            exit_code=124,
+            duration_ms=round(duration_ms, 3),
+            dataset=str(dataset_path),
+            rewritten_sql=render_query(query),
+            diagnostics=[],
+            message=f"query timed out after {timeout_label}",
+        )
     duration_ms = (time.perf_counter() - started) * 1000.0
     response = _parse_response(completed.stdout, completed.stderr, completed.returncode)
     bucket = classify_bolt_output(response)
@@ -565,6 +601,11 @@ def build_parser() -> argparse.ArgumentParser:
     run_parser = subparsers.add_parser("run", help="Run seed ClickBench queries through bolt-cli.")
     run_parser.add_argument("--bolt-cli", type=Path, required=True, help="Path to bolt-cli binary.")
     run_parser.add_argument("--dataset", type=Path, required=True, help="Path to ClickBench Parquet dataset.")
+    run_parser.add_argument(
+        "--timeout-seconds",
+        type=float,
+        help="Optional per-query timeout for bolt-cli execution.",
+    )
     selection = run_parser.add_mutually_exclusive_group(required=True)
     selection.add_argument("--query-id", type=int, help="Single query id from the manifest.")
     selection.add_argument("--all", action="store_true", help="Run all queries in the manifest.")
@@ -605,7 +646,15 @@ def main(argv: list[str] | None = None) -> int:
 
     queries = load_corpus(args.manifest, args.corpus_mode, args.upstream_query_dir)
     selected_queries = _select_queries(queries, args.query_id, args.all)
-    results = [run_query(args.bolt_cli, args.dataset, query) for query in selected_queries]
+    results = [
+        run_query(
+            args.bolt_cli,
+            args.dataset,
+            query,
+            timeout_seconds=args.timeout_seconds,
+        )
+        for query in selected_queries
+    ]
     corpus_source, reference_commit = _build_corpus_source(
         args.manifest,
         args.corpus_mode,

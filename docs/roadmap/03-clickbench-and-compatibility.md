@@ -32,7 +32,7 @@ The repair strategy for this stage is now rewrite-first: DataFusion-specific Sub
 | Completed At | TBD |
 | Changed Files | `benchmarks/clickbench/clickbench.py`; `benchmarks/clickbench/tests/test_clickbench.py`; `docs/roadmap/03-clickbench-and-compatibility.md` |
 | Commands Run | `python3 -m unittest discover -s benchmarks/clickbench/tests -p 'test_*.py'`; `python3 -m unittest benchmarks.clickbench.tests.test_clickbench`; `python3 benchmarks/clickbench/clickbench.py list`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries list`; `python3 benchmarks/clickbench/clickbench.py run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-seed-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /home/zhangxffff/Workspace/bolt-cli/.artifacts/clickbench/fresh-full-ledger.json`; `python3 benchmarks/clickbench/clickbench.py --corpus-mode full --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries run --bolt-cli /home/zhangxffff/Workspace/bolt-cli/_build/Release/_build/Release/cpp/bolt-cli --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet --all --output /tmp/clickbench-full-ledger-stage036.json`; `git diff --check -- benchmarks/clickbench/clickbench.py benchmarks/clickbench/tests/test_clickbench.py docs/roadmap/03-clickbench-and-compatibility.md` |
-| Verification Result | passed for the Stage `03.1` / `03.5` contract freeze: the full-ledger payload now treats the current top-level and per-row JSON fields as a stable compatibility surface, and `frontend_gap` is only inferred for uncategorized DataFusion planner failures whose message starts with `failed to plan SQL `; the latest completed full baseline at `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json` records `43` queries total with `20 pass`, `12 converter_gap`, and `11 runtime_gap` |
+| Verification Result | passed for the Stage `03.1` / `03.5` contract freeze: the full-ledger payload now treats the current top-level and per-row JSON fields as a stable compatibility surface, and `frontend_gap` is only inferred for uncategorized DataFusion planner failures whose message starts with `failed to plan SQL `; the latest refreshed per-query baseline on the current integration stack records `43` queries total with `23 pass`, `14 runtime_gap`, `3 converter_gap`, and `3 timeout` |
 | Review Result | self-reviewed |
 | Next Action | finish the current rewrite checkpoint, refresh the full ledger, and then split the remaining ClickBench failures into Bolt-side work fronts for `HAVING COUNT(*) > const`, constant wrapping, cast special forms, and mixed-integer `eq` |
 
@@ -52,6 +52,7 @@ The repair strategy for this stage is now rewrite-first: DataFusion-specific Sub
   - stripping ClickBench-only comment directives such as `binary_as_string=true` inside the harness before invoking `bolt-cli`
   - command construction for `bolt-cli --format json --table hits_raw=...`
   - subprocess execution and machine-readable ledger output
+  - optional per-query timeout classification via `--timeout-seconds`
 - The frozen top-level ledger contract is now:
   - `bolt_cli`
   - `corpus_mode`
@@ -87,22 +88,22 @@ The repair strategy for this stage is now rewrite-first: DataFusion-specific Sub
 - Verified against the local `hits.parquet` dataset:
   - seed mode still emits a 3-row ledger for `q0`, `q19`, and `q2`
   - full mode emits a 43-row ledger with top-level `corpus_mode`, `corpus_source`, `reference_commit`, `dataset`, `bolt_cli`, `generated_at`, and `results`
-  - the latest completed full-ledger baseline is recorded at `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json`
-  - that completed artifact records `43` queries total with:
-    - `20 pass`
-    - `12 converter_gap`
-    - `11 runtime_gap`
-  - the completed artifact therefore proves the rewrite path is materially reducing ClickBench failures, but it is not the final residual classification
-  - after the current uncommitted rewrite checkpoint, targeted reruns show:
-    - `q2` and `q18` now pass
-    - `q27` and `q28` are no longer blocked by missing scalar function mapping; they now crash in Bolt execution when `HAVING COUNT(*) > const` is present
-    - `q29` is no longer blocked by `function id 0`; it now crashes in Bolt constant wrapping
-    - `q37` is no longer blocked by missing scalar function mapping; it now crashes in Bolt cast special-form construction
-    - `q39` still reruns as a generic Bolt-side `-11` and needs its own minimal repro before a narrower classification is safe to record
-  - the current dominant residual families are therefore:
-    - Bolt aggregate residuals: `q9`, `q32`
-    - Bolt execution/runtime crashes: `q27`, `q28`, `q29`, `q37`
-    - generic Bolt-side `-11` residuals that still need per-query crash classification: `q1`, `q7`, `q19`, `q20`, `q21`, `q22`, `q23`, `q34`, `q35`, `q36`, `q39`, `q40`, `q41`, `q42`
+  - the prior completed full-ledger artifact remains `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json`
+  - the current integration stack has since been rerun query-by-query with explicit timeouts, producing a newer working baseline of:
+    - `23 pass`
+    - `14 runtime_gap`
+    - `3 converter_gap`
+    - `3 timeout`
+  - current passing queries are:
+    - `q1`, `q4`, `q5`, `q7`, `q8`, `q10`, `q11`, `q12`, `q13`, `q14`, `q15`, `q16`, `q17`, `q19`, `q20`, `q24`, `q25`, `q26`, `q30`, `q31`, `q33`, `q34`, `q35`
+  - current residual families are:
+    - `timeout`: `q0`, `q23`, `q29`
+    - `converter_gap`: `q6`, `q36`, `q37`
+    - `runtime_gap`: `q2`, `q3`, `q9`, `q18`, `q21`, `q22`, `q27`, `q28`, `q32`, `q38`, `q39`, `q40`, `q41`, `q42`
+  - the timeout family is now explicit harness behavior rather than an implicit “long-running query” note:
+    - `q0` (`COUNT(*)`) exceeds `60s`
+    - `q23` (`LIKE ... ORDER BY ... LIMIT`) exceeds `60s`
+    - `q29` (many `SUM(col + const)` measures) exceeds `60s`
 
 ## Decision Log
 - Keep compatibility and benchmark work together so regressions are visible in one place.
@@ -162,13 +163,16 @@ Current decision:
   - `equal` / `not_equal` / `like` driven `runtime_gap`
 - Feed this queue into the post-Stage `03` implementation plan instead of relying on ad hoc query sampling.
 Current baseline:
-- the latest completed full ledger is the `20 pass / 23 fail` artifact at `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json`.
-- the current rewrite checkpoint has already shifted several former rewrite failures into canonical Bolt residuals, so the next repair queue is:
-  - priority `1`: Bolt `HAVING COUNT(*) > const` crash (`q27`, `q28`)
-  - priority `2`: Bolt constant wrapping crash (`q29`)
-  - priority `3`: Bolt cast special-form crash (`q37`)
-  - priority `4`: Bolt aggregate residuals (`q9`, `q32`)
-  - priority `5`: remaining generic Bolt-side `-11` residuals (`q1`, `q7`, `q19`, `q20`, `q21`, `q22`, `q23`, `q34`, `q35`, `q36`, `q39`, `q40`, `q41`, `q42`)
+- the latest refreshed integration baseline is `23 pass / 20 fail`, with failures split into:
+  - `14 runtime_gap`
+  - `3 converter_gap`
+  - `3 timeout`
+- the next repair queue is now:
+  - priority `1`: timeout family (`q0`, `q23`, `q29`)
+  - priority `2`: converter crash family (`q6`, `q36`, `q37`)
+  - priority `3`: aggregate and post-aggregate runtime residuals (`q2`, `q9`, `q27`, `q28`, `q32`)
+  - priority `4`: field/projection/runtime residuals (`q3`, `q18`, `q21`, `q22`)
+  - priority `5`: mixed-type / cast / arithmetic residuals (`q38`, `q39`, `q40`, `q41`, `q42`)
 
 ### 03.7 Record optional post-rewrite gaps
 - When a DataFusion-shaped query can be lowered into a Bolt-compatible Substrait candidate, try that rewrite in `bolt-cli` first.

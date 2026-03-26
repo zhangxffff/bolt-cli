@@ -7,8 +7,8 @@ Captured at: 2026-03-24 UTC
 - Engine and Conan provider repo: `~/Workspace/bolt`
 - The DataFusion-to-Bolt-compatible Substrait rewrite/lowering layer belongs in `bolt-cli`, not in `bolt`.
 - If a rewritten plan is still unsupported by canonical `bolt`, that gap should be recorded as optional follow-up support instead of widening the mainline contract silently.
-- The latest completed full ClickBench ledger is `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json` with `20 pass`, `12 converter_gap`, and `11 runtime_gap`.
-- The current uncommitted ClickBench rewrite checkpoint already advances `q2` and `q18` to pass and shifts `q27/q28/q29/q37` into clearly Bolt-side residuals; `q39` is still a generic `-11` until it has its own minimal repro.
+- The latest refreshed ClickBench integration baseline is `23 pass`, `14 runtime_gap`, `3 converter_gap`, and `3 timeout`.
+- The ClickBench harness now supports explicit per-query timeout classification via `--timeout-seconds`; `q0`, `q23`, and `q29` currently exceed `60s` and are tracked as `timeout`, not generic runtime failures.
 - Stage `02` is closed as a Parquet-only MVP.
 - Stage `03A` is implemented locally: the ClickBench harness now supports both seed and full-corpus baseline generation.
 - Stage `03.6` is implemented locally: the ClickBench ledger now exposes a stable `repair_priority` queue that makes the aggregate and filter repair fronts explicit.
@@ -196,14 +196,21 @@ git -C /home/zhangxffff/Workspace/bolt diff --check -- bolt/substrait/SubstraitT
 - Verified full-corpus baseline:
   - total queries: `43`
   - latest completed ledger artifact: `.artifacts/clickbench/fresh-full-ledger-20260325-044951-parallel.json`
-  - completed bucket counts: `20 pass`, `12 converter_gap`, `11 runtime_gap`
-  - post-ledger targeted reruns after the current rewrite checkpoint now show:
-    - `q2`, `q18`: pass
-    - `q27`, `q28`: Bolt `HAVING COUNT(*) > const` execution crash
-    - `q29`: Bolt constant-wrapping crash
-    - `q37`: Bolt cast special-form crash
-    - `q9`, `q32`: Bolt aggregate residuals
-    - `q1`, `q7`, `q19`, `q20`, `q21`, `q22`, `q23`, `q34`, `q35`, `q36`, `q39`, `q40`, `q41`, `q42`: generic Bolt-side `-11` residuals pending per-query crash classification
+  - latest refreshed per-query integration baseline:
+    - `23 pass`
+    - `14 runtime_gap`
+    - `3 converter_gap`
+    - `3 timeout`
+  - current passing queries:
+    - `q1`, `q4`, `q5`, `q7`, `q8`, `q10`, `q11`, `q12`, `q13`, `q14`, `q15`, `q16`, `q17`, `q19`, `q20`, `q24`, `q25`, `q26`, `q30`, `q31`, `q33`, `q34`, `q35`
+  - current residual families:
+    - `timeout`: `q0`, `q23`, `q29`
+    - `converter_gap`: `q6`, `q36`, `q37`
+    - `runtime_gap`: `q2`, `q3`, `q9`, `q18`, `q21`, `q22`, `q27`, `q28`, `q32`, `q38`, `q39`, `q40`, `q41`, `q42`
+  - current next ClickBench priorities:
+    - timeout family first
+    - then converter crash family
+    - then grouped runtime residuals
   - explicit `frontend_gap` rule:
     - preserve `category=frontend_gap` when emitted directly
     - otherwise infer `frontend_gap` only when `status=error`, `planner=datafusion-substrait`, `category` is absent, and `message` starts with `failed to plan SQL `
