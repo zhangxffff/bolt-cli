@@ -100,6 +100,20 @@ bool isAggregateFunction(std::string_view name) {
              name) != kAggregateFunctionNames.end();
 }
 
+std::string aggregateFunctionLookupName(std::string_view name) {
+  const auto separator = name.find(':');
+  if (separator == std::string_view::npos) {
+    return std::string(name);
+  }
+
+  const auto baseName = name.substr(0, separator);
+  if (isAggregateFunction(baseName)) {
+    return std::string(baseName);
+  }
+
+  return std::string(name);
+}
+
 void collectReadFieldTypes(
     const ::substrait::Rel& rel,
     std::vector<::substrait::Type>* fieldTypes) {
@@ -226,24 +240,27 @@ void collectExtensionsAndAnchors(
     if (name.empty()) {
       continue;
     }
+    const auto lookupName = aggregateFunctionLookupName(name);
+    const bool aggregate = isAggregateFunction(lookupName);
     const auto anchor = extensionFunction.function_anchor();
     if (anchor == 0) {
       continue;
     }
-    context.nameToAnchor[std::string(name)] = anchor;
-    context.anchorToName[anchor] = std::string(name);
+    context.nameToAnchor[lookupName] = anchor;
+    context.anchorToName[anchor] = lookupName;
     context.anchorToExtension[anchor] =
         const_cast<::substrait::extensions::SimpleExtensionDeclaration_ExtensionFunction*>(
             &extensionFunction);
-    if (isAggregateFunction(name)) {
-      context.aggregateAnchorsByName[std::string(name)] = anchor;
+    if (aggregate) {
+      context.aggregateAnchorsByName[lookupName] = anchor;
     }
     usedAnchors.insert(anchor);
     nextAnchor = std::max(nextAnchor, anchor + 1);
   }
 
   auto chooseAnchor = [&](std::string_view name) -> uint32_t {
-    if (auto it = context.nameToAnchor.find(std::string(name));
+    const auto lookupName = aggregateFunctionLookupName(name);
+    if (auto it = context.nameToAnchor.find(lookupName);
         it != context.nameToAnchor.end()) {
       return it->second;
     }
@@ -253,8 +270,8 @@ void collectExtensionsAndAnchors(
       ++assigned;
     }
     usedAnchors.insert(assigned);
-    context.nameToAnchor[std::string(name)] = assigned;
-    context.anchorToName[assigned] = std::string(name);
+    context.nameToAnchor[lookupName] = assigned;
+    context.anchorToName[assigned] = lookupName;
     return assigned;
   };
 
@@ -267,21 +284,23 @@ void collectExtensionsAndAnchors(
     if (name.empty()) {
       continue;
     }
+    const auto lookupName = aggregateFunctionLookupName(name);
+    const bool aggregate = isAggregateFunction(lookupName);
     extensionFunction->set_name(name);
     const auto finalAnchor = chooseAnchor(name);
     if (extensionFunction->function_anchor() == 0) {
-      if (isAggregateFunction(name)) {
-        context.unboundAggregateNames.push_back(name);
+      if (aggregate) {
+        context.unboundAggregateNames.push_back(lookupName);
       } else {
         context.missingScalarAnchors.push_back(finalAnchor);
       }
     }
     extensionFunction->set_function_anchor(finalAnchor);
-    context.nameToAnchor[name] = finalAnchor;
-    context.anchorToName[finalAnchor] = name;
+    context.nameToAnchor[lookupName] = finalAnchor;
+    context.anchorToName[finalAnchor] = lookupName;
     context.anchorToExtension[finalAnchor] = extensionFunction;
-    if (isAggregateFunction(name)) {
-      context.aggregateAnchorsByName[name] = finalAnchor;
+    if (aggregate) {
+      context.aggregateAnchorsByName[lookupName] = finalAnchor;
     }
   }
 }
@@ -1683,8 +1702,8 @@ void rewriteRel(
       return;
     case ::substrait::Rel::kAggregate:
       materializeGroupingExpressions(rel->mutable_aggregate(), context);
-      annotateAggregateFunctionSignatures(rel->mutable_aggregate(), context);
       materializeAggregateArguments(rel->mutable_aggregate(), context);
+      annotateAggregateFunctionSignatures(rel->mutable_aggregate(), context);
       rewriteAggregateMeausres(rel->mutable_aggregate(), context);
       rewriteRel(rel->mutable_aggregate()->mutable_input(), context);
       return;

@@ -35,3 +35,19 @@ add_test(
   COMMAND bolt_cli_runtime_test
   WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
 )
+
+add_executable(
+  bolt_cli_rewrite_test
+  SubstraitPlanRewriterTest.cpp
+)
+target_link_libraries(
+  bolt_cli_rewrite_test
+  PRIVATE bolt_cli_base
+          GTest::gtest_main
+)
+
+add_test(
+  NAME bolt_cli_rewrite_test
+  COMMAND bolt_cli_rewrite_test
+  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+)
