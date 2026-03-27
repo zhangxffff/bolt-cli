@@ -15,6 +15,8 @@ This document is a detailed engineering record for the recent `bolt` and
 This document complements, but does not replace, the staged roadmap documents in
 `docs/roadmap/` and the shorter checkpoint doc in
 [`final-stability-checkpoint-2026-03-26.md`](/home/zhangxffff/Workspace/bolt-cli/docs/roadmap/final-stability-checkpoint-2026-03-26.md).
+For the fullest long-form archive, also see
+[`2026-03-complete-history-and-status.md`](/home/zhangxffff/Workspace/bolt-cli/docs/roadmap/2026-03-complete-history-and-status.md).
 
 ---
 
@@ -580,4 +582,3 @@ sqllogictest:
 - [testcase-coverage-history.md](/home/zhangxffff/Workspace/bolt-cli/docs/roadmap/testcase-coverage-history.md)
 - [testcase-pattern-todo.md](/home/zhangxffff/Workspace/bolt-cli/docs/roadmap/testcase-pattern-todo.md)
 - [final-stability-checkpoint-2026-03-26.md](/home/zhangxffff/Workspace/bolt-cli/docs/roadmap/final-stability-checkpoint-2026-03-26.md)
-

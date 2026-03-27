@@ -5,6 +5,8 @@ Captured at: 2026-03-24 UTC
 ## Summary
 - Primary implementation repo: `~/Workspace/bolt-cli`
 - Engine and Conan provider repo: `~/Workspace/bolt`
+- Long-form archive for the March 2026 effort:
+  [`2026-03-complete-history-and-status.md`](/home/zhangxffff/Workspace/bolt-cli/docs/roadmap/2026-03-complete-history-and-status.md)
 - The DataFusion-to-Bolt-compatible Substrait rewrite/lowering layer belongs in `bolt-cli`, not in `bolt`.
 - If a rewritten plan is still unsupported by canonical `bolt`, that gap should be recorded as optional follow-up support instead of widening the mainline contract silently.
 - The latest refreshed ClickBench integration baseline is `23 pass`, `14 runtime_gap`, `3 converter_gap`, and `3 timeout`.
