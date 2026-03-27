@@ -260,7 +260,8 @@ Major results:
 Progression:
 
 - early baseline: `0/43` pass
-- later stable checkpoint: `27/43` pass with `60s` timeout budget
+- later internal baselines improved materially, but the latest ClickBench result
+  set was still under active revalidation at the time this archive was frozen
 
 ### Stage 04: sqllogictest and CI
 
@@ -410,26 +411,13 @@ Both return `status:"ok"`.
 
 ### 8.2 ClickBench Compatibility Status
 
-The latest internal ClickBench compatibility checkpoint documented in the
-roadmap is:
+The March 2026 work did produce multiple internal ClickBench baselines and
+meaningful engine-side improvements, but the latest result set was still being
+revalidated when this archive was finalized.
 
-- `43` total
-- `27` pass
-- `13` runtime_gap
-- `3` converter_gap
-- `0` timeout at `60s`
-
-This was an improvement over the prior stable user-facing baseline:
-
-- old: `23 pass / 14 runtime_gap / 3 converter_gap / 3 timeout`
-- new: `27 pass / 13 runtime_gap / 3 converter_gap / 0 timeout`
-
-Queries that notably improved in that progression:
-
-- `q0`: timeout -> pass
-- `q21`: runtime_gap -> pass
-- `q23`: timeout/like-family residual -> pass
-- `q29`: timeout -> pass
+For that reason, this archive intentionally does **not** freeze a final
+ClickBench pass/fail number or failure taxonomy. Treat the current ClickBench
+status as "actively being refreshed" rather than as a frozen public metric.
 
 ### 8.3 sqllogictest Compatibility Status
 
@@ -460,105 +448,9 @@ It is not feature-complete, but it is no longer exploratory or shapeless.
 
 ---
 
-## 9. ClickBench: Two Different Views of Results
+## 9. Failure Taxonomy
 
-There are two distinct ClickBench result surfaces and both should be understood.
-
-### 9.1 Internal Compatibility Ledger
-
-This is the `bolt-cli` engineering-facing result used for repair planning.
-
-It answers:
-
-- can the query execute through the current stable binary?
-- if not, what bucket does it fall into?
-
-This is where the `27/43` compatibility checkpoint comes from.
-
-### 9.2 External Benchmark and Perf Report
-
-There is also a separate benchmark/performance report at:
-
-- [REPORT-20260326.md](/home/zhangxffff/Workspace/ClickBench/bolt-cli/REPORT-20260326.md)
-
-That report is different from the internal compatibility ledger. It records:
-
-- externally orchestrated ClickBench execution
-- cross-engine comparison against DuckDB and DataFusion
-- performance and `perf` analysis
-- the Q35 deep dive
-
-Key numbers from that report:
-
-- Bolt CLI supported `15/43` queries in that benchmarked run
-- DuckDB: `43/43`, median sum `18.024s`
-- DataFusion: `43/43`, median sum `40.216s`
-- Bolt CLI: `15/43`, median sum `878.739s`
-
-On the supported overlap in that report:
-
-- Bolt CLI had `0` wins against DuckDB
-- Bolt CLI had `0` wins against DataFusion
-
-The Q35 focused numbers in that report were:
-
-- DuckDB median: `1.223s`
-- DataFusion median: `2.549s`
-- Bolt CLI median: `47.660s`
-
-The report's main performance conclusion was:
-
-- Bolt CLI was functionally usable only on a subset of ClickBench
-- the runtime remained serial in practice for the Q35 example
-- the time was dominated by:
-  - Parquet/Snappy decode
-  - string materialization
-  - string-heavy hash aggregation
-
-This external report should therefore be read as a benchmark/perf document, not
-as the latest internal compatibility ledger.
-
----
-
-## 10. Failure Taxonomy
-
-### 10.1 ClickBench Failure Families
-
-The latest stable internal failure taxonomy is:
-
-#### Family A: `missing_column_id`
-
-- queries: `q2,q3,q9,q18,q27,q28,q32`
-- count: `7`
-- signature:
-  `Reason: Missing the column with id '<n>'`
-- likely area:
-  `bolt/substrait/SubstraitToBoltExpr.cpp`
-
-#### Family B: `parse_type_unsupported`
-
-- queries: `q22,q40,q42`
-- count: `3`
-- signature:
-  `Parsing for Substrait type not supported`
-- likely area:
-  `bolt/substrait/SubstraitParser.cpp`
-
-#### Family C: `unsupported type conversion from INTEGER to DATE`
-
-- queries: `q38,q39,q41`
-- count: `3`
-- likely area:
-  cast/type conversion across projected or grouped expressions
-
-#### Family D: converter crash `-11`
-
-- queries: `q6,q36,q37`
-- count: `3`
-- current state:
-  unresolved residual after the identity-mapped lazy cast fix
-
-### 10.2 sqllogictest Failure Families
+### sqllogictest Failure Families
 
 Largest failure combinations:
 
@@ -578,7 +470,7 @@ Interpretation:
 
 ---
 
-## 11. Build and Stability Work
+## 10. Build and Stability Work
 
 One major theme near the end of the effort was separating:
 
@@ -619,7 +511,7 @@ So the current truth is:
 
 ---
 
-## 12. How to Use the Current System
+## 11. How to Use the Current System
 
 ### 12.1 Stable Binary
 
@@ -645,22 +537,7 @@ bolt-cli \
   'SELECT * FROM data LIMIT 5'
 ```
 
-### 12.4 Running ClickBench
-
-```bash
-cd /home/zhangxffff/Workspace/bolt-cli
-python3 benchmarks/clickbench/clickbench.py \
-  --corpus-mode full \
-  --upstream-query-dir /home/zhangxffff/Workspace/datafusion/benchmarks/queries/clickbench/queries \
-  run \
-  --bolt-cli /home/zhangxffff/.config/superpowers/worktrees/bolt-cli/stable-binary/_build/Release/_build/Release/cpp/bolt-cli \
-  --dataset /home/zhangxffff/Workspace/ClickBench/spark-gluten/hits.parquet \
-  --all \
-  --timeout-seconds 60 \
-  --output /tmp/clickbench-final-ledger.json
-```
-
-### 12.5 Running sqllogictest
+### 11.4 Running sqllogictest
 
 ```bash
 cd /home/zhangxffff/.config/superpowers/worktrees/bolt-cli/sqllogictest-loop-sidecar
@@ -670,15 +547,14 @@ cargo run --manifest-path rust/Cargo.toml -p bolt_sqllogictest --bin bolt_sqllog
   --jobs 12
 ```
 
-### 12.6 Coverage and Timeout Notes
+### 11.5 Coverage Notes
 
 - sqllogictest runs at file-level parallelism, capped at `12` jobs
 - build-heavy commands were standardized on `20` threads
-- ClickBench now classifies timeouts explicitly via `--timeout-seconds`
 
 ---
 
-## 13. Key Commits and Milestones
+## 12. Key Commits and Milestones
 
 ### `bolt`
 
@@ -720,24 +596,18 @@ Notable milestones:
 
 ---
 
-## 14. Current Practical Recommendations
+## 13. Current Practical Recommendations
 
 1. For day-to-day usage, use the stable-binary worktree build, not the fresh
    rebuilt main stable branch binary.
-2. For ClickBench repair work, attack the remaining failure families in this
-   order:
-   - `missing_column_id`
-   - `parse_type_unsupported`
-   - `INTEGER -> DATE`
-   - converter `-11`
-3. For sqllogictest, keep the sidecar loop running against the stable binary and
+2. For sqllogictest, keep the sidecar loop running against the stable binary and
    continue using coverage-first selection.
-4. Keep external benchmark/perf interpretation separate from internal
-   compatibility-ledger interpretation.
+3. Treat ClickBench as an active validation surface whose latest frozen numbers
+   should be refreshed before being reused in external-facing docs.
 
 ---
 
-## 15. Document Map
+## 14. Document Map
 
 If you are new to the project, read in this order:
 
@@ -749,8 +619,6 @@ If you are new to the project, read in this order:
    [2026-03-engineering-record.md](/home/zhangxffff/Workspace/bolt-cli/docs/roadmap/2026-03-engineering-record.md)
 4. current status:
    [current-context.md](/home/zhangxffff/Workspace/bolt-cli/docs/roadmap/current-context.md)
-5. ClickBench benchmark/perf report:
-   [REPORT-20260326.md](/home/zhangxffff/Workspace/ClickBench/bolt-cli/REPORT-20260326.md)
 
 This set should be enough for a future reader to understand both what was built
 and what still remains.
