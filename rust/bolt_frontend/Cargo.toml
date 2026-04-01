@@ -1,0 +1,19 @@
+[package]
+name = "bolt_frontend"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+datafusion = { workspace = true }
+datafusion-spark = { workspace = true }
+datafusion-substrait = { workspace = true }
+prost = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+substrait = { workspace = true }
+tokio = { workspace = true }
+base64 = { workspace = true }
+
+[dev-dependencies]
+arrow = { workspace = true }
+tempfile = { workspace = true }

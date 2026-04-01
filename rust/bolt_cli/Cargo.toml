@@ -1,0 +1,21 @@
+[package]
+name = "bolt_cli"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "bolt-cli"
+path = "src/main.rs"
+
+[lib]
+name = "bolt_cli"
+path = "src/lib.rs"
+
+[dependencies]
+bolt_frontend = { path = "../bolt_frontend" }
+bolt_runtime = { path = "../bolt_runtime" }
+clap = { workspace = true }
+prost = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }

@@ -1,0 +1,10 @@
+statement ok
+SELECT 1;
+
+statement error
+SELEKT 1;
+
+query I
+SELECT 1
+----
+1
