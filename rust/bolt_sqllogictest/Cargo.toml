@@ -1,0 +1,18 @@
+[package]
+name = "bolt_sqllogictest"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "bolt_sqllogictest"
+path = "src/main.rs"
+
+[dependencies]
+bolt_cli = { path = "../bolt_cli" }
+bolt_frontend = { path = "../bolt_frontend" }
+bolt_runtime = { path = "../bolt_runtime" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
